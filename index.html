@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Khenchen Archive | Preserving the Wisdom of the Drikung Kagyu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-fixed": "#400012",
+                    "tertiary-fixed-dim": "#fdba61",
+                    "on-primary": "#ffffff",
+                    "background": "#fbf9f4",
+                    "secondary": "#3f5aab",
+                    "outline-variant": "#ddbfc2",
+                    "tertiary-fixed": "#ffddb7",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-container": "#1b3989",
+                    "primary-container": "#7c0f2e",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#8a7173",
+                    "secondary-container": "#8ea8fe",
+                    "primary-fixed-dim": "#ffb2bb",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-background": "#1b1c19",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-tertiary-container": "#dc9d48",
+                    "on-surface-variant": "#574143",
+                    "surface-container-high": "#eae8e3",
+                    "on-secondary-fixed": "#00164d",
+                    "on-surface": "#1b1c19",
+                    "tertiary-container": "#593700",
+                    "inverse-primary": "#ffb2bb",
+                    "on-primary-container": "#ff8397",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#ffd9dd",
+                    "surface-tint": "#a8334c",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b5c4ff",
+                    "surface-dim": "#dbdad5",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#244191",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f2f1ec",
+                    "surface-container-low": "#f5f3ee",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e4e2dd",
+                    "on-primary-fixed-variant": "#881a36",
+                    "surface": "#fbf9f4",
+                    "tertiary": "#3c2300",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary": "#58001c",
+                    "inverse-surface": "#30312e",
+                    "surface-container": "#f0eee9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "reading-width": "720px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["EB Garamond"],
+                    "label-md": ["Inter"],
+                    "body-md": ["EB Garamond"],
+                    "display-lg": ["EB Garamond"],
+                    "caption": ["EB Garamond"],
+                    "body-lg": ["EB Garamond"],
+                    "headline-md": ["EB Garamond"],
+                    "display-lg-mobile": ["EB Garamond"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'EB Garamond', serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #fbf9f4; /* parchment base */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .lineage-gradient {
+            background: linear-gradient(180deg, rgba(124, 15, 46, 0.95) 0%, rgba(88, 0, 28, 1) 100%);
+        }
+        .reading-container {
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Header (TopNavBar) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+<nav class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-20">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">
+                Khenchen Archive
+            </div>
+<div class="hidden md:flex items-center gap-gutter h-full">
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors transition-all duration-200 ease-in-out" href="#">Library</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors transition-all duration-200 ease-in-out" href="#">Pathways</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors transition-all duration-200 ease-in-out" href="#">Lineage</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors transition-all duration-200 ease-in-out" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md font-label-md w-48" placeholder="Search archive..." type="text"/>
+</div>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-all">
+                    Support
+                </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section: Monastic Blue -->
+<section class="relative min-h-[80vh] flex items-center overflow-hidden" style="background-color: #244191;">
+<div class="absolute inset-0 opacity-10 transition-all duration-1000 opacity-0 opacity-100">
+<div class="w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+<div class="relative w-full max-w-container-max mx-auto px-margin-desktop py-24 grid md:grid-cols-2 gap-12 items-center transition-all duration-1000 opacity-0 opacity-100">
+<div class="text-white space-y-8 animate-fade-in">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight">
+                        Preserving Centuries of Infinite Wisdom
+                    </h1>
+<p class="font-body-lg text-body-lg text-secondary-fixed opacity-90 max-w-lg">
+                        The digital repository of the Most Venerable Khenchen Konchog Gyaltsen Rinpoche, dedicated to the study and preservation of the Drikung Kagyu tradition.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-[#FAB75F] text-tertiary font-label-md text-label-md px-8 py-3 rounded shadow-lg hover:brightness-110 transition-all">
+                            Enter Library
+                        </button>
+<button class="border border-white text-white font-label-md text-label-md px-8 py-3 rounded hover:bg-white/10 transition-all">
+                            Learn More
+                        </button>
+</div>
+</div>
+<div class="relative flex justify-center md:justify-end">
+<div class="relative w-full max-w-md aspect-[0.71] overflow-hidden rounded shadow-2xl border-4 border-white/20">
+<img alt="Portrait of Khenchen Konchog Gyaltsen Rinpoche" class="w-full h-full object-cover" src="images/hero-portrait.jpg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Pathways: Soft Parchment -->
+<section class="bg-surface py-24"><div class="max-w-container-max mx-auto px-margin-desktop transition-all duration-1000 opacity-100"><div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"><div><h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Curated Pathways</h2><p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Navigate the archive through traditional thematic classifications, each holding a unique facet of the wisdom tradition.</p></div><div><a class="font-label-md text-label-md font-semibold text-primary hover:underline flex items-center gap-1.5 transition-colors" href="#">View All Categories <span class="material-symbols-outlined text-sm">arrow_forward</span></a></div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><div class="rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px]" style="background-color: #7C0F2E;"><div><div class="mb-8"><span class="material-symbols-outlined text-3xl text-white">menu_book</span></div><h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Sutras</h3><p class="font-body-md text-body-md text-white/80 leading-relaxed">The original discourses of the Buddha, preserved in their purest form through centuries of translation.</p></div><div class="pt-4 border-t border-white/20 mt-8"><a class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group" href="#"><span>EXPLORE</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a></div></div><div class="rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px]" style="background-color: #1A2744;"><div><div class="mb-8"><span class="material-symbols-outlined text-3xl text-white">science</span></div><h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Tantras</h3><p class="font-body-md text-body-md text-white/80 leading-relaxed">Esoteric teachings and yogic practices focused on the direct transformation of mind and energy.</p></div><div class="pt-4 border-t border-white/20 mt-8"><a class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group" href="#"><span>EXPLORE</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a></div></div><div class="rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px]" style="background-color: #285E51;"><div><div class="mb-8"><span class="material-symbols-outlined text-3xl text-white">mic</span></div><h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Oral Instructions</h3><p class="font-body-md text-body-md text-white/80 leading-relaxed">Pith instructions passed directly from master to disciple, emphasizing practical application.</p></div><div class="pt-4 border-t border-white/20 mt-8"><a class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group" href="#"><span>EXPLORE</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a></div></div><div class="rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px]" style="background-color: #FAB75F;"><div><div class="mb-8"><span class="material-symbols-outlined text-3xl text-white">all_inclusive</span></div><h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Lineage</h3><p class="font-body-md text-body-md text-white/90 leading-relaxed">The unbroken chain of transmission that ensures the vitality and authenticity of the teachings.</p></div><div class="pt-4 border-t border-white/20 mt-8"><a class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group" href="#"><span>EXPLORE</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a></div></div></div></div></section>
+<!-- Lineage Section: Monastic Burgundy -->
+<section class="py-24 text-on-primary" style="background-color: #7C0F2E;">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-16 items-center transition-all duration-1000 opacity-0 opacity-100">
+<div class="order-2 md:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="h-64 bg-black/20 border border-white/10 rounded flex items-center justify-center p-8 text-center">
+<p class="font-body-md italic text-primary-fixed">"The Jewel Ornament of Liberation"</p>
+</div>
+<div class="h-64 mt-12 bg-black/20 border border-white/10 rounded flex items-center justify-center p-8 text-center">
+<p class="font-body-md italic text-primary-fixed">"The Great Seal of Mahamudra"</p>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 space-y-6">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg">The Drikung Kagyu Lineage</h2>
+<p class="font-body-lg text-body-lg opacity-90 leading-relaxed">
+                        Emerging from the heart of Tibetan Buddhism, the Drikung Kagyu school traces its lineage back to the Primordial Buddha, Vajradhara, through masters like Tilopa, Naropa, Marpa, and Milarepa.
+                    </p>
+<p class="font-body-md text-body-md opacity-80 italic border-l-2 border-primary-fixed-dim pl-6">
+                        "The transmission of these sacred teachings is a responsibility we carry for all future generations who seek the path of liberation."
+                    </p>
+<div class="pt-6">
+<button class="bg-white text-primary font-label-md text-label-md px-8 py-3 rounded hover:bg-primary-fixed transition-all">
+                            View Lineage Tree
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Discoveries: Monastic Saffron -->
+<section class="py-24" style="background-color: #FAB75F;">
+<div class="max-w-container-max mx-auto px-margin-desktop transition-all duration-1000 opacity-0 opacity-100">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-tertiary-container pb-6">
+<div>
+<span class="text-tertiary font-label-md text-label-md tracking-widest uppercase">Archive Update</span>
+<h2 class="font-headline-md text-headline-md mt-2 text-tertiary">Recent Discoveries</h2>
+</div>
+<a class="text-tertiary font-label-md text-label-md hover:underline mt-4 md:mt-0 flex items-center" href="#">
+                        View All New Additions <span class="material-symbols-outlined ml-1">chevron_right</span>
+</a>
+</div>
+<div class="space-y-4">
+<!-- List Item 1 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-white/30 border border-white/20 hover:bg-white/50 transition-all cursor-pointer">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-tertiary/20">01</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-tertiary">Five-Fold Path of Mahamudra</h4>
+<p class="font-caption text-caption text-tertiary/80 mt-1">Newly digitized manuscript from 1984 retreat in Virginia</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">PDF · 4.2 MB</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-white/30 border border-white/20 hover:bg-white/50 transition-all cursor-pointer">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-tertiary/20">02</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-tertiary">Commentary on the 37 Practices</h4>
+<p class="font-caption text-caption text-tertiary/80 mt-1">High-fidelity audio recording (Mastered from tape)</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined">audio_file</span>
+<span class="font-label-md text-label-md">MP3 · 128 MB</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-white/30 border border-white/20 hover:bg-white/50 transition-all cursor-pointer">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-tertiary/20">03</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-tertiary">Drikung Phowa Commentary</h4>
+<p class="font-caption text-caption text-tertiary/80 mt-1">Annotated translation with lineage master notes</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-md text-label-md">E-Book · 8 MB</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sacred Offerings -->
+<section class="bg-surface-container py-24">
+<div class="max-w-container-max mx-auto px-margin-desktop transition-all duration-1000 opacity-0 opacity-100">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/2 overflow-hidden rounded-lg shadow-xl">
+<img alt="Sacred offerings and environment of the archive" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" src="images/sacred-offerings.jpg"/>
+</div>
+<div class="lg:w-1/2 space-y-8">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Support the Living Archive</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            The digitization and preservation of these sacred texts are made possible through your generosity. Each offering ensures that the profound wisdom of Khenchen Rinpoche remains accessible to practitioners worldwide, for generations to come.
+                        </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container-high border border-outline-variant">
+<h5 class="font-label-md text-label-md font-bold mb-2">Preservation Fund</h5>
+<p class="font-caption text-caption">Digitization and manuscript restoration.</p>
+</div>
+<div class="p-6 bg-surface-container-high border border-outline-variant">
+<h5 class="font-label-md text-label-md font-bold mb-2">Scholarships</h5>
+<p class="font-caption text-caption">Supporting the training of new translators.</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 px-8 font-label-md text-label-md rounded-lg hover:brightness-125 transition-all">
+                            Make an Offering
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline">
+<div class="w-full py-12 px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1 space-y-6">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary font-bold">
+                    Khenchen Archive
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
+                </p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-secondary dark:text-secondary-fixed-dim">Institutional Links</h4>
+<ul class="space-y-2">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Drikung Kagyu Foundation</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Garchen Institute</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Tibetan Heritage Fund</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-secondary dark:text-secondary-fixed-dim">Support/Offerings</h4>
+<ul class="space-y-2">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">General Fund</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Sponsorship Program</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Volunteer</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-secondary dark:text-secondary-fixed-dim">Contact</h4>
+<ul class="space-y-2">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Archive Enquiries</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary transition-opacity duration-150" href="#">Technical Support</a></li>
+<li class="pt-4 flex gap-4">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<span class="material-symbols-outlined text-primary-container">language</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="w-full max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                © 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.
+            </p>
+<div class="flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary" href="#">Terms of Use</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:underline decoration-tertiary" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Subtle interaction script for scroll effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Simple animation entrance logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
