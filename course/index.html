@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Series Index | Khenchen Archive</title>
+  <meta name="description" content="Interactive video course series on Drikung Kagyu Buddhist heritage and philosophy."/>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Site Tokens & Styles -->
+  <link rel="stylesheet" href="../css/tokens.css"/>
+</head>
+<body class="bg-surface text-on-surface">
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <nav class="container nav-container" aria-label="Main Navigation">
+      <a href="../index.html" class="brand-title">Khenchen Archive</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Library</a>
+        <a class="nav-link active" href="./index.html">Pathways</a>
+        <a class="nav-link" href="../index.html#lineage">Lineage</a>
+        <a class="nav-link" href="../index.html#about">About</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#support" class="btn btn-primary">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="course-hero-title">
+      <div class="container">
+        <h1 id="course-hero-title" class="text-display-lg">
+          Foundations of the Drikung Kagyu Lineage
+        </h1>
+        <p class="text-body-lg hero-subtitle">
+          An interactive, self-paced video series exploring the core teachings, history, and practice traditions of the Most Venerable Khenchen Konchog Gyaltsen Rinpoche.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter List Section -->
+    <section class="container" style="padding-top: 64px; padding-bottom: 80px;" aria-labelledby="chapters-heading">
+      <div style="margin-bottom: 32px;">
+        <h2 id="chapters-heading" class="text-headline-md text-primary">Course Chapters</h2>
+        <p class="text-body-md text-on-surface-variant" style="margin-top: 4px;">
+          Select an available chapter to begin interactive video study.
+        </p>
+      </div>
+
+      <!-- Container where JavaScript renders chapter rows -->
+      <div id="chapter-list-container" role="list" aria-label="Course Chapters">
+        <!-- Rendered by JS below -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <div class="brand-title" style="margin-bottom: 16px;">Khenchen Archive</div>
+        <p class="text-body-md text-on-surface-variant">
+          A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Navigation</h4>
+        <ul style="list-style: none; space-y: 8px;">
+          <li><a href="../index.html" class="text-body-md text-on-surface-variant">Home</a></li>
+          <li><a href="./index.html" class="text-body-md text-on-surface-variant">Course Index</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Support</h4>
+        <ul style="list-style: none; space-y: 8px;">
+          <li><a href="../index.html#support" class="text-body-md text-on-surface-variant">General Fund</a></li>
+          <li><a href="../index.html#support" class="text-body-md text-on-surface-variant">Sponsorship</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Contact</h4>
+        <ul style="list-style: none; space-y: 8px;">
+          <li><a href="../index.html" class="text-body-md text-on-surface-variant">Archive Enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-body-md text-on-surface-variant" style="margin-right: 16px;">Terms of Use</a>
+        <a href="#" class="text-body-md text-on-surface-variant">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Chapter List JavaScript -->
+  <script>
+    // Single array data source for all course chapters
+    const CHAPTERS = [
+      {
+        number: 1,
+        title: "Introduction to the Lineage & Foundations",
+        duration: "24 mins",
+        description: "An overview of the Drikung Kagyu lineage, key masters, and foundational Mahayana principles.",
+        url: "chapter-1.html",
+        available: true
+      },
+      {
+        number: 2,
+        title: "The Four Dharmas of Gampopa",
+        duration: "32 mins",
+        description: "Deep dive into turning the mind toward Dharma and clarifying confusion into wisdom.",
+        url: "chapter-2.html",
+        available: false
+      },
+      {
+        number: 3,
+        title: "Bodhicitta and the Bodhisattva Vow",
+        duration: "28 mins",
+        description: "Cultivating the awakened heart of compassion for all sentient beings.",
+        url: "chapter-3.html",
+        available: false
+      },
+      {
+        number: 4,
+        title: "Introduction to Mahamudra Meditation",
+        duration: "40 mins",
+        description: "Direct instructions on observing the nature of mind in quiet contemplation.",
+        url: "chapter-4.html",
+        available: false
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('chapter-list-container');
+      if (!container) return;
+
+      container.innerHTML = CHAPTERS.map(ch => {
+        const numFormatted = String(ch.number).padStart(2, '0');
+        
+        if (ch.available) {
+          return `
+            <a href="${ch.url}" class="chapter-row available" role="listitem" aria-label="Chapter ${ch.number}: ${ch.title}">
+              <div class="chapter-main-info">
+                <div class="chapter-number">${numFormatted}</div>
+                <div class="chapter-details">
+                  <h3>${ch.title}</h3>
+                  <p>${ch.description}</p>
+                </div>
+              </div>
+              <div class="chapter-meta">
+                <span class="text-caption text-on-surface-variant" style="font-family: var(--font-sans);">${ch.duration}</span>
+                <span class="badge badge-available">Start Chapter</span>
+              </div>
+            </a>
+          `;
+        } else {
+          return `
+            <div class="chapter-row disabled" role="listitem" aria-label="Chapter ${ch.number}: ${ch.title} (Coming Soon)">
+              <div class="chapter-main-info">
+                <div class="chapter-number">${numFormatted}</div>
+                <div class="chapter-details">
+                  <h3>${ch.title}</h3>
+                  <p>${ch.description}</p>
+                </div>
+              </div>
+              <div class="chapter-meta">
+                <span class="text-caption text-on-surface-variant" style="font-family: var(--font-sans);">${ch.duration}</span>
+                <span class="badge badge-coming-soon">Coming Soon</span>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+    });
+  </script>
+
+</body>
+</html>
