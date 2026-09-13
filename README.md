@@ -21,17 +21,11 @@ Opens a local server at `http://localhost:3000`. No build step required.
 
 ```
 kkgr/
-├── index.html          # Single-page landing page
-├── course/
-│   ├── index.html      # Course series index page
-│   └── chapter-1.html  # Chapter 1 interactive video page with H5P loader
-├── css/
-│   └── tokens.css      # Extracted design tokens and base CSS styles
-├── h5p/
-    └── chapter-1/      # Unzipped .h5p export directory
+├── index.html          # Single-page landing (all sections, styles, config)
+├── package.json        # Dev server scripts
 ├── images/
-│   ├── hero-portrait.jpg       # Khenchen Rinpoche portrait
-│   └── sacred-offerings.jpg    # Offerings image
+│   ├── hero-portrait.jpg       # Khenchen Rinpoche portrait (hero section)
+│   └── sacred-offerings.jpg    # Offerings image (support section)
 └── README.md
 ```
 

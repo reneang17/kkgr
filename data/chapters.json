@@ -1,0 +1,76 @@
+[
+  {
+    "number": 1,
+    "slug": "chapter-1",
+    "title": "The Jewel Ornament of Liberation — Chapter 1: The Primary Cause",
+    "blurb": "An introduction to Buddha-nature (Tathagatagarbha) as the fundamental ground and seed of enlightenment present within all sentient beings.",
+    "duration": "45 min",
+    "thumbnail": "/images/hero-portrait.jpg",
+    "youtubeId": "OYxOe_v7ZL0",
+    "h5pPath": "/h5p/chapter-1",
+    "available": true,
+    "segments": [
+      {
+        "at": "0:00",
+        "title": "Opening Prayers and Lineage Homage",
+        "note": "Traditional invocation of the Drikung Kagyu masters and generation of bodhicitta motivation."
+      },
+      {
+        "at": "3:24",
+        "title": "The Four Conditions for Complete Enlightenment",
+        "note": "Distinction between the primary cause (Buddha-nature) and working, contributory conditions."
+      },
+      {
+        "at": "12:50",
+        "title": "Scriptural Proofs of Universal Buddha-Nature",
+        "note": "In-depth commentary on quotations from the Uttaratantra Shastra (Gyü Lama) by Maitreya."
+      },
+      {
+        "at": "24:15",
+        "title": "The Simile of the Hidden Golden Statue",
+        "note": "How pure uncontaminated awareness remains unstained beneath adventitious afflictions."
+      },
+      {
+        "at": "38:40",
+        "title": "Dedication of Merit & Student Questions",
+        "note": "Closing remarks by Khenchen Rinpoche, interactive Q&A, and dedication for the benefit of all beings."
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "slug": "chapter-2",
+    "title": "Chapter 2: The Precious Human Life",
+    "blurb": "The eight freedoms and ten endowments required to practice the sacred Dharma, and how rare such an opportunity is.",
+    "duration": "52 min",
+    "thumbnail": "/images/sacred-offerings.jpg",
+    "youtubeId": "",
+    "h5pPath": "/h5p/chapter-2",
+    "available": false,
+    "segments": []
+  },
+  {
+    "number": 3,
+    "slug": "chapter-3",
+    "title": "Chapter 3: Impermanence and Death",
+    "blurb": "Contemplating the transient nature of all compounded phenomena to cut through worldly attachment and procrastination.",
+    "duration": "48 min",
+    "thumbnail": "/images/hero-portrait.jpg",
+    "youtubeId": "",
+    "h5pPath": "/h5p/chapter-3",
+    "available": false,
+    "segments": []
+  },
+  {
+    "number": 4,
+    "slug": "chapter-4",
+    "title": "Chapter 4: Karma — Cause and Effect",
+    "blurb": "Understanding the infallible law of action and result, virtuous and non-virtuous deeds, and their ripening.",
+    "duration": "55 min",
+    "thumbnail": "/images/sacred-offerings.jpg",
+    "youtubeId": "",
+    "h5pPath": "/h5p/chapter-4",
+    "available": false,
+    "segments": []
+  }
+]

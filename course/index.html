@@ -1,187 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Course Series Index | Khenchen Archive</title>
-  <meta name="description" content="Interactive video course series on Drikung Kagyu Buddhist heritage and philosophy."/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Series | Khenchen Archive</title>
+  <meta name="description" content="Explore the multi-part course series on Buddhist philosophy and practice by Khenchen Konchog Gyaltsen Rinpoche." />
   
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-
-  <!-- Site Tokens & Styles -->
-  <link rel="stylesheet" href="../css/tokens.css"/>
+  <!-- Fonts matching Landing Page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/course.css" />
 </head>
-<body class="bg-surface text-on-surface">
+<body>
 
-  <!-- Header / Navigation -->
+  <!-- Site Header / Navigation Bar -->
   <header class="site-header">
-    <nav class="container nav-container" aria-label="Main Navigation">
-      <a href="../index.html" class="brand-title">Khenchen Archive</a>
+    <nav class="container-max site-nav" aria-label="Main Navigation">
+      <a href="/" class="nav-brand">Khenchen Archive</a>
+      
       <div class="nav-links">
-        <a class="nav-link" href="../index.html">Library</a>
-        <a class="nav-link active" href="./index.html">Pathways</a>
-        <a class="nav-link" href="../index.html#lineage">Lineage</a>
-        <a class="nav-link" href="../index.html#about">About</a>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/course/index.html" class="nav-link active">Courses</a>
+        <a href="/#pathways" class="nav-link">Pathways</a>
+        <a href="/#lineage" class="nav-link">Lineage</a>
+        <a href="/#about" class="nav-link">About</a>
       </div>
+
       <div class="nav-actions">
-        <a href="../index.html#support" class="btn btn-primary">Support</a>
+        <div class="nav-search">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <input type="text" class="nav-search-input" placeholder="Search archive..." aria-label="Search archive" />
+        </div>
+        <a href="/#support" class="btn-primary">Support</a>
       </div>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section" aria-labelledby="course-hero-title">
-      <div class="container">
-        <h1 id="course-hero-title" class="text-display-lg">
-          Foundations of the Drikung Kagyu Lineage
-        </h1>
-        <p class="text-body-lg hero-subtitle">
-          An interactive, self-paced video series exploring the core teachings, history, and practice traditions of the Most Venerable Khenchen Konchog Gyaltsen Rinpoche.
-        </p>
+  <!-- Main Content -->
+  <main class="container-max">
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Archive</a>
+      <span class="breadcrumb-separator">/</span>
+      <span aria-current="page">Course Series</span>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-eyebrow">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+        <span>Curriculum &amp; Teachings</span>
+      </div>
+      <h1 class="page-title">The Jewel Ornament of Liberation</h1>
+      <p class="page-intro">
+        A structured, video-guided exposition of Gampopa's foundational masterwork by Khenchen Konchog Gyaltsen Rinpoche, detailing the complete path from the primary cause to ultimate buddhahood.
+      </p>
+    </header>
+
+    <!-- Chapter Grid Section -->
+    <section aria-labelledby="chaptersHeading">
+      <h2 id="chaptersHeading" class="visually-hidden" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Chapters</h2>
+      
+      <div class="chapter-grid" id="chaptersGrid">
+        <!-- Dynamically rendered via /js/course-list.js from /data/chapters.json -->
+        <noscript>
+          <a href="/course/chapter-1.html" class="chapter-card">
+            <div class="chapter-card-thumb-wrapper">
+              <img src="/images/hero-portrait.jpg" alt="Chapter 1 Thumbnail" class="chapter-card-thumb" />
+              <div class="chapter-badge-number">Chapter 1</div>
+              <div class="chapter-badge-duration">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>45 min</span>
+              </div>
+            </div>
+            <div class="chapter-card-body">
+              <h2 class="chapter-card-title">Chapter 1: The Primary Cause</h2>
+              <p class="chapter-card-blurb">An introduction to Buddha-nature (Tathagatagarbha) as the fundamental ground of enlightenment.</p>
+              <div class="chapter-card-footer">
+                <span class="chapter-cta">Watch Chapter <span class="material-symbols-outlined">arrow_forward</span></span>
+              </div>
+            </div>
+          </a>
+        </noscript>
       </div>
     </section>
 
-    <!-- Chapter List Section -->
-    <section class="container" style="padding-top: 64px; padding-bottom: 80px;" aria-labelledby="chapters-heading">
-      <div style="margin-bottom: 32px;">
-        <h2 id="chapters-heading" class="text-headline-md text-primary">Course Chapters</h2>
-        <p class="text-body-md text-on-surface-variant" style="margin-top: 4px;">
-          Select an available chapter to begin interactive video study.
-        </p>
-      </div>
-
-      <!-- Container where JavaScript renders chapter rows -->
-      <div id="chapter-list-container" role="list" aria-label="Course Chapters">
-        <!-- Rendered by JS below -->
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer (Identical to Landing Page) -->
   <footer class="site-footer">
-    <div class="container footer-content">
-      <div>
-        <div class="brand-title" style="margin-bottom: 16px;">Khenchen Archive</div>
-        <p class="text-body-md text-on-surface-variant">
-          A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
+    <div class="container-max">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-title">Khenchen Archive</div>
+          <p class="footer-brand-desc">
+            A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Institutional Links</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Drikung Kagyu Foundation</a></li>
+            <li><a href="#" class="footer-link">Garchen Institute</a></li>
+            <li><a href="#" class="footer-link">Tibetan Heritage Fund</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Support/Offerings</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">General Fund</a></li>
+            <li><a href="#" class="footer-link">Sponsorship Program</a></li>
+            <li><a href="#" class="footer-link">Volunteer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Archive Enquiries</a></li>
+            <li><a href="#" class="footer-link">Technical Support</a></li>
+            <li class="footer-social-icons">
+              <a href="#" class="footer-social-icon" aria-label="Email Archive">
+                <span class="material-symbols-outlined">mail</span>
+              </a>
+              <a href="#" class="footer-social-icon" aria-label="Website">
+                <span class="material-symbols-outlined">language</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.
         </p>
-      </div>
-      <div>
-        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Navigation</h4>
-        <ul style="list-style: none; space-y: 8px;">
-          <li><a href="../index.html" class="text-body-md text-on-surface-variant">Home</a></li>
-          <li><a href="./index.html" class="text-body-md text-on-surface-variant">Course Index</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Support</h4>
-        <ul style="list-style: none; space-y: 8px;">
-          <li><a href="../index.html#support" class="text-body-md text-on-surface-variant">General Fund</a></li>
-          <li><a href="../index.html#support" class="text-body-md text-on-surface-variant">Sponsorship</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-label-md text-secondary" style="margin-bottom: 16px;">Contact</h4>
-        <ul style="list-style: none; space-y: 8px;">
-          <li><a href="../index.html" class="text-body-md text-on-surface-variant">Archive Enquiries</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.</p>
-      <div>
-        <a href="#" class="text-body-md text-on-surface-variant" style="margin-right: 16px;">Terms of Use</a>
-        <a href="#" class="text-body-md text-on-surface-variant">Privacy Policy</a>
+        <div class="footer-legal-links">
+          <a href="#" class="footer-legal-link">Terms of Use</a>
+          <a href="#" class="footer-legal-link">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Dynamic Chapter List JavaScript -->
-  <script>
-    // Single array data source for all course chapters
-    const CHAPTERS = [
-      {
-        number: 1,
-        title: "Introduction to the Lineage & Foundations",
-        duration: "24 mins",
-        description: "An overview of the Drikung Kagyu lineage, key masters, and foundational Mahayana principles.",
-        url: "chapter-1.html",
-        available: true
-      },
-      {
-        number: 2,
-        title: "The Four Dharmas of Gampopa",
-        duration: "32 mins",
-        description: "Deep dive into turning the mind toward Dharma and clarifying confusion into wisdom.",
-        url: "chapter-2.html",
-        available: false
-      },
-      {
-        number: 3,
-        title: "Bodhicitta and the Bodhisattva Vow",
-        duration: "28 mins",
-        description: "Cultivating the awakened heart of compassion for all sentient beings.",
-        url: "chapter-3.html",
-        available: false
-      },
-      {
-        number: 4,
-        title: "Introduction to Mahamudra Meditation",
-        duration: "40 mins",
-        description: "Direct instructions on observing the nature of mind in quiet contemplation.",
-        url: "chapter-4.html",
-        available: false
-      }
-    ];
-
-    document.addEventListener('DOMContentLoaded', function() {
-      const container = document.getElementById('chapter-list-container');
-      if (!container) return;
-
-      container.innerHTML = CHAPTERS.map(ch => {
-        const numFormatted = String(ch.number).padStart(2, '0');
-        
-        if (ch.available) {
-          return `
-            <a href="${ch.url}" class="chapter-row available" role="listitem" aria-label="Chapter ${ch.number}: ${ch.title}">
-              <div class="chapter-main-info">
-                <div class="chapter-number">${numFormatted}</div>
-                <div class="chapter-details">
-                  <h3>${ch.title}</h3>
-                  <p>${ch.description}</p>
-                </div>
-              </div>
-              <div class="chapter-meta">
-                <span class="text-caption text-on-surface-variant" style="font-family: var(--font-sans);">${ch.duration}</span>
-                <span class="badge badge-available">Start Chapter</span>
-              </div>
-            </a>
-          `;
-        } else {
-          return `
-            <div class="chapter-row disabled" role="listitem" aria-label="Chapter ${ch.number}: ${ch.title} (Coming Soon)">
-              <div class="chapter-main-info">
-                <div class="chapter-number">${numFormatted}</div>
-                <div class="chapter-details">
-                  <h3>${ch.title}</h3>
-                  <p>${ch.description}</p>
-                </div>
-              </div>
-              <div class="chapter-meta">
-                <span class="text-caption text-on-surface-variant" style="font-family: var(--font-sans);">${ch.duration}</span>
-                <span class="badge badge-coming-soon">Coming Soon</span>
-              </div>
-            </div>
-          `;
-        }
-      }).join('');
-    });
-  </script>
-
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/course-list.js"></script>
 </body>
 </html>
