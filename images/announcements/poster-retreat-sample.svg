@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A2744"/>
+      <stop offset="55%" stop-color="#043380"/>
+      <stop offset="100%" stop-color="#7C0F2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect x="28" y="28" width="904" height="544" fill="none" stroke="#FAB75F" stroke-opacity="0.55" stroke-width="2" rx="6"/>
+  <rect x="40" y="40" width="880" height="520" fill="none" stroke="#FAB75F" stroke-opacity="0.25" stroke-width="1" rx="4"/>
+  <text x="480" y="130" text-anchor="middle" fill="#FAB75F" font-family="Inter, sans-serif" font-size="18" letter-spacing="6" font-weight="600">SAMPLE LANDSCAPE POSTER · DRIKUNG KAGYU RETREAT</text>
+  <text x="480" y="245" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="60" font-weight="600">Spring Phowa Retreat</text>
+  <text x="480" y="305" text-anchor="middle" fill="#FBF9F4" fill-opacity="0.9" font-family="Georgia, serif" font-style="italic" font-size="28">Guided Practice &amp; Transmission for All Practitioners</text>
+  <line x1="360" y1="350" x2="600" y2="350" stroke="#FAB75F" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="480" y="415" text-anchor="middle" fill="#FAB75F" font-family="Georgia, serif" font-size="28">April 17 – 19 · Tibetan Meditation Center, Frederick, MD &amp; Online</text>
+  <text x="480" y="495" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-family="Inter, sans-serif" font-size="16" letter-spacing="2">TEST LANDSCAPE RATIO (16:10) TO DEMONSTRATE MIXED POSTER SIZES</text>
+</svg>

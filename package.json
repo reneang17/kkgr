@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "description": "Khenchen Konchog Gyaltsen Rinpoche Archive",
   "scripts": {
-    "dev": "npx serve . -l 3000 --no-clipboard",
-    "start": "npx serve . -l 3000 --no-clipboard"
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --port 3000",
+    "start": "vite --port 3000"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
 }
