@@ -1,6 +1,6 @@
-# Khenchen Konchog Gyaltsen Rinpoche Archive
+# Khenchen Konchog Gyaltshen Rinpoche Archive
 
-A digital archive and landing page dedicated to preserving the wisdom teachings of the Most Venerable Khenchen Konchog Gyaltsen Rinpoche and the Drikung Kagyu tradition of Tibetan Buddhism.
+A digital archive and landing page dedicated to preserving the wisdom teachings of the Most Venerable Khenchen Konchog Gyaltshen Rinpoche and the Drikung Kagyu tradition of Tibetan Buddhism.
 
 **Live:** `http://localhost:3000` (dev server)
 **Repository:** [github.com/reneang17/kkgr](https://github.com/reneang17/kkgr)
@@ -323,7 +323,7 @@ npm install react-router-dom
 
 This site was generated from a [Google Stitch](https://stitch.withgoogle.com) project:
 
-- **Project:** Khenchen Konchog Gyaltsen Archive (ID: `5442178644354454007`)
+- **Project:** Khenchen Konchog Gyaltshen Archive (ID: `5442178644354454007`)
 - **Screen:** Archive Landing Page - Curated Pathways & Burgundy Lineage (ID: `906b67332a194019bbf6ff5f960cfa95`)
 
 The design system is inspired by the principles of a **silent library and meditation hall**, using classic serif typography, warm ivory tones, and deep burgundy accents to evoke scholarly reverence.
@@ -341,4 +341,4 @@ The design system is inspired by the principles of a **silent library and medita
 
 ## License
 
-© 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.
+© 2024 Khenchen Konchog Gyaltshen Rinpoche Archive. All rights reserved.

@@ -1,8 +1,8 @@
 /**
  * course/tests/assets.test.mjs
- * Checks that every asset referenced by every registered lesson exists in
- * public/course/ (served at /course/... by Vite dev and copied to dist/course/
- * by Vite build).
+ * Checks that every asset referenced by every registered lesson exists under
+ * course/ (served directly by GitHub Pages repo-root deployments, by Vite dev,
+ * and copied to dist/course/ by Vite build).
  *
  * No dependencies. Run with:  node course/tests/assets.test.mjs
  */
@@ -12,8 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LESSONS } from '../lessons/index.js';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const PUBLIC_COURSE = join(ROOT, 'public', 'course');
+const COURSE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 let failures = 0;
 let checks = 0;
@@ -49,13 +48,13 @@ for (const [id, lesson] of Object.entries(LESSONS)) {
   check(`${id}: references at least one asset`, paths.length > 0, `${paths.length} found`);
 
   for (const rel of paths) {
-    const served = join(PUBLIC_COURSE, rel);
-    const servedOk = existsSync(served);
-    check(`${rel} exists in public/course/`, servedOk);
+    const filePath = join(COURSE_DIR, rel);
+    const exists = existsSync(filePath);
+    check(`course/${rel} exists`, exists);
 
-    if (servedOk) {
-      const size = statSync(served).size;
-      check(`${rel} is non-empty`, size > 0, `${size} bytes`);
+    if (exists) {
+      const size = statSync(filePath).size;
+      check(`course/${rel} is non-empty`, size > 0, `${size} bytes`);
     }
   }
 }

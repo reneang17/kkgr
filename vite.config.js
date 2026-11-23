@@ -1,7 +1,32 @@
+import { cpSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
+/**
+ * Copies course runtime assets (slides/, audio/, handouts/) from course/ into
+ * dist/course/ on production builds. Keeping the single source of truth under
+ * course/ ensures the site works identically across:
+ *   - Vite dev server (`npm run dev`)
+ *   - Vite production builds (`npm run build` / `dist/`)
+ *   - Static repo-root deployments (e.g. GitHub Pages serving `main`)
+ */
+function copyCourseAssets() {
+  return {
+    name: 'copy-course-assets',
+    closeBundle() {
+      for (const dir of ['slides', 'audio', 'handouts']) {
+        const src = resolve(__dirname, 'course', dir);
+        const dest = resolve(__dirname, 'dist', 'course', dir);
+        if (existsSync(src)) {
+          cpSync(src, dest, { recursive: true });
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
+  plugins: [copyCourseAssets()],
   server: {
     port: 3000,
     strictPort: false,

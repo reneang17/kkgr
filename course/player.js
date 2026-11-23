@@ -664,7 +664,11 @@ let segmentReturn = null;
 function setSlideBackground(url) {
   if (!slideCanvas) return;
   if (url && url.trim() !== '') {
-    slideCanvas.style.setProperty('--slide-bg', `url('${url}')`);
+    // Resolve against the document URL rather than leaving a relative path in a
+    // CSS custom property: when Vite extracts player.css into /assets/*.css,
+    // relative url(...) inside var(--slide-bg) otherwise resolves against /assets/.
+    const resolved = new URL(url, document.baseURI).href;
+    slideCanvas.style.setProperty('--slide-bg', `url('${resolved}')`);
   } else {
     slideCanvas.style.setProperty('--slide-bg', 'none');
   }
