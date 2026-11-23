@@ -14,7 +14,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         course: resolve(__dirname, 'course/index.html'),
-        chapter1: resolve(__dirname, 'course/chapter-1.html'),
+        watch: resolve(__dirname, 'course/watch.html'),
       },
     },
   },

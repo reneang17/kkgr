@@ -1,154 +1,401 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html class="light" lang="en">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Series | Khenchen Archive</title>
-  <meta name="description" content="Explore the multi-part course series on Buddhist philosophy and practice by Khenchen Konchog Gyaltsen Rinpoche." />
-  
-  <!-- Fonts matching Landing Page -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  
-  <!-- Design System Stylesheets -->
-  <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/course.css" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Jewel Ornament of Liberation | Khenchen Rinpoche</title>
+    <meta name="description"
+        content="Interactive video teachings on Gampopa's The Jewel Ornament of Liberation by Most Venerable Khenchen Konchog Gyaltsen Rinpoche, with timed keypoints, takeaways, chants, and printable handouts." />
+    <!-- Forward legacy /course/?lesson=<id> links directly to the player page -->
+    <script>
+        if (/[?&]lesson=/.test(location.search)) {
+            location.replace('watch.html' + location.search + location.hash);
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#fbf9f4",
+                        "on-primary-fixed": "#400012",
+                        "tertiary-fixed-dim": "#fdba61",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9f4",
+                        "secondary": "#3f5aab",
+                        "outline-variant": "#ddbfc2",
+                        "tertiary-fixed": "#ffddb7",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-container": "#1b3989",
+                        "primary-container": "#7c0f2e",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8a7173",
+                        "secondary-container": "#8ea8fe",
+                        "primary-fixed-dim": "#ffb2bb",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-background": "#1b1c19",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#dc9d48",
+                        "on-surface-variant": "#574143",
+                        "surface-container-high": "#eae8e3",
+                        "on-secondary-fixed": "#00164d",
+                        "on-surface": "#1b1c19",
+                        "tertiary-container": "#593700",
+                        "inverse-primary": "#ffb2bb",
+                        "on-primary-container": "#ff8397",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffd9dd",
+                        "surface-tint": "#a8334c",
+                        "surface-container-low": "#f5f3ee",
+                        "surface-variant": "#e4e2dd",
+                        "on-primary-fixed-variant": "#881a36",
+                        "surface": "#fbf9f4",
+                        "tertiary": "#3c2300",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary": "#7c0f2e",
+                        "inverse-surface": "#30312e",
+                        "surface-container": "#f0eee9"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "reading-width": "720px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["EB Garamond", "serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-md": ["EB Garamond", "serif"],
+                        "display-lg": ["EB Garamond", "serif"],
+                        "caption": ["EB Garamond", "serif"],
+                        "body-lg": ["EB Garamond", "serif"],
+                        "headline-md": ["EB Garamond", "serif"],
+                        "display-lg-mobile": ["EB Garamond", "serif"],
+                        "bitter": ["Bitter", "serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "caption": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'EB Garamond', serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #fbf9f4;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
 </head>
-<body>
 
-  <!-- Site Header / Navigation Bar -->
-  <header class="site-header">
-    <nav class="container-max site-nav" aria-label="Main Navigation">
-      <a href="/" class="nav-brand">Khenchen Archive</a>
-      
-      <div class="nav-links">
-        <a href="/#library" class="nav-link">Library</a>
-        <a href="/course/index.html" class="nav-link active">Pathways</a>
-        <a href="/#lineage" class="nav-link">Lineage</a>
-        <a href="/#about" class="nav-link">About</a>
-      </div>
-
-      <div class="nav-actions">
-        <a href="/#support" class="btn-primary">Support</a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Main Content -->
-  <main class="container-max">
-    
-    <!-- Breadcrumb Navigation -->
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">Archive</a>
-      <span class="breadcrumb-separator">/</span>
-      <span aria-current="page">Pathways</span>
-    </nav>
-
-    <!-- Page Header -->
-    <header class="page-header">
-      <div class="page-eyebrow">
-        <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
-        <span>Curriculum &amp; Teachings</span>
-      </div>
-      <h1 class="page-title">The Jewel Ornament of Liberation</h1>
-      <p class="page-intro">
-        A structured, video-guided exposition of Gampopa's foundational masterwork by Khenchen Konchog Gyaltsen Rinpoche, detailing the complete path from the primary cause to ultimate buddhahood.
-      </p>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+    <!-- Shared Landing Page Header (TopNavBar) -->
+    <header class="bg-[#F7F1E5] border-b border-[#E5DEC9] top-0 z-50 sticky transition-shadow">
+        <nav
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-[1360px] mx-auto h-20">
+            <a href="../index.html" class="flex items-center gap-3.5 group focus:outline-none">
+                <img alt="Khenchen Rinpoche Logo" class="w-12 h-12 object-contain shrink-0" src="../images/logo.png" />
+                <span class="font-headline-md text-[26px] md:text-[31px] font-semibold tracking-tight text-[#032A6E]">
+                    Khenchen Rinpoche
+                </span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 h-full">
+                <a class="font-headline-sm text-[20px] font-medium text-[#032A6E] hover:text-[#7c0f2e] transition-colors duration-200"
+                    href="../index.html">Welcome</a>
+                <a class="font-headline-sm text-[20px] font-medium text-[#032A6E] hover:text-[#7c0f2e] transition-colors duration-200"
+                    href="../index.html#about">Biography</a>
+                <!-- Practice with 5-Card Sub-Dropdown -->
+                <div class="relative group flex items-center h-full">
+                    <a class="inline-flex items-center gap-1 font-headline-sm text-[20px] font-medium text-[#7c0f2e] transition-colors duration-200"
+                        href="../index.html#pathways">
+                        Practice
+                        <span
+                            class="material-symbols-outlined text-[20px] leading-none transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180">expand_more</span>
+                    </a>
+                    <div
+                        class="absolute left-0 top-full pt-1 w-72 opacity-0 invisible translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+                        <ul
+                            class="bg-[#F7F1E5] border border-[#E5DEC9] rounded-lg shadow-xl py-2 divide-y divide-[#032A6E]/10">
+                            <li>
+                                <a href="../index.html#pathways"
+                                    class="flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #1A2744;"></span>
+                                    <span>Study</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../index.html#pathways"
+                                    class="flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-[#032A6E]/30"
+                                        style="background-color: #FFFFFF;"></span>
+                                    <span>Listen</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="index.html" aria-current="page"
+                                    class="flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] font-semibold text-[#7c0f2e] bg-[#7c0f2e]/5">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #7C0F2E;"></span>
+                                    <span>The Jewel Ornament of Liberation</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../index.html#pathways"
+                                    class="flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #285E51;"></span>
+                                    <span>Reflect</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../index.html#pathways"
+                                    class="flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #FAB75F;"></span>
+                                    <span>Meditate</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="font-headline-sm text-[20px] font-medium text-[#032A6E] hover:text-[#7c0f2e] transition-colors duration-200"
+                    href="../index.html#announcements">News</a>
+                <a class="font-headline-sm text-[20px] font-medium text-[#032A6E] hover:text-[#7c0f2e] transition-colors duration-200"
+                    href="../index.html#support">Support</a>
+            </div>
+            <div class="flex md:hidden items-center">
+                <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
+                    aria-label="Toggle navigation menu"
+                    class="inline-flex items-center justify-center p-2 rounded-lg text-[#032A6E] hover:bg-[#032A6E]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#032A6E]/40">
+                    <span id="mobile-menu-icon" class="material-symbols-outlined text-[28px] leading-none">menu</span>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" aria-hidden="true"
+            class="md:hidden absolute inset-x-0 top-full grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-300 ease-out">
+            <div class="overflow-hidden">
+                <div
+                    class="bg-[linear-gradient(180deg,rgba(3,42,110,0.92)_0%,rgba(4,51,128,0.78)_62%,rgba(4,51,128,0.40)_88%,rgba(4,51,128,0)_100%)] backdrop-blur-md border-t border-[#F7C343]/30 px-6 pt-3 pb-10">
+                    <ul class="divide-y divide-white/10">
+                        <li><a data-mobile-nav-link
+                                class="block py-3.5 font-headline-sm text-[21px] font-medium text-white hover:text-[#F7C343] transition-colors"
+                                href="../index.html">Welcome</a></li>
+                        <li><a data-mobile-nav-link
+                                class="block py-3.5 font-headline-sm text-[21px] font-medium text-white hover:text-[#F7C343] transition-colors"
+                                href="../index.html#about">Biography</a></li>
+                        <li>
+                            <div class="flex items-center justify-between">
+                                <a data-mobile-nav-link
+                                    class="flex-1 py-3.5 font-headline-sm text-[21px] font-medium text-[#F7C343] transition-colors"
+                                    href="../index.html#pathways">Practice</a>
+                                <button type="button" id="mobile-practice-toggle" aria-expanded="false"
+                                    aria-controls="mobile-practice-submenu" aria-label="Toggle Practice submenu"
+                                    class="p-2 text-white/90 hover:text-[#F7C343] transition-colors focus:outline-none">
+                                    <span id="mobile-practice-icon"
+                                        class="material-symbols-outlined text-[24px] leading-none transition-transform duration-200">expand_more</span>
+                                </button>
+                            </div>
+                            <div id="mobile-practice-submenu" aria-hidden="true"
+                                class="grid grid-rows-[0fr] transition-all duration-200 ease-out">
+                                <div class="overflow-hidden">
+                                    <ul class="pl-4 pb-2 space-y-0.5 border-l border-white/20 ml-1">
+                                        <li><a data-mobile-nav-link href="../index.html#pathways"
+                                                class="block py-2 font-headline-sm text-[18px] text-white/90 hover:text-[#F7C343]">Study</a></li>
+                                        <li><a data-mobile-nav-link href="../index.html#pathways"
+                                                class="block py-2 font-headline-sm text-[18px] text-white/90 hover:text-[#F7C343]">Listen</a></li>
+                                        <li><a data-mobile-nav-link href="index.html"
+                                                class="block py-2 font-headline-sm text-[18px] text-[#F7C343] font-medium">The Jewel Ornament of Liberation</a></li>
+                                        <li><a data-mobile-nav-link href="../index.html#pathways"
+                                                class="block py-2 font-headline-sm text-[18px] text-white/90 hover:text-[#F7C343]">Reflect</a></li>
+                                        <li><a data-mobile-nav-link href="../index.html#pathways"
+                                                class="block py-2 font-headline-sm text-[18px] text-white/90 hover:text-[#F7C343]">Meditate</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a data-mobile-nav-link
+                                class="block py-3.5 font-headline-sm text-[21px] font-medium text-white hover:text-[#F7C343] transition-colors"
+                                href="../index.html#announcements">News</a></li>
+                        <li><a data-mobile-nav-link
+                                class="block py-3.5 font-headline-sm text-[21px] font-medium text-white hover:text-[#F7C343] transition-colors"
+                                href="../index.html#support">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <!-- Chapter Grid Section -->
-    <section aria-labelledby="chaptersHeading">
-      <h2 id="chaptersHeading" class="visually-hidden" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Chapters</h2>
-      
-      <div class="chapter-grid" id="chaptersGrid">
-        <!-- Dynamically rendered via /js/course-list.js from /data/chapters.json -->
-        <noscript>
-          <a href="/course/chapter-1.html" class="chapter-card">
-            <div class="chapter-card-thumb-wrapper">
-              <img src="/images/hero-portrait.jpg" alt="Chapter 1 Thumbnail" class="chapter-card-thumb" />
-              <div class="chapter-badge-number">Chapter 1</div>
-              <div class="chapter-badge-duration">
-                <span class="material-symbols-outlined">schedule</span>
-                <span>45 min</span>
-              </div>
+    <main class="flex-1">
+        <!-- Editorial Course Hero Banner (Monastic Burgundy matching Landing Page Card 3) -->
+        <section class="relative bg-[#7C0F2E] text-white overflow-hidden">
+            <img alt="" aria-hidden="true"
+                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[340px] md:h-[420px] w-auto opacity-[0.10]"
+                src="../images/syllable-ni.png" />
+            <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
+                <!-- Breadcrumb -->
+                <nav aria-label="Breadcrumb"
+                    class="flex flex-wrap items-center gap-2 font-label-md text-xs tracking-wider uppercase text-white/75 mb-6">
+                    <a href="../index.html" class="hover:text-[#F7C343] transition-colors">Welcome</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../index.html#pathways" class="hover:text-[#F7C343] transition-colors">Practice</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page" class="text-[#F7C343]">The Jewel Ornament of Liberation</span>
+                </nav>
+
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <img alt="" aria-hidden="true" class="h-9 w-auto object-contain"
+                            src="../images/training-jewel-ornament.png" />
+                        <span class="font-label-md text-xs font-semibold tracking-widest uppercase text-[#FAB75F]">
+                            Interactive Video Course Series
+                        </span>
+                    </div>
+                    <h1
+                        class="font-display-lg text-[36px] sm:text-[44px] md:text-[52px] leading-[1.1] font-semibold tracking-[-0.01em] text-white mb-5">
+                        The Jewel Ornament of Liberation
+                    </h1>
+                    <p class="font-body-lg text-[19px] sm:text-[21px] leading-relaxed text-white/90 max-w-2xl">
+                        A structured, interactive exposition of Gampopa’s foundational masterwork by Most Venerable
+                        Khenchen Konchog Gyaltsen Rinpoche — complete with synchronized keypoint slides, takeaways,
+                        refuge &amp; dedication chants, and printable study handouts.
+                    </p>
+                </div>
+
+                <!-- Feature Highlights Strip -->
+                <div
+                    class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-8 gap-y-3 font-label-md text-xs tracking-wider uppercase text-white/85">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">play_circle</span>
+                        <span><strong id="teaching-count" class="text-white">7</strong> Video Teachings</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">auto_awesome</span>
+                        <span>Timed Keypoints &amp; Takeaways</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">graphic_eq</span>
+                        <span>Refuge &amp; Dedication Chants</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">download</span>
+                        <span>Printable PDF Handouts</span>
+                    </span>
+                </div>
             </div>
-            <div class="chapter-card-body">
-              <h2 class="chapter-card-title">Chapter 1: The Primary Cause</h2>
-              <p class="chapter-card-blurb">An introduction to Buddha-nature (Tathagatagarbha) as the fundamental ground of enlightenment.</p>
-              <div class="chapter-card-footer">
-                <span class="chapter-cta">Watch Chapter <span class="material-symbols-outlined">arrow_forward</span></span>
-              </div>
+        </section>
+
+        <!-- Teachings Grid -->
+        <section aria-labelledby="teachings-heading" class="py-14 md:py-20">
+            <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 border-b border-[#E5DEC9] pb-5">
+                    <div>
+                        <span class="font-label-md text-xs font-semibold tracking-widest uppercase text-[#7C0F2E]">
+                            Curriculum
+                        </span>
+                        <h2 id="teachings-heading"
+                            class="font-headline-md text-[30px] md:text-[36px] font-semibold text-[#1A2744] mt-1">
+                            Select a Teaching
+                        </h2>
+                    </div>
+                    <p class="font-body-md text-[17px] text-[#574143]">
+                        Follow sequentially or jump directly to any teaching and its keypoint summaries.
+                    </p>
+                </div>
+
+                <div id="lesson-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Rendered dynamically from ./lessons/index.js by ./course-landing.js -->
+                </div>
             </div>
-          </a>
-        </noscript>
-      </div>
-    </section>
+        </section>
+    </main>
 
-  </main>
-
-  <!-- Site Footer (Identical to Landing Page) -->
-  <footer class="site-footer">
-    <div class="container-max">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-title">Khenchen Archive</div>
-          <p class="footer-brand-desc">
-            A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
-          </p>
+    <!-- Shared Landing Page Footer -->
+    <footer class="bg-surface-container-high border-t border-outline-variant mt-auto">
+        <div
+            class="w-full py-12 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+            <div class="col-span-1 space-y-4">
+                <div class="font-headline-sm text-headline-sm text-primary font-bold">
+                    Khenchen Archive
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label-md text-label-md font-bold text-secondary">Institutional Links</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html">Drikung Kagyu Foundation</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html">Garchen Institute</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html">Tibetan Heritage Fund</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label-md text-label-md font-bold text-secondary">Support/Offerings</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html#support">General Fund</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html#support">Sponsorship Program</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html#support">Volunteer</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label-md text-label-md font-bold text-secondary">Contact</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html#support">Archive Enquiries</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                            href="../index.html#support">Technical Support</a></li>
+                    <li class="pt-4 flex gap-4">
+                        <span class="material-symbols-outlined text-primary-container" aria-hidden="true">mail</span>
+                        <span class="material-symbols-outlined text-primary-container" aria-hidden="true">language</span>
+                    </li>
+                </ul>
+            </div>
         </div>
-
-        <div>
-          <h3 class="footer-col-title">Institutional Links</h3>
-          <ul class="footer-links">
-            <li><a href="#" class="footer-link">Drikung Kagyu Foundation</a></li>
-            <li><a href="#" class="footer-link">Garchen Institute</a></li>
-            <li><a href="#" class="footer-link">Tibetan Heritage Fund</a></li>
-          </ul>
+        <div
+            class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4">
+            <p class="font-body-md text-body-md text-on-surface-variant">
+                © 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.
+            </p>
+            <div class="flex gap-6">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                    href="../index.html">Terms of Use</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:underline decoration-tertiary"
+                    href="../index.html">Privacy Policy</a>
+            </div>
         </div>
+    </footer>
 
-        <div>
-          <h3 class="footer-col-title">Support/Offerings</h3>
-          <ul class="footer-links">
-            <li><a href="#" class="footer-link">General Fund</a></li>
-            <li><a href="#" class="footer-link">Sponsorship Program</a></li>
-            <li><a href="#" class="footer-link">Volunteer</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col-title">Contact</h3>
-          <ul class="footer-links">
-            <li><a href="#" class="footer-link">Archive Enquiries</a></li>
-            <li><a href="#" class="footer-link">Technical Support</a></li>
-            <li class="footer-social-icons">
-              <a href="#" class="footer-social-icon" aria-label="Email Archive">
-                <span class="material-symbols-outlined">mail</span>
-              </a>
-              <a href="#" class="footer-social-icon" aria-label="Website">
-                <span class="material-symbols-outlined">language</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copyright">
-          &copy; 2024 Khenchen Konchog Gyaltsen Rinpoche Archive. All rights reserved.
-        </p>
-        <div class="footer-legal-links">
-          <a href="#" class="footer-legal-link">Terms of Use</a>
-          <a href="#" class="footer-legal-link">Privacy Policy</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="/js/utils.js"></script>
-  <script src="/js/course-list.js"></script>
+    <script type="module" src="./course-landing.js"></script>
 </body>
+
 </html>
