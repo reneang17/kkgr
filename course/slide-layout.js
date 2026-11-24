@@ -30,8 +30,7 @@
  * a slide typography number.
  */
 
-(function (global) {
-  'use strict';
+const globalObj = typeof window !== 'undefined' ? window : globalThis;
 
   /* ======================================================================
      DESIGN TOKENS
@@ -639,9 +638,9 @@
     if (typeof ResizeObserver === 'function') {
       new ResizeObserver(scheduleRefresh).observe(stage);
     } else {
-      global.addEventListener('resize', scheduleRefresh);
+      globalObj.addEventListener('resize', scheduleRefresh);
     }
-    global.addEventListener('orientationchange', scheduleRefresh);
+    globalObj.addEventListener('orientationchange', scheduleRefresh);
     document.addEventListener('fullscreenchange', scheduleRefresh);
     document.addEventListener('webkitfullscreenchange', scheduleRefresh);
     // Resizes that happened while the page was hidden are reconciled on return.
@@ -670,9 +669,9 @@
      ====================================================================== */
 
   function isDevEnvironment() {
-    const host = global.location ? global.location.hostname : '';
+    const host = globalObj.location ? globalObj.location.hostname : '';
     const debugFlag =
-      global.location && /[?&]slideDebug=1/.test(global.location.search || '');
+      globalObj.location && /[?&]slideDebug=1/.test(globalObj.location.search || '');
     return debugFlag || host === 'localhost' || host === '127.0.0.1' || host === '';
   }
 
@@ -712,30 +711,29 @@
     return failures;
   }
 
-  global.KKGRSlideLayout = {
-    DESIGN,
-    MEDIUM_DESIGN,
-    COMPACT_DESIGN,
-    CANVASES,
-    MIN_READABLE_BODY_PX,
-    designFor,
-    TOKENS,
-    FIT_MIN,
-    FIT_MAX,
-    FIT_STEP,
-    STEP_COUNT,
-    HEADING_FIT_MIN,
-    HEADING_FIT_MAX,
-    HEADING_STEP_COUNT,
-    headingFitAt,
-    SPACING_MIN,
-    fitAt,
-    typographyFor,
-    createSlideLayout,
-    audit
-  };
+export const KKGRSlideLayout = {
+  DESIGN,
+  MEDIUM_DESIGN,
+  COMPACT_DESIGN,
+  CANVASES,
+  MIN_READABLE_BODY_PX,
+  designFor,
+  TOKENS,
+  FIT_MIN,
+  FIT_MAX,
+  FIT_STEP,
+  STEP_COUNT,
+  HEADING_FIT_MIN,
+  HEADING_FIT_MAX,
+  HEADING_STEP_COUNT,
+  headingFitAt,
+  SPACING_MIN,
+  fitAt,
+  typographyFor,
+  createSlideLayout,
+  audit,
+};
 
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = global.KKGRSlideLayout;
-  }
-})(typeof window !== 'undefined' ? window : globalThis);
+globalObj.KKGRSlideLayout = KKGRSlideLayout;
+
+export default KKGRSlideLayout;

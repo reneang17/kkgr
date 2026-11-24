@@ -1,0 +1,25 @@
+/**
+ * shared/site.css
+ * Base typography, icon defaults, and reusable page utilities shared by
+ * index.html, course/index.html, course/watch.html, and future pages.
+ */
+
+body {
+  font-family: 'EB Garamond', serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #fbf9f4;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.lineage-gradient {
+  background: linear-gradient(180deg, rgba(124, 15, 46, 0.95) 0%, rgba(124, 15, 46, 1) 100%);
+}
+
+.reading-container {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}

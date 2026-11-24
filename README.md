@@ -1,344 +1,236 @@
-# Khenchen Konchog Gyaltshen Rinpoche Archive
+# Khenchen Konchog Gyaltshen Rinpoche Archive (`kkgr`)
 
-A digital archive and landing page dedicated to preserving the wisdom teachings of the Most Venerable Khenchen Konchog Gyaltshen Rinpoche and the Drikung Kagyu tradition of Tibetan Buddhism.
+Digital archive, landing site, and interactive video teaching platform preserving the Dharma teachings of Most Venerable **Khenchen Konchog Gyaltshen Rinpoche** (note spelling: **Gyaltshen**) and the Drikung Kagyu lineage.
 
-**Live:** `http://localhost:3000` (dev server)
-**Repository:** [github.com/reneang17/kkgr](https://github.com/reneang17/kkgr)
-
----
-
-## Quick Start
-
-```bash
-npm run dev
-```
-
-Opens a local server at `http://localhost:3000`. No build step required.
+> **For AI Assistants & Contributors:** This document is the authoritative architectural map for this repository. Read the **Deployment Constraint**, **Architecture**, and **Invariants** sections before modifying files.
 
 ---
 
-## Project Structure
+## 1. Quick Start & Commands
 
-```
+Requires Node.js (ESM `"type": "module"`).
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite dev server at `http://localhost:3000` |
+| `npm run build` | Build production multi-page bundle into `dist/` (and copy course runtime assets) |
+| `npm run preview` | Preview the `dist/` build locally at `http://localhost:3000` |
+| `npm test` | Run all 4 zero-dependency Node test suites (216 checks) |
+
+### What `npm test` Verifies
+
+1. [`course/tests/slide-layout.test.js`](course/tests/slide-layout.test.js) — Deterministic 16:9 canvas selection, typography bounds, monotonicity, title-safe inset clearance.
+2. [`course/tests/slide-utils.test.mjs`](course/tests/slide-utils.test.mjs) — Slide factory descriptor contracts (no rem font sizes, refuge/dedication gating, chant audio metadata).
+3. [`course/tests/assets.test.mjs`](course/tests/assets.test.mjs) — Every slide image, chant audio file, and PDF handout referenced by every registered lesson exists and is non-empty under `course/`.
+4. [`course/tests/shared-utils.test.mjs`](course/tests/shared-utils.test.mjs) — Shared timestamp parsing/formatting (`course/utils/time.js`) and relative URL resolution (`shared/site-config.js`).
+
+Always run `npm test && npm run build` after changes.
+
+---
+
+## 2. Critical Deployment Constraint (Three Serving Modes)
+
+This site is intentionally built with **vanilla HTML, CSS, and native ES modules** (no React/TypeScript/JSX runtime) so it works **identically** in all three environments:
+
+1. **Vite dev server** (`npm run dev`)
+2. **Vite production build** (`npm run build` → `dist/`, configured with `base: './'`)
+3. **Static repo-root hosting** (e.g., GitHub Pages serving the repo root directly without a build step, including at a subpath like `/kkgr/`)
+
+**Rules that keep all three modes working:**
+- Use **relative URLs** (`./...`, `../...`), never root-absolute paths (`/images/...`, `/course/...`).
+- When referencing a static image from a **JavaScript module**, resolve it with `new URL('../images/logo.png', import.meta.url).href` so both native browsers and Vite's bundler resolve/hash it automatically.
+- Do **not** introduce TypeScript, JSX, Vite-only virtual modules, or compile-time HTML transforms that break direct repo-root serving.
+- Course runtime assets (`slides/`, `audio/`, `handouts/`) live under `course/` and are copied to `dist/course/` by `copyCourseAssets()` in [`vite.config.js`](vite.config.js).
+
+---
+
+## 3. Repository Structure
+
+```text
 kkgr/
-├── index.html          # Single-page landing (all sections, styles, config)
-├── package.json        # Dev server scripts
-├── images/
-│   ├── hero-portrait.jpg       # Khenchen Rinpoche portrait (hero section)
-│   └── sacred-offerings.jpg    # Offerings image (support section)
-└── README.md
-```
-
-### Current Architecture: Static Single-File HTML
-
-The entire site lives in **one file** (`index.html`). This file contains:
-
-1. **Tailwind CSS config** (lines 11–101) — loaded via CDN Play script
-2. **Custom CSS** (lines 103–120) — body defaults, Material Icons config, utility classes
-3. **HTML sections** (lines 122–343) — all page content as semantic `<section>` elements
-4. **JavaScript** (lines 344–373) — scroll shadow + intersection observer animations
-
-There is **no build pipeline**, no bundler, and no framework. Tailwind is loaded from the CDN at runtime.
-
----
-
-## Technology Stack
-
-| Layer        | Technology                  | Notes                                                  |
-| ------------ | --------------------------- | ------------------------------------------------------ |
-| **CSS**      | Tailwind CSS v3 (CDN Play) | Runtime JIT via `cdn.tailwindcss.com`                   |
-| **Fonts**    | Google Fonts                | EB Garamond (serif headings/body), Inter (labels/UI)    |
-| **Icons**    | Material Symbols Outlined   | Google variable icon font                               |
-| **Server**   | `serve` (Vercel)            | Zero-config static file server via npx                  |
-| **JS**       | Vanilla JavaScript          | IntersectionObserver for scroll animations               |
-
-### External CDN Dependencies
-
-These are loaded at runtime from external CDNs. **If any go offline, the site breaks:**
-
-```
-https://cdn.tailwindcss.com?plugins=forms,container-queries   → Tailwind JIT
-https://fonts.googleapis.com/css2?family=EB+Garamond          → Serif font
-https://fonts.googleapis.com/css2?family=Inter                → Sans-serif font
-https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined → Icons
-```
-
-> **Production note:** The Tailwind CDN Play script is explicitly [not recommended for production](https://tailwindcss.com/docs/installation/play-cdn). A migration to a proper build pipeline (see [Future: Routing & Framework Migration](#future-routing--framework-migration)) is required before production deployment.
-
----
-
-## Design System
-
-The design system follows **Material Design 3** color token naming conventions, customized for a scholarly Buddhist archive aesthetic.
-
-### Color Palette
-
-All colors are defined in the Tailwind config (`tailwind.config.theme.extend.colors`):
-
-| Token                    | Hex       | Usage                                                |
-| ------------------------ | --------- | ---------------------------------------------------- |
-| `primary`                | `#7c0f2e` | **Deep Burgundy** — buttons, accents, branding       |
-| `primary-container`      | `#7c0f2e` | Burgundy section backgrounds (lineage, sutras card)   |
-| `on-primary`             | `#ffffff` | Text on burgundy backgrounds                          |
-| `secondary`              | `#3f5aab` | **Monastic Blue** — footer headings                   |
-| `tertiary`               | `#3c2300` | **Dark brown** — text on saffron backgrounds          |
-| `surface`                | `#fbf9f4` | **Warm Ivory/Parchment** — main canvas                |
-| `on-surface`             | `#1b1c19` | Primary body text                                     |
-| `on-surface-variant`     | `#574143` | Secondary/muted text                                  |
-| `outline-variant`        | `#ddbfc2` | Borders and dividers                                  |
-| `error`                  | `#ba1a1a` | Error states                                          |
-
-#### Inline Colors (not in Tailwind config)
-
-Some section backgrounds use inline `style` attributes instead of Tailwind tokens:
-
-| Color       | Element                          | Notes                             |
-| ----------- | -------------------------------- | --------------------------------- |
-| `#244191`   | Hero section background          | Monastic blue                     |
-| `#1A2744`   | Tantras pathway card             | Dark navy blue                    |
-| `#285E51`   | Oral Instructions pathway card   | Forest green                      |
-| `#FAB75F`   | Lineage pathway card + Recent Discoveries section | Saffron/gold   |
-
-> **Refactoring opportunity:** These inline colors should be added to the Tailwind config as named tokens (e.g., `hero-blue`, `saffron`) for consistency.
-
-### Typography
-
-| Token              | Font           | Size  | Weight | Usage                       |
-| ------------------ | -------------- | ----- | ------ | --------------------------- |
-| `display-lg`       | EB Garamond    | 48px  | 600    | Hero title (desktop)        |
-| `display-lg-mobile`| EB Garamond    | 32px  | 600    | Hero title (mobile)         |
-| `headline-md`      | EB Garamond    | 32px  | 500    | Section headings            |
-| `headline-sm`      | EB Garamond    | 24px  | 500    | Card titles, nav links      |
-| `body-lg`          | EB Garamond    | 20px  | 400    | Lead paragraphs             |
-| `body-md`          | EB Garamond    | 18px  | 400    | Body text                   |
-| `caption`          | EB Garamond    | 16px  | 400    | Metadata, secondary info    |
-| `label-md`         | Inter          | 14px  | 500    | Buttons, labels, UI text    |
-
-### Spacing Tokens
-
-| Token            | Value    | Usage                                |
-| ---------------- | -------- | ------------------------------------ |
-| `unit`           | `8px`    | Base spacing unit                    |
-| `gutter`         | `24px`   | Gap between columns/nav items        |
-| `margin-mobile`  | `16px`   | Page margin on mobile                |
-| `margin-desktop` | `64px`   | Page margin on desktop               |
-| `container-max`  | `1200px` | Max content width                    |
-| `reading-width`  | `720px`  | Optimal reading line length          |
-
----
-
-## Page Sections (in DOM order)
-
-Each section is a candidate for becoming its own **component or page** during a framework migration:
-
-| #  | Section Name             | HTML Lines  | Background         | Purpose                                        |
-| -- | ------------------------ | ----------- | ------------------- | ---------------------------------------------- |
-| 1  | **Header/Nav**           | 124–145     | `surface`           | Sticky top nav, search, "Support" CTA          |
-| 2  | **Hero**                 | 148–175     | `#244191` (blue)    | Main landing, portrait, "Enter Library" CTA    |
-| 3  | **Curated Pathways**     | 177         | `surface`           | 4 category cards (Sutras, Tantras, Oral, Lineage) |
-| 4  | **Drikung Kagyu Lineage**| 179–206     | `primary-container` | Lineage history, quote, "View Lineage Tree"    |
-| 5  | **Recent Discoveries**   | 208–264     | `#FAB75F` (saffron) | 3 recent archive items                         |
-| 6  | **Support/Offerings**    | 266–293     | `surface-container`  | Donation CTA with image                        |
-| 7  | **Footer**               | 296–343     | `surface-container-high` | Links, copyright, social icons            |
-
-### JavaScript Behavior (lines 344–373)
-
-1. **Scroll shadow:** Adds `shadow-md` class to `<header>` when `scrollY > 20`
-2. **Scroll-triggered fade-in:** Uses `IntersectionObserver` (threshold 0.1) to add `opacity-100` and remove `translate-y-10` on each `section > div` when it enters the viewport
-
----
-
-## Navigation Links (current)
-
-All navigation links currently point to `href="#"` (no routing):
-
-| Link Text              | Location          | Future Target Page           |
-| ---------------------- | ----------------- | ---------------------------- |
-| Library                | Header nav        | `/library`                   |
-| Pathways               | Header nav        | `/pathways`                  |
-| Lineage                | Header nav        | `/lineage`                   |
-| About                  | Header nav        | `/about`                     |
-| Search                 | Header search     | `/search?q=...`              |
-| Support (button)       | Header            | `/support` or `/donate`      |
-| Enter Library (button) | Hero              | `/library`                   |
-| Learn More (button)    | Hero              | `/about`                     |
-| View All Categories    | Curated Pathways  | `/pathways`                  |
-| EXPLORE (×4 cards)     | Curated Pathways  | `/pathways/sutras`, `/pathways/tantras`, etc. |
-| View Lineage Tree      | Lineage section   | `/lineage`                   |
-| View All New Additions | Recent Discoveries| `/library?filter=recent`     |
-| Make an Offering       | Support section   | `/donate`                    |
-| Footer links           | Footer            | Various internal/external    |
-| Terms of Use           | Footer            | `/terms`                     |
-| Privacy Policy         | Footer            | `/privacy`                   |
-
----
-
-## Future: Routing & Framework Migration
-
-### Why a Framework Is Needed
-
-The current single-file HTML approach has limitations that will surface as the archive grows:
-
-1. **No routing** — All links point to `#`. Multi-page navigation requires a router.
-2. **No component reuse** — The header and footer are duplicated if you add more pages.
-3. **CDN-only Tailwind** — Cannot tree-shake unused CSS or use `@apply` directives.
-4. **No data layer** — Archive items (teachings, manuscripts, audio) are hardcoded HTML.
-5. **No search** — The search input is cosmetic.
-
-### Recommended Migration Path: Next.js (App Router)
-
-For a content-heavy scholarly archive, **Next.js** is the recommended framework:
-
-```bash
-npx -y create-next-app@latest ./ --typescript --tailwind --eslint --app --src-dir
-```
-
-#### Proposed Route Structure
-
-```
-src/app/
-├── layout.tsx              # Root layout (Header + Footer shared)
-├── page.tsx                # Landing page (current index.html)
-├── library/
-│   ├── page.tsx            # Archive browser (grid of teachings)
-│   └── [slug]/page.tsx     # Individual teaching reader
-├── pathways/
-│   ├── page.tsx            # All categories
-│   └── [category]/page.tsx # Filtered view (sutras, tantras, etc.)
-├── lineage/
-│   └── page.tsx            # Lineage tree / history
-├── about/
-│   └── page.tsx            # About the archive
-├── support/
-│   └── page.tsx            # Donation / offerings
-├── search/
-│   └── page.tsx            # Search results
-├── terms/
-│   └── page.tsx            # Terms of use
-└── privacy/
-    └── page.tsx            # Privacy policy
-```
-
-#### Component Extraction Plan
-
-Extract these reusable components from the current HTML:
-
-```
-src/components/
-├── Header.tsx              # Lines 124–145 → sticky nav, search, CTA
-├── Footer.tsx              # Lines 296–343 → links, copyright
-├── HeroSection.tsx         # Lines 148–175 → hero with portrait
-├── PathwayCard.tsx         # Single card from line 177 → reusable for all 4
-├── LineageSection.tsx      # Lines 179–206 → burgundy lineage block
-├── DiscoveryItem.tsx       # Single item (lines 221–233) → reusable list item
-├── SupportSection.tsx      # Lines 266–293 → donation CTA
-└── ui/
-    ├── Button.tsx          # Primary/secondary/outline button variants
-    ├── SectionHeading.tsx  # Section title + subtitle + "View All" link
-    └── MetadataChip.tsx    # Tags for categorizing teachings
-```
-
-#### Tailwind Config Migration
-
-Move from CDN to installed Tailwind:
-
-```bash
-npm install -D tailwindcss @tailwindcss/forms postcss autoprefixer
-```
-
-Then transfer the current inline config to `tailwind.config.ts`:
-
-```typescript
-// tailwind.config.ts
-import type { Config } from 'tailwindcss'
-
-const config: Config = {
-  darkMode: 'class',
-  content: ['./src/**/*.{ts,tsx}'],
-  theme: {
-    extend: {
-      colors: {
-        'primary':                '#7c0f2e',
-        'primary-container':      '#7c0f2e',
-        'on-primary':             '#ffffff',
-        'secondary':              '#3f5aab',
-        'surface':                '#fbf9f4',
-        'on-surface':             '#1b1c19',
-        'on-surface-variant':     '#574143',
-        // ... rest of current config
-        // ADD these currently-inline colors:
-        'hero-blue':              '#244191',
-        'saffron':                '#FAB75F',
-        'pathway-navy':           '#1A2744',
-        'pathway-forest':         '#285E51',
-      },
-      fontFamily: {
-        serif: ['EB Garamond', 'serif'],
-        sans: ['Inter', 'sans-serif'],
-      },
-      // ... spacing, fontSize, borderRadius from current config
-    },
-  },
-}
-```
-
-#### Data Layer (for dynamic content)
-
-Archive items should be extracted from hardcoded HTML into a data source:
-
-**Option A: Markdown/MDX files** (simplest, good for static content)
-```
-content/
-├── teachings/
-│   ├── five-fold-path-mahamudra.mdx
-│   ├── commentary-37-practices.mdx
-│   └── drikung-phowa.mdx
-└── pathways/
-    ├── sutras.mdx
-    ├── tantras.mdx
-    ├── oral-instructions.mdx
-    └── lineage.mdx
-```
-
-**Option B: Headless CMS** (for non-technical editors)
-- Sanity, Contentful, or Strapi for managing teachings, categories, and metadata
-
-### Alternative: Vite + React (lighter weight)
-
-If SSR/SEO is not a priority and the site remains mostly a single-page app:
-
-```bash
-npx -y create-vite@latest ./ --template react-ts
-```
-
-Use `react-router-dom` for client-side routing:
-
-```bash
-npm install react-router-dom
+├── index.html                        # Main landing page
+├── package.json                      # ESM project ("type": "module"), scripts, Vite devDependency
+├── vite.config.js                    # Multi-page build (index, course/index, course/watch) + asset copy
+├── README.md                         # This guide
+│
+├── shared/                           # Site-wide foundation shared across ALL pages
+│   ├── tailwind-config.js            # Single source of truth for Tailwind colors, fonts, spacing
+│   ├── site.css                      # Shared base body typography, Material Symbols defaults, utilities
+│   ├── site-config.js                # Pure data: brand, nav links, Practice dropdown, footer columns + resolveSiteHref()
+│   └── site-chrome.js                # Renders #site-header & #site-footer, wires scroll shadow & mobile menu
+│
+├── landing/                          # Landing page (index.html) scripts
+│   └── landing.js                    # Boots site chrome, scroll reveal, unified crossfade carousels, poster lightbox
+│
+├── course/                           # Interactive course: "The Jewel Ornament of Liberation"
+│   ├── index.html                    # Course curriculum overview (forwards legacy ?lesson= links to watch.html)
+│   ├── watch.html                    # Interactive video player page (?lesson=<id>)
+│   ├── course-landing.js             # Renders lesson cards from lessons/index.js (does NOT import player.js)
+│   ├── watch-chrome.js               # Breadcrumb, "Teaching N of M" badge, subtitle, prev/next lesson navigation
+│   ├── player.js                     # Core YouTube IFrame adapter, 100ms timeline loop, overlays, chapters, fullscreen, chants
+│   ├── player.css                    # Scoped stylesheet (.kkgr-player-scope) harmonized with archive design tokens
+│   ├── slide-layout.js               # Deterministic 16:9 canvas FIT + uniform SCALE engine (owns all slide font sizes)
+│   ├── utils/
+│   │   └── time.js                   # Shared parseTimestamp() & formatTime()
+│   ├── slide-utils/                  # Pure-data slide descriptor factories
+│   │   ├── index.js                  # Public re-exports + window back-compat shim
+│   │   ├── announcement.js           # Lower-third burgundy banner (does not pause)
+│   │   ├── coming-up.js              # Pre-topic stopping slide (full-bleed artwork)
+│   │   ├── takeaways.js              # Post-topic stopping slide (frosted card)
+│   │   ├── final-slide.js            # Closing "Thank you" stopping slide
+│   │   ├── image-slide.js            # Full-frame image stopping slides: imageSlide(), refuge(), dedication()
+│   │   ├── generic.js                # Generic stoppingSlide(), timedPanel(), segment()
+│   │   └── reading-time.js           # WPM reading duration estimator & argument normalizer
+│   ├── lessons/                      # Pure-data lesson descriptors (no DOM, no player calls)
+│   │   ├── index.js                  # Lesson registry (LESSONS map, DEFAULT_LESSON_ID, lessonUrl, resolveLessonId, loadLesson)
+│   │   ├── credits.js                # Reusable third-party image/text acknowledgements
+│   │   └── jewel-ornament-01..07.js  # Individual teaching descriptors (videoId, segments, slides, credits, handout)
+│   ├── slides/                       # Slide artwork (coming-up-bg.png, takeaways-bg.png, refuge.webp, dedication.webp, slide-1.png)
+│   ├── audio/                        # Chant recordings (refuge.mp3, dedication.mp3)
+│   ├── handouts/                     # Printable PDF handouts (jewel-ornament-01..07-points-to-remember.pdf)
+│   └── tests/                        # Zero-dependency Node test scripts
+│
+└── images/                           # Site-wide static images (hero, biography, study-practice, announcements, syllables, icons, logo)
 ```
 
 ---
 
-## Design Origin
+## 4. Architecture Overview
 
-This site was generated from a [Google Stitch](https://stitch.withgoogle.com) project:
+### 4.1 Shared Site Foundation (`shared/`)
 
-- **Project:** Khenchen Konchog Gyaltshen Archive (ID: `5442178644354454007`)
-- **Screen:** Archive Landing Page - Curated Pathways & Burgundy Lineage (ID: `906b67332a194019bbf6ff5f960cfa95`)
+Every HTML page includes:
+1. Tailwind Play CDN (`https://cdn.tailwindcss.com`), Google Fonts, and Material Symbols Outlined.
+2. `<link rel="stylesheet" href=".../shared/site.css" />`
+3. Declarative chrome mount points (with `min-h-[80px]` on the header to prevent layout shift):
+   ```html
+   <header id="site-header" data-root="." data-page="index.html" data-active="welcome"
+       class="bg-[#F7F1E5] border-b border-[#E5DEC9] top-0 z-50 sticky transition-shadow min-h-[80px]"></header>
+   ...
+   <footer id="site-footer" class="bg-surface-container-high border-t border-outline-variant mt-auto"></footer>
+   ```
+4. A page entry module (`landing/landing.js`, `course/course-landing.js`, or `course/watch-chrome.js`) that imports `shared/tailwind-config.js` and calls `initSiteChrome()`.
 
-The design system is inspired by the principles of a **silent library and meditation hall**, using classic serif typography, warm ivory tones, and deep burgundy accents to evoke scholarly reverence.
+`initSiteChrome()` reads `data-root`, `data-page`, `data-active`, and `data-active-practice` from `#site-header`, translates every repo-root path in `shared/site-config.js` via `resolveSiteHref()`, renders the desktop nav + Practice dropdown + mobile drawer + footer, and wires scroll-shadow and keyboard/click-outside menu controls.
+
+### 4.2 Landing Page (`index.html` + `landing/landing.js`)
+
+Sections in DOM order:
+1. **Header** (`#site-header`, rendered by `shared/site-chrome.js`)
+2. **Hero** — Deep Royal Blue (`#043380`), stationary Tibetan HUM backdrop (`images/hum.png`), headline, CTAs (`Enter Library` → `course/index.html`, `Learn More` → `#pathways`), and 3-photo crossfade carousel (`[data-hero-slide]`, `[data-hero-dot]`).
+3. **Study, Reflection & Practice** (`#pathways`) — Contemplative maroon quote banner (`[data-study-quote]`) paired with 5-photo ambient carousel (`[data-study-photo]`), followed by 5 pathway cards featuring the OM MANI PADME HUM seed syllables (`Study`, `Listen`, `The Jewel Ornament of Liberation`, `Reflect`, `Meditate`).
+4. **Biography** (`#about`) — Monastic burgundy (`bg-primary-container`) with archival portraits, bio summary, and quote from Tashi Samdup.
+5. **Announcements** (`#announcements`) — Monastic saffron (`#FAB75F`), 3 poster cards with an accessible full-poster lightbox modal (`#poster-lightbox`). Note: `openPoster()` resolves the active card `<img>` URL directly so it works with Vite-hashed production builds as well as static hosting.
+6. **Support the Living Archive** (`#support`) — Sacred offerings image, fund cards, and donation CTA.
+7. **Footer** (`#site-footer`, rendered by `shared/site-chrome.js`).
+
+All three carousels share `initCrossfadeCarousel()` in `landing/landing.js`, which honors `prefers-reduced-motion`.
+
+### 4.3 Interactive Course System (`course/`)
+
+The course is cleanly split into **4 decoupled layers**:
+
+| Layer | Files | Responsibility |
+| --- | --- | --- |
+| **1. Pure Content Data** | `course/lessons/*.js`, `course/lessons/credits.js`, `course/slide-utils/*.js` | Video IDs, timestamps, segments, slide descriptors, credits, handout paths. Zero DOM or CSS. |
+| **2. Slide Layout Model** | `course/slide-layout.js` | Deterministic 16:9 logical canvas (`1600×900` full, `1200×675` medium, `900×506.25` compact). Bisects a monotonic fit parameter `f ∈ [0.70, 1.00]` to fit content, then uniformly scales the canvas via CSS transform. |
+| **3. Player Engine** | `course/player.js`, `course/player.css` | YouTube IFrame API adapter, 100ms timeline sync loop, stopping-slide queue, lower-third announcements, timed side panels, segments list & chapters drawer, custom scroll indicator, chant `<audio>` playback, native + iOS pseudo-fullscreen. |
+| **4. Course Site Chrome** | `course/course-landing.js`, `course/watch-chrome.js` | Curriculum grid on `course/index.html`; breadcrumb, teaching counter, and prev/next navigation on `course/watch.html`. |
+
+**Slide priority when timestamps collide (`< 0.2s` apart):**
+`takeaways` (1) → `coming-up` (2) → `final` (3) → `image`/`refuge`/`dedication` (4) → other stopping slides (5) → `announcement` (6, deferred until video resumes) → timed side panels (7).
+
+**Special slide behaviors:**
+- `refuge()` sets `openFromSegment: true, onTimeline: false, segmentPlacement: 'before'` — offered above "Start of the Video" as an optional invitation; never auto-fires on play.
+- `dedication()` sets `openFromSegment: true, onTimeline: true, segmentPlacement: 'after'` — fires at the end of the teaching *and* can be opened directly from the segments list.
+- Inline `*text*` in slide bullets or credit notes renders as `<em>text</em>` safely via DOM text nodes (`appendWithEmphasis`), never `innerHTML`.
 
 ---
 
-## Scripts
+## 5. Non-Negotiable Invariants (Read Before Editing)
 
-| Command         | Description                              |
-| --------------- | ---------------------------------------- |
-| `npm run dev`   | Start dev server on `http://localhost:3000` |
-| `npm run start` | Alias for `npm run dev`                  |
+1. **Slide typography sizes live ONLY in `course/slide-layout.js`.** Never add fixed or `rem`/`cqw` font sizes to `.slide-heading`, `.slide-bullets`, or `.slide-label` in `course/player.css`, and never return default `rem` sizes from `course/slide-utils/*` factories (`slide-utils.test.mjs` enforces this).
+2. **Lesson files stay pure data.** Never access `document`, `window`, or player internals inside `course/lessons/*.js`.
+3. **Player CSS stays scoped under `.kkgr-player-scope`.** Tailwind Play CDN injects Preflight resets at runtime; the `.kkgr-player-scope` prefix guarantees player rules win specificity.
+4. **Never enable YouTube's native fullscreen (`fs: 0` in `player.js`).** YouTube's iframe fullscreen hides all DOM slide overlays and chapters menus; the player's own fullscreen controller (with iOS Safari pseudo-fullscreen fallback) must remain the only fullscreen path.
+5. **Never import `player.js` in `course/course-landing.js`.** The course overview page must stay lightweight and must not load the YouTube IFrame API.
+6. **Image slides use `imageFit: 'contain'`** by default so text baked into Refuge/Dedication artwork is never cropped.
+7. **Asset resolution in `player.js`:** Slide background URLs are resolved against `document.baseURI` (`new URL(url, document.baseURI).href`) before writing `--slide-bg` so relative `slides/...` paths work even when `player.css` is extracted into `dist/assets/*.css`.
+8. **Legacy `?lesson=<id>` redirect:** Keep the inline redirect script at the top of `course/index.html` so older `/course/?lesson=...` bookmarks forward seamlessly to `watch.html`.
 
 ---
 
-## License
+## 6. Recipes for Common Changes (AI Playbook)
 
-© 2024 Khenchen Konchog Gyaltshen Rinpoche Archive. All rights reserved.
+### Update Top Navigation or Footer Links
+Edit [`shared/site-config.js`](shared/site-config.js). Author all internal paths relative to the repo root (e.g., `'index.html#about'`, `'course/index.html'`, `'news.html'`). Every page automatically gets the updated nav/footer.
+
+### Change Colors, Fonts, or Spacing Tokens
+Edit [`shared/tailwind-config.js`](shared/tailwind-config.js) (for Tailwind utilities across all pages) and, if styling the course player chrome, the `--kp-*` custom properties at the top of [`course/player.css`](course/player.css).
+
+### Add a New Standalone Page (e.g. `news.html` or `biography.html`)
+1. Create the HTML file (e.g., `news.html` at root, or `section/index.html` in a subdirectory).
+2. Include Tailwind CDN, Google Fonts, Material Symbols, and `<link rel="stylesheet" href="./shared/site.css" />` (adjust `../` for subdirs).
+3. Add `<header id="site-header" data-root="." data-page="news.html" data-active="news" class="bg-[#F7F1E5] border-b border-[#E5DEC9] top-0 z-50 sticky transition-shadow min-h-[80px]"></header>` and `<footer id="site-footer" class="bg-surface-container-high border-t border-outline-variant mt-auto"></footer>`.
+4. Add a small page module that imports `shared/tailwind-config.js` and calls `initSiteChrome()`.
+5. Register the new HTML entry point in `build.rollupOptions.input` inside [`vite.config.js`](vite.config.js).
+6. Update [`shared/site-config.js`](shared/site-config.js) to link to the new page.
+
+### Add a New Teaching to *The Jewel Ornament of Liberation*
+1. Create `course/lessons/jewel-ornament-08.js` following the exact structure of [`course/lessons/jewel-ornament-01.js`](course/lessons/jewel-ornament-01.js) (import factories from `../slide-utils/index.js` and shared credits from `./credits.js`).
+2. Add the printable PDF (if any) to `course/handouts/jewel-ornament-08-points-to-remember.pdf` and any new slide artwork/audio to `course/slides/` or `course/audio/`.
+3. Import and register the lesson in [`course/lessons/index.js`](course/lessons/index.js) inside `LESSONS` (insertion order controls display order and prev/next navigation).
+4. Run `npm test` — `assets.test.mjs` will verify every referenced file exists and is non-empty.
+5. **Nothing in `player.js`, `course-landing.js`, or `watch-chrome.js` needs to change.**
+
+### Add a Second Course Series in the Future
+1. Either create a new directory (e.g., `courses/<slug>/`) with its own `index.html`, `watch.html`, and `lessons/` registry reusing `shared/` and the course player engine, **or** generalize `course/lessons/index.js` into a series registry keyed by `?course=<slug>&lesson=<id>`.
+2. Add any new HTML entry points to `vite.config.js` and link the new series in `shared/site-config.js` (under `practiceItems`).
+
+### Add or Update Announcements / Carousels on `index.html`
+- **Hero photos:** Add/edit `[data-hero-slide]` items and matching `[data-hero-dot]` buttons inside the Hero section of `index.html`.
+- **Study & Practice photos/quotes:** Add/edit `[data-study-photo]` or `[data-study-quote]` elements inside `#pathways` in `index.html`.
+- **Announcements:** Add/edit `<article>` cards inside `#announcements` in `index.html` with `data-open-poster`, `data-poster-title`, `data-poster-meta`, `data-poster-link`, and `data-poster-link-label`.
+
+---
+
+## 7. Design System Reference
+
+Originated from a Google Stitch design (**Project:** Khenchen Konchog Gyaltshen Archive `5442178644354454007`) inspired by a quiet library and meditation hall.
+
+### Key Colors (`shared/tailwind-config.js`)
+
+| Role | Token | Hex | Usage |
+| --- | --- | --- | --- |
+| Deep Burgundy | `primary` / `primary-container` | `#7c0f2e` | Primary actions, Biography, Jewel Ornament card/hero |
+| Royal Blue | `monastic-blue` / `hero-blue` | `#032a6e` / `#043380` | Header brand/nav, Hero stage |
+| Monastic Navy | `monastic-navy` | `#1a2744` | Study card, section headings |
+| Forest Green | `monastic-forest` | `#285e51` | Reflect card |
+| Monastic Saffron / Gold | `monastic-saffron` / `monastic-gold` | `#fab75f` / `#f7c343` | Meditate card, Announcements, Hero CTA, player accents |
+| Warm Parchment | `surface` / `parchment-nav` | `#fbf9f4` / `#f7f1e5` | Page canvas, sticky header |
+| Parchment Border | `parchment-border` / `outline-variant` | `#e5dec9` / `#ddbfc2` | Card borders, dividers |
+| Ink / Muted Text | `on-surface` / `on-surface-variant` | `#1b1c19` / `#574143` | Primary & secondary body copy |
+
+### Fonts (Google Fonts CDN)
+
+- **EB Garamond** — Primary headings and editorial body copy across the site.
+- **Inter** — UI labels, buttons, badges, player controls (`font-label-md`).
+- **Bitter** (italic) — Contemplative quotes in the Study & Practice banner (`font-bitter`).
+- **Crimson Pro** — Slide headings and bullets inside the 16:9 course player stage (`course/watch.html`).
+- **Material Symbols Outlined** — Site-wide UI icons.
+
+### External Runtime Dependencies
+
+The site loads these external CDNs at runtime:
+- `https://cdn.tailwindcss.com` (Tailwind CSS v3 Play CDN)
+- `https://fonts.googleapis.com` (Google Fonts & Material Symbols)
+- `https://www.youtube.com/iframe_api` & `https://i.ytimg.com` (course player video & thumbnails)
+
+---
+
+## 8. Known Placeholders & Archival Assets
+
+Keep these in mind so future work builds smoothly on them:
+- **Planned pages not yet created:** `news.html` (linked from the Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Study/Listen/Reflect/Meditate pages (those pathway cards currently link to `course/index.html`).
+- **Footer links** (Institutional Links, Terms of Use, Privacy Policy) currently point back to `index.html` or `index.html#support` until final external/legal URLs are provided.
+- **Kept archival/alternate media** under `images/` (not deleted because they are unique source/alternate assets): `images/hero-slide-2-HQ.png` (high-res master of hero slide 2), `images/hero-portrait.jpg`, `images/hero-symbol.png`, `images/brush-mask.mp4`, `images/icons/training-wish.png`, light/dark alternate training icons, and `course/slides/slide-2.png`.

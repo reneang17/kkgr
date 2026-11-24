@@ -1,48 +1,23 @@
 /**
  * course/watch-chrome.js
  * Site-level chrome for /course/watch.html:
- *   - Populates the breadcrumb, "Teaching N of M" eyebrow, subtitle, and fallback H1
+ *   - Applies the shared Tailwind theme config & renders shared header/footer
+ *   - Populates the breadcrumb, "Teaching N of M" badge, subtitle, and fallback H1
  *   - Renders Previous / Next Teaching navigation cards from lessons/index.js
- *   - Wires the shared landing-page sticky header & mobile dropdown menu
  *
  * Kept separate from player.js so the core kkgr-player engine stays untouched.
  */
 
+import '../shared/tailwind-config.js';
+import { initSiteChrome } from '../shared/site-chrome.js';
 import { LESSONS, lessonUrl, resolveLessonId } from './lessons/index.js';
 
-function initWatchChrome() {
-  const allLessons = Object.values(LESSONS);
-  const injected = (typeof window !== 'undefined' && window.KKGR_LESSON) || null;
-  const resolvedId = resolveLessonId();
-  const activeLesson = injected || LESSONS[resolvedId] || allLessons[0];
-  if (!activeLesson) return;
-
-  const index = allLessons.findIndex((l) => l.id === activeLesson.id);
-  const position = index >= 0 ? index + 1 : 1;
-  const displayName = activeLesson.name || activeLesson.title || activeLesson.id;
-
-  const breadcrumbEl = document.getElementById('breadcrumb-lesson');
-  if (breadcrumbEl) breadcrumbEl.textContent = displayName;
-
-  const badgeEl = document.getElementById('teaching-badge');
-  if (badgeEl) {
-    badgeEl.textContent = `Teaching ${position} of ${allLessons.length}`;
-  }
-
-  const nameEl = document.getElementById('lesson-name');
-  if (nameEl && !nameEl.textContent.trim()) {
-    nameEl.textContent = displayName;
-    nameEl.hidden = false;
-  }
-
-  const subtitleEl = document.getElementById('teaching-subtitle');
-  if (subtitleEl) {
-    const teacher = activeLesson.title || 'Khenchen Rinpoche';
-    const series = activeLesson.subtitle || 'Teachings on the Jewel Ornament of Liberation';
-    subtitleEl.textContent = `${teacher} · ${series}`;
-  }
-
-  renderSeriesNav(allLessons, index);
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function renderSeriesNav(allLessons, currentIndex) {
@@ -102,86 +77,40 @@ function renderSeriesNav(allLessons, currentIndex) {
   }
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function initWatchChrome() {
+  const allLessons = Object.values(LESSONS);
+  const injected = (typeof window !== 'undefined' && window.KKGR_LESSON) || null;
+  const resolvedId = resolveLessonId();
+  const activeLesson = injected || LESSONS[resolvedId] || allLessons[0];
+  if (!activeLesson) return;
+
+  const index = allLessons.findIndex((l) => l.id === activeLesson.id);
+  const position = index >= 0 ? index + 1 : 1;
+  const displayName = activeLesson.name || activeLesson.title || activeLesson.id;
+
+  const breadcrumbEl = document.getElementById('breadcrumb-lesson');
+  if (breadcrumbEl) breadcrumbEl.textContent = displayName;
+
+  const badgeEl = document.getElementById('teaching-badge');
+  if (badgeEl) {
+    badgeEl.textContent = `Teaching ${position} of ${allLessons.length}`;
+  }
+
+  const nameEl = document.getElementById('lesson-name');
+  if (nameEl && !nameEl.textContent.trim()) {
+    nameEl.textContent = displayName;
+    nameEl.hidden = false;
+  }
+
+  const subtitleEl = document.getElementById('teaching-subtitle');
+  if (subtitleEl) {
+    const teacher = activeLesson.title || 'Khenchen Rinpoche';
+    const series = activeLesson.subtitle || 'Teachings on the Jewel Ornament of Liberation';
+    subtitleEl.textContent = `${teacher} · ${series}`;
+  }
+
+  renderSeriesNav(allLessons, index);
 }
 
-function initSiteHeaderControls() {
-  window.addEventListener(
-    'scroll',
-    () => {
-      const header = document.querySelector('header.site-topbar');
-      if (!header) return;
-      if (window.scrollY > 20) header.classList.add('shadow-md');
-      else header.classList.remove('shadow-md');
-    },
-    { passive: true }
-  );
-
-  const toggle = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const icon = document.getElementById('mobile-menu-icon');
-  const practiceToggle = document.getElementById('mobile-practice-toggle');
-  const practiceSubmenu = document.getElementById('mobile-practice-submenu');
-  const practiceIcon = document.getElementById('mobile-practice-icon');
-  if (!toggle || !menu || !icon) return;
-
-  let isOpen = false;
-  let isPracticeOpen = false;
-
-  function setPracticeOpen(open) {
-    if (!practiceToggle || !practiceSubmenu || !practiceIcon) return;
-    isPracticeOpen = open;
-    practiceToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    practiceSubmenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    practiceSubmenu.style.gridTemplateRows = open ? '1fr' : '0fr';
-    practiceIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-  }
-
-  function setOpen(open) {
-    isOpen = open;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    menu.style.gridTemplateRows = open ? '1fr' : '0fr';
-    menu.style.opacity = open ? '1' : '0';
-    menu.style.pointerEvents = open ? 'auto' : 'none';
-    icon.textContent = open ? 'close' : 'menu';
-    if (!open) setPracticeOpen(false);
-  }
-
-  if (practiceToggle) {
-    practiceToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setPracticeOpen(!isPracticeOpen);
-    });
-  }
-
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setOpen(!isOpen);
-  });
-
-  menu.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
-
-  document.addEventListener('click', (e) => {
-    if (isOpen && !menu.contains(e.target) && !toggle.contains(e.target)) {
-      setOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (isOpen && e.key === 'Escape') {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-}
-
+initSiteChrome();
 initWatchChrome();
-initSiteHeaderControls();

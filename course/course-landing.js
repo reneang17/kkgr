@@ -7,32 +7,23 @@
  * load the YouTube IFrame API.
  */
 
+import '../shared/tailwind-config.js';
+import { initSiteChrome } from '../shared/site-chrome.js';
 import { LESSONS, lessonUrl } from './lessons/index.js';
+import { parseTimestamp } from './utils/time.js';
 
 function thumbnailUrl(videoId) {
   return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
 }
 
-function parseTimestampSeconds(timeStr) {
-  if (typeof timeStr === 'number') return timeStr;
-  if (!timeStr || typeof timeStr !== 'string') return 0;
-  const parts = timeStr.trim().split(':').map(Number);
-  if (parts.some(isNaN)) return 0;
-  if (parts.length === 4) return parts[0] * 3600 + parts[1] * 60 + parts[2] + parts[3] / 100;
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  if (parts.length === 1) return parts[0];
-  return 0;
-}
-
 function estimateDurationMinutes(lesson) {
   let maxSec = 0;
   (lesson.segments || []).forEach((seg) => {
-    const s = parseTimestampSeconds(seg.at);
+    const s = parseTimestamp(seg.at);
     if (s > maxSec) maxSec = s;
   });
   (lesson.slides || []).forEach((slide) => {
-    const s = parseTimestampSeconds(slide.at);
+    const s = parseTimestamp(slide.at);
     if (s > maxSec) maxSec = s;
   });
   if (maxSec <= 0) return '';
@@ -41,8 +32,7 @@ function estimateDurationMinutes(lesson) {
 
 function countTopics(lesson) {
   const slides = lesson.slides || [];
-  const announcements = slides.filter((s) => s.kind === 'announcement' && s.segment !== false);
-  return announcements.length;
+  return slides.filter((s) => s.kind === 'announcement' && s.segment !== false).length;
 }
 
 function countTakeaways(lesson) {
@@ -155,79 +145,6 @@ function buildTeachingCard(lesson, position) {
   return card;
 }
 
-function initSiteHeaderControls() {
-  window.addEventListener(
-    'scroll',
-    () => {
-      const header = document.querySelector('header');
-      if (!header) return;
-      if (window.scrollY > 20) header.classList.add('shadow-md');
-      else header.classList.remove('shadow-md');
-    },
-    { passive: true }
-  );
-
-  const toggle = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const icon = document.getElementById('mobile-menu-icon');
-  const practiceToggle = document.getElementById('mobile-practice-toggle');
-  const practiceSubmenu = document.getElementById('mobile-practice-submenu');
-  const practiceIcon = document.getElementById('mobile-practice-icon');
-  if (!toggle || !menu || !icon) return;
-
-  let isOpen = false;
-  let isPracticeOpen = false;
-
-  function setPracticeOpen(open) {
-    if (!practiceToggle || !practiceSubmenu || !practiceIcon) return;
-    isPracticeOpen = open;
-    practiceToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    practiceSubmenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    practiceSubmenu.style.gridTemplateRows = open ? '1fr' : '0fr';
-    practiceIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-  }
-
-  function setOpen(open) {
-    isOpen = open;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    menu.style.gridTemplateRows = open ? '1fr' : '0fr';
-    menu.style.opacity = open ? '1' : '0';
-    menu.style.pointerEvents = open ? 'auto' : 'none';
-    icon.textContent = open ? 'close' : 'menu';
-    if (!open) setPracticeOpen(false);
-  }
-
-  if (practiceToggle) {
-    practiceToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setPracticeOpen(!isPracticeOpen);
-    });
-  }
-
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setOpen(!isOpen);
-  });
-
-  menu.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
-
-  document.addEventListener('click', (e) => {
-    if (isOpen && !menu.contains(e.target) && !toggle.contains(e.target)) {
-      setOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (isOpen && e.key === 'Escape') {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-}
-
 const grid = document.getElementById('lesson-grid');
 const countEl = document.getElementById('teaching-count');
 const lessons = Object.values(LESSONS);
@@ -240,4 +157,4 @@ if (grid) {
   grid.replaceChildren(...lessons.map((lesson, idx) => buildTeachingCard(lesson, idx + 1)));
 }
 
-initSiteHeaderControls();
+initSiteChrome();

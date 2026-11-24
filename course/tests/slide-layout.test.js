@@ -14,13 +14,7 @@
  *     node slide-layout.test.js
  */
 
-'use strict';
-
-const path = require('path');
-
-// slide-layout.js installs itself on the global object it is handed.
-global.window = undefined;
-const L = require(path.join(__dirname, '..', 'slide-layout.js'));
+import L from '../slide-layout.js';
 
 let failures = 0;
 let checks = 0;

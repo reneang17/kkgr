@@ -1,6 +1,9 @@
-import { cpSync, existsSync } from 'fs';
-import { resolve } from 'path';
+import { cpSync, existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /**
  * Copies course runtime assets (slides/, audio/, handouts/) from course/ into
@@ -26,6 +29,7 @@ function copyCourseAssets() {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [copyCourseAssets()],
   server: {
     port: 3000,

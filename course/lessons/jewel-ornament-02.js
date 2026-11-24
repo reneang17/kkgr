@@ -62,7 +62,7 @@ const SLIDES = [
   // with the takeaways above and the announcement below; slide priority shows
   // takeaways first, then this.
   comingUp([
-    "Sometimes we think life is meaningless — but when you study and practice this, your life is full of meaning: a great joy that comes from nowhere, yet it is there, and that joy is fearlessness.",
+    "Sometimes we think life is meaningless — but when you study and practice this the life is full of meaning. There is fearlessness. There is great joy. A joy comes from nowhere, yet it is there, and that joy is fearlessness.",
     "Great bodhisattvas go through such great hardship, sometimes even going to the hell realm; because of great compassion and great wisdom they have no fear — fearlessness not out of arrogance, but out of great wisdom and compassion.",
     "I myself am not a great practitioner but I see the precious nature of the Dharma and I like to share it, to give people the opportunity to study and practice these teachings and get some benefit in the world."
   ], {
