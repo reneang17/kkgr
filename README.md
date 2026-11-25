@@ -49,8 +49,9 @@ This site is intentionally built with **vanilla HTML, CSS, and native ES modules
 ```text
 kkgr/
 ├── index.html                        # Main landing page
+├── daily-reflection.html             # Daily Reflection & thematic reflections treasury
 ├── package.json                      # ESM project ("type": "module"), scripts, Vite devDependency
-├── vite.config.js                    # Multi-page build (index, course/index, course/watch) + asset copy
+├── vite.config.js                    # Multi-page build (index, daily-reflection, course/index, course/watch) + asset copy
 ├── README.md                         # This guide
 │
 ├── shared/                           # Site-wide foundation shared across ALL pages
@@ -61,6 +62,10 @@ kkgr/
 │
 ├── landing/                          # Landing page (index.html) scripts
 │   └── landing.js                    # Boots site chrome, scroll reveal, unified crossfade carousels, poster lightbox
+│
+├── reflections/                      # Daily Reflection page (daily-reflection.html) data & UI
+│   ├── reflections-data.js           # Pure data: curated reflections, themes, getDailyReflectionIndex()
+│   └── reflections.js                # Boots site chrome, daily/permalink card, 1-min breathing timer, theme filters, grid
 │
 ├── course/                           # Interactive course: "The Jewel Ornament of Liberation"
 │   ├── index.html                    # Course curriculum overview (forwards legacy ?lesson= links to watch.html)
@@ -117,8 +122,8 @@ Every HTML page includes:
 
 Sections in DOM order:
 1. **Header** (`#site-header`, rendered by `shared/site-chrome.js`)
-2. **Hero** — Deep Royal Blue (`#043380`), stationary Tibetan HUM backdrop (`images/hum.png`), headline, CTAs (`Enter Library` → `course/index.html`, `Learn More` → `#pathways`), and 3-photo crossfade carousel (`[data-hero-slide]`, `[data-hero-dot]`).
-3. **Study, Reflection & Practice** (`#pathways`) — Contemplative maroon quote banner (`[data-study-quote]`) paired with 5-photo ambient carousel (`[data-study-photo]`), followed by 5 pathway cards featuring the OM MANI PADME HUM seed syllables (`Study`, `Listen`, `The Jewel Ornament of Liberation`, `Reflect`, `Meditate`).
+2. **Hero** — Deep Royal Blue (`#043380`), stationary Tibetan HUM backdrop (`images/hum.png`), headline, CTAs (`See News` → `news.html`, `Daily Reflection` → `daily-reflection.html`), and 3-photo crossfade carousel (`[data-hero-slide]`, `[data-hero-dot]`).
+3. **Study, Reflection & Practice** (`#pathways`) — Contemplative maroon quote banner (`[data-study-quote]`) paired with 5-photo ambient carousel (`[data-study-photo]`), followed by 5 pathway cards featuring the OM MANI PADME HUM seed syllables (`Vajra Publication`, `Listen`, `The Jewel Ornament of Liberation`, `Reflect`, `Meditate`). The `Vajra Publication` card links out to `https://www.vajrapub.com/` across the card body, while its `About Vajra Pub` footer links to `vajra-publications.html`.
 4. **Biography** (`#about`) — Monastic burgundy (`bg-primary-container`) with archival portraits, bio summary, and quote from Tashi Samdup.
 5. **Announcements** (`#announcements`) — Monastic saffron (`#FAB75F`), 3 poster cards with an accessible full-poster lightbox modal (`#poster-lightbox`). Note: `openPoster()` resolves the active card `<img>` URL directly so it works with Vite-hashed production builds as well as static hosting.
 6. **Support the Living Archive** (`#support`) — Sacred offerings image, fund cards, and donation CTA.
@@ -231,6 +236,6 @@ The site loads these external CDNs at runtime:
 ## 8. Known Placeholders & Archival Assets
 
 Keep these in mind so future work builds smoothly on them:
-- **Planned pages not yet created:** `news.html` (linked from the Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Study/Listen/Reflect/Meditate pages (those pathway cards currently link to `course/index.html`).
+- **Planned pages not yet created:** `news.html` (linked from the Hero `See News` CTA and Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), `vajra-publications.html` (linked from `About Vajra Pub` on the Vajra Publication card), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Listen/Meditate pages (those pathway cards currently link to `course/index.html`).
 - **Footer links** (Institutional Links, Terms of Use, Privacy Policy) currently point back to `index.html` or `index.html#support` until final external/legal URLs are provided.
 - **Kept archival/alternate media** under `images/` (not deleted because they are unique source/alternate assets): `images/hero-slide-2-HQ.png` (high-res master of hero slide 2), `images/hero-portrait.jpg`, `images/hero-symbol.png`, `images/brush-mask.mp4`, `images/icons/training-wish.png`, light/dark alternate training icons, and `course/slides/slide-2.png`.

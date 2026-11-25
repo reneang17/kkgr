@@ -42,6 +42,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        dailyReflection: resolve(__dirname, 'daily-reflection.html'),
         course: resolve(__dirname, 'course/index.html'),
         watch: resolve(__dirname, 'course/watch.html'),
       },

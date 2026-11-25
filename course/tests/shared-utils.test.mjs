@@ -9,6 +9,12 @@
 
 import { parseTimestamp, formatTime } from '../utils/time.js';
 import { SITE_CONFIG, resolveSiteHref } from '../../shared/site-config.js';
+import { LESSONS } from '../lessons/index.js';
+import {
+  REFLECTION_THEMES,
+  REFLECTIONS,
+  getDailyReflectionIndex,
+} from '../../reflections/reflections-data.js';
 
 let failures = 0;
 let checks = 0;
@@ -56,6 +62,21 @@ check('SITE_CONFIG defines brand name and 5 practice pathways',
   Boolean(SITE_CONFIG.brand.name) && SITE_CONFIG.practiceItems.length === 5);
 check('SITE_CONFIG includes Jewel Ornament course link',
   SITE_CONFIG.practiceItems.some((item) => item.path === 'course/index.html'));
+check('SITE_CONFIG includes Daily Reflection link',
+  SITE_CONFIG.practiceItems.some((item) => item.path === 'daily-reflection.html'));
+
+/* ---- Reflections data integrity ---- */
+const validThemes = new Set(REFLECTION_THEMES.map((t) => t.id));
+const uniqueIds = new Set(REFLECTIONS.map((r) => r.id));
+check('REFLECTIONS has unique ids for every entry', uniqueIds.size === REFLECTIONS.length && REFLECTIONS.length > 0);
+check('every reflection uses a registered theme', REFLECTIONS.every((r) => validThemes.has(r.theme)));
+check('every reflection lessonId points to a registered lesson',
+  REFLECTIONS.every((r) => !r.lessonId || Object.prototype.hasOwnProperty.call(LESSONS, r.lessonId)));
+check('getDailyReflectionIndex is deterministic and stays in bounds', (() => {
+  const d1 = getDailyReflectionIndex(new Date(2026, 10, 24), REFLECTIONS.length);
+  const d2 = getDailyReflectionIndex(new Date(2026, 10, 24), REFLECTIONS.length);
+  return d1 === d2 && d1 >= 0 && d1 < REFLECTIONS.length;
+})());
 
 console.log(`\n${checks - failures}/${checks} checks passed`);
 process.exit(failures === 0 ? 0 : 1);

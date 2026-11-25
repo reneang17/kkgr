@@ -51,13 +51,13 @@
                             </p>
                             <div
                                 class="mt-8 sm:mt-10 lg:mt-11 flex flex-wrap md:flex-nowrap items-center gap-3.5 sm:gap-5 max-md:flex-col max-md:items-stretch">
-                                <a href="course/index.html"
+                                <a href="news.html"
                                     class="bg-[#F7C343] text-[#032A6E] font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-medium px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] shadow-md hover:brightness-105 transition-all inline-flex items-center justify-center min-w-[170px] sm:min-w-[205px] lg:min-w-[225px] whitespace-nowrap max-md:w-full">
-                                    Enter Library
+                                    See News
                                 </a>
-                                <a href="#pathways"
+                                <a href="daily-reflection.html"
                                     class="border border-[#F7C343]/85 text-white font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-normal px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] bg-[#032A6E]/35 hover:bg-white/10 transition-all inline-flex items-center justify-center min-w-[160px] sm:min-w-[190px] lg:min-w-[205px] whitespace-nowrap max-md:w-full max-md:bg-[#032A6E]/40">
-                                    Learn More
+                                    Daily Reflection
                                 </a>
                             </div>
                         </div>
@@ -106,13 +106,8 @@
         </section>
 
         <!-- Study, Reflection & Practice Section: Soft Parchment -->
-        <section id="pathways" class="bg-surface py-24">
+        <section id="pathways" aria-label="Study, Reflection and Practice" class="bg-surface py-24">
             <div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-desktop">
-                <!-- Section Heading -->
-                <div class="mb-8 md:mb-10 text-center md:text-left">
-                    <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-[#1A2744]">Study,
-                        Reflection &amp; Practice</h2>
-                </div>
                 <!-- Editorial Feature Banner: Contemplative Maroon Quote Stage + Ambient Photo Carousel -->
                 <div data-study-quote-carousel
                     class="relative mb-12 md:mb-14 rounded-xl overflow-hidden shadow-lg bg-[#7C0F2E] grid grid-cols-1 md:grid-cols-12 items-stretch">
@@ -182,22 +177,29 @@
 
                 <!-- 5 Curated Pathway Cards (OM MANI PADME HUM) -->
                 <div class="flex flex-wrap justify-center gap-6">
-                    <!-- Card 1: Study (Dark Blue #1A2744, OM Seed Syllable) -->
-                    <div class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-[#1A2744]">
+                    <!-- Card 1: Vajra Publication (Dark Blue #1A2744, OM Seed Syllable) -->
+                    <div
+                        class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-[#1A2744] group cursor-pointer">
                         <img alt="" aria-hidden="true"
                             class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 xl:translate-y-0 xl:top-[55px] h-[244px] w-auto max-w-none object-contain opacity-[0.10]"
                             src="images/syllable-om.png" />
-                        <div class="relative z-10">
-                            <div class="h-14 flex items-center justify-start mb-6"><img alt="Study icon"
+                        <!-- Card-wide click area redirects to vajrapub.com -->
+                        <a href="https://www.vajrapub.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Visit Vajra Publication website (opens in new tab)"
+                            class="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F7C343]"></a>
+                        <div class="relative z-10 pointer-events-none">
+                            <div class="h-14 flex items-center justify-start mb-6"><img alt="Vajra Publication icon"
                                     class="w-14 h-auto object-contain" src="images/icons/training-study.png" /></div>
-                            <h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Study</h3>
-                            <p class="font-body-md text-body-md text-white/80 leading-relaxed">Explore the collection of
-                                sadhanas, commentaries, translations and books.</p>
+                            <h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">Vajra Publication
+                            </h3>
+                            <p class="font-body-md text-body-md text-white/80 leading-relaxed">Dedicated to preserving
+                                and sharing Khenchen Rinpoche’s precious teachings. Explore its collection of published
+                                books and sadhanas to support Dharma practice.</p>
                         </div>
-                        <div class="relative z-10 pt-4 border-t border-white/20 mt-8"><a
-                                class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group"
-                                href="course/index.html"><span>EXPLORE</span><span
-                                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a>
+                        <div class="relative z-20 pt-4 border-t border-white/20 mt-8"><a
+                                class="font-label-md text-xs font-semibold tracking-wider text-white hover:text-[#F7C343] uppercase flex items-center justify-between group/about transition-colors"
+                                href="vajra-publications.html"><span>About Vajra Pub</span><span
+                                    class="material-symbols-outlined text-sm group-hover/about:translate-x-0.5 transition-transform">arrow_forward</span></a>
                         </div>
                     </div>
 
@@ -211,8 +213,8 @@
                                     class="h-12 w-auto object-contain" src="images/training-listen-study-dark.png" />
                             </div>
                             <h3 class="font-headline-sm text-headline-sm font-bold text-[#1B1C19] mb-4">Listen</h3>
-                            <p class="font-body-md text-body-md text-[#574143] leading-relaxed">Explore a treasury
-                                of audio and video teachings gathered over more than four decades.</p>
+                            <p class="font-body-md text-body-md text-[#574143] leading-relaxed">Listen and watch a
+                                curated selection of audio and video teachings gathered over more than four decades.</p>
                         </div>
                         <div class="relative z-10 pt-4 border-t border-[#E4E2DD] mt-8"><a
                                 class="font-label-md text-xs font-semibold tracking-wider text-[#1B1C19] uppercase flex items-center justify-between group"
@@ -233,8 +235,9 @@
                                     src="images/training-jewel-ornament.png?v=3" /></div>
                             <h3 class="font-headline-sm text-headline-sm font-bold text-white mb-4">The Jewel Ornament
                                 of Liberation</h3>
-                            <p class="font-body-md text-body-md text-white/80 leading-relaxed">Rinpoche has devoted much
-                                of his teaching life to sharing this complete guide to Buddhahood.</p>
+                            <p class="font-body-md text-body-md text-white/80 leading-relaxed">A structured, interactive
+                                commentary by Rinpoche on Gampopa’s masterwork, presented with synchronized slides and
+                                study materials.</p>
                         </div>
                         <div class="relative z-10 pt-4 border-t border-white/20 mt-8"><span
                                 class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between"><span>EXPLORE</span><span
@@ -243,7 +246,8 @@
                     </a>
 
                     <!-- Card 4: Reflect (Forest Green #285E51, PADME Seed Syllable) -->
-                    <div class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-[#285E51]">
+                    <a href="daily-reflection.html"
+                        class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md p-6 flex flex-col justify-between text-white transition-transform hover:-translate-y-1 duration-300 min-h-[380px] group cursor-pointer bg-[#285E51]">
                         <img alt="" aria-hidden="true"
                             class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 xl:translate-y-0 xl:top-[103px] h-[280px] w-auto max-w-none object-contain opacity-[0.18]"
                             src="images/syllable-padme.png" />
@@ -254,12 +258,11 @@
                             <p class="font-body-md text-body-md text-white/80 leading-relaxed">Short reflections from
                                 Rinpoche to inspire and support your daily Dharma practice.</p>
                         </div>
-                        <div class="relative z-10 pt-4 border-t border-white/20 mt-8"><a
-                                class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between group"
-                                href="course/index.html"><span>EXPLORE</span><span
-                                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></a>
+                        <div class="relative z-10 pt-4 border-t border-white/20 mt-8"><span
+                                class="font-label-md text-xs font-semibold tracking-wider text-white uppercase flex items-center justify-between"><span>EXPLORE</span><span
+                                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span></span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Card 5: Meditate (Saffron #FAB75F, HUM Seed Syllable) -->
                     <div class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md p-6 flex flex-col justify-between text-[#3C2300] transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-[#FAB75F]">
@@ -307,12 +310,12 @@
                     <p class="font-body-lg text-body-lg opacity-90 leading-relaxed">
                         Khenchen Konchog Gyaltshen Rinpoche is a renowned Buddhist scholar, author, and meditation master
                         who pioneered the spread of the Drikung Kagyu lineage in the West. Founder of the Tibetan
-                        Meditation Center in Maryland, he has devoted his life to sharing Buddhist wisdom and teachings
+                        Meditation Center, he has devoted his life to sharing Buddhist wisdom and teachings
                         worldwide.
                     </p>
                     <blockquote class="border-l-2 border-primary-fixed-dim pl-6 space-y-2">
                         <p class="font-body-md text-body-md opacity-85 italic leading-relaxed">
-                            “After arriving in the U.S. in 1980, Rinpoche tirelessly engaged in promoting the Drigung
+                            “After arriving in the U.S. in 1980, Rinpoche tirelessly engaged in promoting the Drikung
                             Kagyu lineage of Tibetan Buddhism.”
                         </p>
                         <footer class="font-label-md text-xs tracking-wider uppercase text-primary-fixed/80">

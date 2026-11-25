@@ -22,8 +22,8 @@ export const SITE_CONFIG = {
 
   practiceItems: [
     {
-      id: 'study',
-      label: 'Study',
+      id: 'vajra-publication',
+      label: 'Vajra Publication',
       path: 'index.html#pathways',
       dotColor: '#1A2744',
     },
@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
     {
       id: 'reflect',
       label: 'Reflect',
-      path: 'index.html#pathways',
+      path: 'daily-reflection.html',
       dotColor: '#285E51',
     },
     {
