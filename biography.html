@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Biography | Khenchen Konchog Gyaltshen Rinpoche</title>
+    <meta name="description"
+        content="Biography of Most Venerable Khenchen Konchog Gyaltshen Rinpoche — scholar, author, meditation master, and pioneer of the Drikung Kagyu lineage in the West." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./shared/site.css" />
+    <link rel="stylesheet" href="./biography/biography.css" />
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+    <!-- Inline SVG Monochrome Tint Filter (present on first paint to prevent raw-color flash; updated live by biography.js) -->
+    <svg aria-hidden="true" focusable="false"
+        style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+        <defs>
+            <filter id="bio-hero-tint" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix"
+                    values="0.2104 0.7077 0.0714 0 0 0.2131 0.7168 0.0724 0 0 0.2144 0.7212 0.0728 0 0 0 0 0 1 0" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Biography Header: Full-width #7C0F2E bar with centered logo, Bitter title, and white navigation -->
+    <header id="biography-header" data-root="." data-page="biography.html" data-active="biography"
+        class="relative z-50 w-full bg-[#7C0F2E] text-white"></header>
+
+    <!-- Minimalist Left Vertical Timeline Rail (desktop >= 1280px, appears after hero) -->
+    <nav id="bio-timeline-rail" aria-label="Timeline periods" class="bio-timeline-rail">
+        <div class="bio-timeline-track">
+            <span aria-hidden="true" class="bio-timeline-progress"></span>
+            <a href="#biography-prologue" data-timeline-target="biography-prologue" class="bio-timeline-item is-active">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>Overview</span>
+            </a>
+            <a href="#chapter-1" data-timeline-target="chapter-1" class="bio-timeline-item">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>1946–67</span>
+            </a>
+            <a href="#chapter-2" data-timeline-target="chapter-2" class="bio-timeline-item">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>1967–80</span>
+            </a>
+            <a href="#chapter-3" data-timeline-target="chapter-3" class="bio-timeline-item">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>1980–05</span>
+            </a>
+            <a href="#chapter-4" data-timeline-target="chapter-4" class="bio-timeline-item">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>2005–Now</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <!-- Full-Width Silver-Gelatin Monochrome Hero Carousel -->
+        <section aria-label="Biography hero gallery" aria-roledescription="carousel"
+            class="bio-hero-stage relative w-full overflow-hidden bg-[#1C1E21]">
+            <!-- Slide 1 -->
+            <div data-bio-hero-slide="0" aria-hidden="false"
+                class="bio-hero-slide absolute inset-0 transition-opacity duration-[1400ms] ease-in-out opacity-100 pointer-events-auto">
+                <img src="images/biography/hero-1.jpg"
+                    alt="Khenchen Konchog Gyaltshen Rinpoche smiling outdoors in monastic robes"
+                    class="bio-hero-image w-full h-full object-cover object-[50%_22%]" />
+            </div>
+
+            <!-- Slide 2 -->
+            <div data-bio-hero-slide="1" aria-hidden="true"
+                class="bio-hero-slide absolute inset-0 transition-opacity duration-[1400ms] ease-in-out opacity-0 pointer-events-none">
+                <img src="images/biography/hero-2.jpg"
+                    alt="Khenchen Konchog Gyaltshen Rinpoche teaching monastics in an assembly hall"
+                    class="bio-hero-image w-full h-full object-cover object-center" />
+            </div>
+
+            <!-- Slide 3 -->
+            <div data-bio-hero-slide="2" aria-hidden="true"
+                class="bio-hero-slide absolute inset-0 transition-opacity duration-[1400ms] ease-in-out opacity-0 pointer-events-none">
+                <img src="images/biography/hero-3.jpg"
+                    alt="Khenchen Konchog Gyaltshen Rinpoche with hands folded in prayer while teaching students"
+                    class="bio-hero-image w-full h-full object-cover object-[50%_28%]" />
+            </div>
+
+            <!-- Slide 4 -->
+            <div data-bio-hero-slide="3" aria-hidden="true"
+                class="bio-hero-slide absolute inset-0 transition-opacity duration-[1400ms] ease-in-out opacity-0 pointer-events-none">
+                <img src="images/biography/hero-4.jpg"
+                    alt="Khenchen Konchog Gyaltshen Rinpoche smiling warmly while teaching online"
+                    class="bio-hero-image w-full h-full object-cover object-[50%_28%]" />
+            </div>
+
+            <!-- Silver-Gelatin Highlight Sheen & Subtle Charcoal Vignette -->
+            <div aria-hidden="true" class="bio-hero-silver-sheen pointer-events-none absolute inset-0 z-10"></div>
+
+            <!-- Subtle Accessible Slide Selector Dots -->
+            <div role="group" aria-label="Hero photograph selector"
+                class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/35 backdrop-blur-sm px-3.5 py-2 rounded-full">
+                <button type="button" data-bio-hero-dot="0" aria-label="Show photograph 1 of 4" aria-current="true"
+                    class="w-2.5 h-2.5 rounded-full bg-white/95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"></button>
+                <button type="button" data-bio-hero-dot="1" aria-label="Show photograph 2 of 4" aria-current="false"
+                    class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"></button>
+                <button type="button" data-bio-hero-dot="2" aria-label="Show photograph 3 of 4" aria-current="false"
+                    class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"></button>
+                <button type="button" data-bio-hero-dot="3" aria-label="Show photograph 4 of 4" aria-current="false"
+                    class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"></button>
+            </div>
+        </section>
+
+        <!-- Prologue & Quiet Chapter Navigation (#F9F4F5 — gallery white with a whisper of header burgundy) -->
+        <section id="biography-prologue" aria-label="Biography introduction" class="bio-section bg-[#F9F4F5]">
+            <div class="bio-reading-container bio-section-stack text-center">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow">Biography</p>
+                    <h1 class="bio-page-title">
+                        Khenchen Konchog Gyaltshen Rinpoche
+                    </h1>
+                    <p class="bio-section-subtitle max-w-[42ch] mx-auto">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore.
+                    </p>
+                    <div aria-hidden="true" class="w-16 h-px bg-[#7C0F2E]/30"></div>
+                </header>
+
+                <div class="bio-prose text-left sm:text-center">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat, duis aute irure dolor in reprehenderit in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    </p>
+                </div>
+
+                <!-- Quiet Chapter Index -->
+                <nav aria-label="Biography chapters"
+                    class="pt-8 border-t border-[#7C0F2E]/15 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+                    <a href="#chapter-1" class="bio-chapter-link">I. Early Years</a>
+                    <span aria-hidden="true" class="text-[#7C0F2E]/30">·</span>
+                    <a href="#chapter-2" class="bio-chapter-link">II. Study &amp; Retreat</a>
+                    <span aria-hidden="true" class="text-[#7C0F2E]/30">·</span>
+                    <a href="#chapter-3" class="bio-chapter-link">III. Teaching in the West</a>
+                    <span aria-hidden="true" class="text-[#7C0F2E]/30">·</span>
+                    <a href="#chapter-4" class="bio-chapter-link">IV. Living Legacy</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Chapter I: Purely Vertical Narrative + Standalone Archival Portrait (#F2F1EC — warm archival gray) -->
+        <section id="chapter-1" aria-labelledby="chapter-1-title" class="bio-section bg-[#F2F1EC]">
+            <div class="bio-reading-container bio-section-stack">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow">Chapter I · 1946 — 1967</p>
+                    <h2 id="chapter-1-title" class="bio-section-title">
+                        Lorem Ipsum Dolor Sit Amet
+                    </h2>
+                    <p class="bio-section-subtitle max-w-[42ch]">
+                        Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.
+                    </p>
+                    <div aria-hidden="true" class="w-14 h-px bg-[#7C0F2E]/30"></div>
+                </header>
+
+                <div class="bio-prose">
+                    <p class="bio-dropcap">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    </p>
+                    <p>
+                        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+                        anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+                        accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                        veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                    </p>
+                </div>
+
+                <!-- Standalone Centered Archival Portrait (vertical flow, never beside body text) -->
+                <figure class="max-w-[540px] mx-auto w-full">
+                    <div class="aspect-[4/5] overflow-hidden rounded-sm bg-[#1C1E21]">
+                        <img src="images/biography/young.jpeg"
+                            alt="Archival portrait of Khenchen Konchog Gyaltshen Rinpoche in his youth"
+                            class="bio-filtered-photo w-full h-full object-cover object-top" />
+                    </div>
+                    <figcaption class="bio-caption mt-4 text-center">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit — archival portrait, c. 1964.
+                    </figcaption>
+                </figure>
+
+                <div class="bio-prose">
+                    <p>
+                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
+                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam
+                        est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width Solid Burgundy Band #1: Contemplative Text / High-Whitespace Quote (#7C0F2E) -->
+        <section data-bio-dark-band aria-label="Featured reflection" class="bio-section w-full bg-[#7C0F2E] text-white">
+            <div class="bio-reading-container text-center flex flex-col items-center gap-[var(--bio-opener-gap)]">
+                <span aria-hidden="true"
+                    class="material-symbols-outlined bio-quote-icon text-[40px] sm:text-[48px] leading-none text-white/30">
+                    format_quote
+                </span>
+                <blockquote
+                    class="bio-quote-text text-[23px] sm:text-[27px] md:text-[31px] leading-[1.52] text-white/95 max-w-[34ch]">
+                    “Lorem ipsum dolor sit amet, consectetur adipiscing elit — sed do eiusmod tempor incididunt ut
+                    labore et dolore magna aliqua.”
+                </blockquote>
+                <div aria-hidden="true" class="w-12 h-px bg-white/35"></div>
+                <p class="bio-eyebrow-light">
+                    Lorem Ipsum · Consectetur Elit
+                </p>
+            </div>
+        </section>
+
+        <!-- Chapter II: Wide Vertical Essay & Subsection (#E4E2DD — deeper archival warm gray) -->
+        <section id="chapter-2" aria-labelledby="chapter-2-title" class="bio-section bg-[#E4E2DD]">
+            <div class="bio-reading-container bio-section-stack">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow">Chapter II · 1967 — 1980</p>
+                    <h2 id="chapter-2-title" class="bio-section-title">
+                        Ut Enim Ad Minim Veniam
+                    </h2>
+                    <p class="bio-section-subtitle max-w-[42ch]">
+                        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div aria-hidden="true" class="w-14 h-px bg-[#7C0F2E]/30"></div>
+                </header>
+
+                <div class="bio-prose">
+                    <p>
+                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum
+                        deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non
+                        provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et
+                        dolorum fuga.
+                    </p>
+
+                    <h3 class="bio-subsection-title mt-14 mb-5">
+                        Duis Aute Irure Dolor in Reprehenderit
+                    </h3>
+                    <p>
+                        Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis
+                        est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis
+                        voluptas assumenda est, omnis dolor repellendus.
+                    </p>
+                    <p>
+                        Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et
+                        voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a
+                        sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width Solid Burgundy Band #2: Split Quote + Feathered Photograph (#7C0F2E) -->
+        <section data-bio-dark-band aria-label="Contemplative quote and photograph" class="w-full bg-[#7C0F2E] text-white overflow-hidden">
+            <div class="w-full grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <!-- Filtered Photograph with Soft Feathered Burgundy Edge -->
+                <div class="relative w-full aspect-[4/3] md:aspect-auto md:min-h-[560px] lg:min-h-[620px] md:col-span-6 md:order-2 overflow-hidden bg-[#7C0F2E]">
+                    <img src="images/study-practice/00002856-PHOTO-2026-07-28-12-45-11.jpg"
+                        alt="Khenchen Konchog Gyaltshen Rinpoche in quiet study and recording"
+                        class="bio-filtered-photo absolute inset-0 w-full h-full object-cover object-center" />
+                    <!-- Desktop Soft Left-Edge Feather -->
+                    <div aria-hidden="true"
+                        class="hidden md:block pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(124,15,46,0)_58%,rgba(124,15,46,0.58)_85%,#7C0F2E_100%)]">
+                    </div>
+                    <!-- Mobile Lower Gradient Feather -->
+                    <div aria-hidden="true"
+                        class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(124,15,46,0)_0%,rgba(124,15,46,0)_56%,rgba(124,15,46,0.78)_86%,#7C0F2E_100%)]">
+                    </div>
+                </div>
+
+                <!-- Burgundy Quote Stage -->
+                <div
+                    class="relative z-10 md:col-span-6 md:order-1 flex flex-col items-center justify-center text-center px-8 sm:px-14 lg:px-20 py-16 md:py-24 gap-[var(--bio-opener-gap)]">
+                    <span aria-hidden="true"
+                        class="material-symbols-outlined bio-quote-icon text-[40px] md:text-[46px] leading-none text-white/30">
+                        format_quote
+                    </span>
+                    <blockquote
+                        class="bio-quote-text text-[21px] sm:text-[24px] lg:text-[27px] leading-[1.55] text-white/95 max-w-[28ch]">
+                        “Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium, totam rem aperiam
+                        eaque ipsa.”
+                    </blockquote>
+                    <div aria-hidden="true" class="w-12 h-px bg-white/35"></div>
+                    <p class="bio-eyebrow-light">
+                        Lorem Ipsum · 1984
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter III: Wide Vertical Essay, Quiet Aside & Minimal Milestones (#F9F4F5 — gallery white with whisper of red) -->
+        <section id="chapter-3" aria-labelledby="chapter-3-title" class="bio-section bg-[#F9F4F5]">
+            <div class="bio-reading-container bio-section-stack">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow">Chapter III · 1980 — 2005</p>
+                    <h2 id="chapter-3-title" class="bio-section-title">
+                        Excepteur Sint Occaecat Cupidatat
+                    </h2>
+                    <p class="bio-section-subtitle max-w-[42ch]">
+                        Sunt in culpa qui officia deserunt mollit anim id est laborum et dolorum fuga.
+                    </p>
+                    <div aria-hidden="true" class="w-14 h-px bg-[#7C0F2E]/30"></div>
+                </header>
+
+                <div class="bio-prose">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+
+                    <!-- Quiet Inline Editorial Note / Testimonial -->
+                    <aside class="my-12 pl-6 sm:pl-9 border-l-2 border-[#7C0F2E]/40">
+                        <p class="font-body-lg italic text-[22px] sm:text-[25px] leading-[1.6] text-[#3B2629]">
+                            “Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+                            nulla pariatur, excepteur sint occaecat cupidatat.”
+                        </p>
+                        <p class="mt-3.5 bio-eyebrow">
+                            — Lorem Ipsum, Consectetur
+                        </p>
+                    </aside>
+
+                    <p>
+                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
+                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est,
+                        qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+                    </p>
+                </div>
+
+                <!-- Minimal Contemplative Milestones -->
+                <div class="pt-12 border-t border-[#7C0F2E]/15 w-full">
+                    <p class="bio-eyebrow text-center mb-10">Selected Milestones</p>
+                    <ol class="divide-y divide-[#7C0F2E]/15">
+                        <li class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+                            <span class="sm:col-span-2 font-bitter text-[19px] font-medium text-[#7C0F2E]">1946</span>
+                            <div class="sm:col-span-10">
+                                <p class="font-body-lg text-[22px] leading-snug text-[#1B1C19] font-medium">
+                                    Lorem ipsum dolor sit amet
+                                </p>
+                                <p class="mt-1.5 font-body-md text-[19px] leading-relaxed text-[#574143]">
+                                    Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+                            <span class="sm:col-span-2 font-bitter text-[19px] font-medium text-[#7C0F2E]">1968</span>
+                            <div class="sm:col-span-10">
+                                <p class="font-body-lg text-[22px] leading-snug text-[#1B1C19] font-medium">
+                                    Ut enim ad minim veniam
+                                </p>
+                                <p class="mt-1.5 font-body-md text-[19px] leading-relaxed text-[#574143]">
+                                    Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+                            <span class="sm:col-span-2 font-bitter text-[19px] font-medium text-[#7C0F2E]">1980</span>
+                            <div class="sm:col-span-10">
+                                <p class="font-body-lg text-[22px] leading-snug text-[#1B1C19] font-medium">
+                                    Duis aute irure dolor in reprehenderit
+                                </p>
+                                <p class="mt-1.5 font-body-md text-[19px] leading-relaxed text-[#574143]">
+                                    Voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+                            <span class="sm:col-span-2 font-bitter text-[19px] font-medium text-[#7C0F2E]">1992</span>
+                            <div class="sm:col-span-10">
+                                <p class="font-body-lg text-[22px] leading-snug text-[#1B1C19] font-medium">
+                                    Sed ut perspiciatis unde omnis
+                                </p>
+                                <p class="mt-1.5 font-body-md text-[19px] leading-relaxed text-[#574143]">
+                                    Iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam.
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width Solid Burgundy Band #3: Archival Pictures Diptych (#7C0F2E) -->
+        <section data-bio-dark-band aria-label="Archival photographic gallery" class="bio-section w-full bg-[#7C0F2E] text-white">
+            <div class="bio-gallery-container bio-section-stack">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow-light">From the Archive</p>
+                    <div aria-hidden="true" class="w-14 h-px bg-white/35"></div>
+                </header>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-14 items-start">
+                    <figure>
+                        <div class="aspect-[4/5] overflow-hidden rounded-sm bg-[#1C1E21]">
+                            <img src="images/biography/mandala.jpeg"
+                                alt="Khenchen Konchog Gyaltshen Rinpoche beside a sacred mandala"
+                                class="bio-filtered-photo w-full h-full object-cover object-center" />
+                        </div>
+                        <figcaption class="bio-caption-light mt-4">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="sm:mt-16">
+                        <div class="aspect-[4/5] overflow-hidden rounded-sm bg-[#1C1E21]">
+                            <img src="images/study-practice/translating.jpg"
+                                alt="Khenchen Konchog Gyaltshen Rinpoche translating sacred Buddhist texts"
+                                class="bio-filtered-photo w-full h-full object-cover object-center" />
+                        </div>
+                        <figcaption class="bio-caption-light mt-4">
+                            Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter IV: Wide Vertical Essay & Standalone Archival Photograph (#F2F1EC — warm archival gray) -->
+        <section id="chapter-4" aria-labelledby="chapter-4-title" class="bio-section bg-[#F2F1EC]">
+            <div class="bio-reading-container bio-section-stack">
+                <header class="bio-chapter-opener">
+                    <p class="bio-eyebrow">Chapter IV · 2005 — Present</p>
+                    <h2 id="chapter-4-title" class="bio-section-title">
+                        Sed Ut Perspiciatis Unde Omnis
+                    </h2>
+                    <p class="bio-section-subtitle max-w-[42ch]">
+                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+                    </p>
+                    <div aria-hidden="true" class="w-14 h-px bg-[#7C0F2E]/30"></div>
+                </header>
+
+                <div class="bio-prose">
+                    <p>
+                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum
+                        deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non
+                        provident. Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et
+                        dolorum fuga.
+                    </p>
+                </div>
+
+                <!-- Wide Contemplative Archival Photograph -->
+                <figure class="w-full">
+                    <div class="aspect-[16/10] overflow-hidden rounded-sm bg-[#1C1E21]">
+                        <img src="images/study-practice/00002933-PHOTO-2026-07-28-15-27-44%20copy.jpg"
+                            alt="Khenchen Konchog Gyaltshen Rinpoche sharing Dharma teachings"
+                            class="bio-filtered-photo w-full h-full object-cover object-center" />
+                    </div>
+                    <figcaption class="bio-caption mt-4 text-center max-w-[60ch] mx-auto">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+                    </figcaption>
+                </figure>
+
+                <div class="bio-prose">
+                    <p>
+                        Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis
+                        est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis
+                        voluptas assumenda est, omnis dolor repellendus.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- High-Whitespace Light Pull Quote (#E4E2DD — quiet pause before closing burgundy band) -->
+        <section aria-label="Quiet reflection" class="bio-section bg-[#E4E2DD]">
+            <div class="bio-reading-container text-center flex flex-col items-center gap-[var(--bio-opener-gap)]">
+                <span aria-hidden="true"
+                    class="material-symbols-outlined bio-quote-icon text-[40px] sm:text-[46px] leading-none text-[#7C0F2E]/25">
+                    format_quote
+                </span>
+                <blockquote
+                    class="bio-quote-text text-[23px] sm:text-[27px] md:text-[31px] leading-[1.52] text-[#2F151B] max-w-[34ch]">
+                    “Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae
+                    consequatur.”
+                </blockquote>
+                <div aria-hidden="true" class="w-12 h-px bg-[#7C0F2E]/35"></div>
+                <p class="bio-eyebrow">
+                    Lorem Ipsum · Archive Note
+                </p>
+            </div>
+        </section>
+
+        <!-- Full-Width Solid Burgundy Band #4: Closing Contemplative Text (#7C0F2E) -->
+        <section data-bio-dark-band aria-label="Closing reflection" class="bio-section w-full bg-[#7C0F2E] text-white">
+            <div class="bio-reading-container text-center flex flex-col items-center gap-[var(--bio-opener-gap)]">
+                <span aria-hidden="true"
+                    class="material-symbols-outlined bio-quote-icon text-[40px] sm:text-[48px] leading-none text-white/30">
+                    format_quote
+                </span>
+                <blockquote
+                    class="bio-quote-text text-[23px] sm:text-[27px] md:text-[31px] leading-[1.52] text-white/95 max-w-[34ch]">
+                    “Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit — sed
+                    quia non numquam eius modi tempora incidunt.”
+                </blockquote>
+                <div aria-hidden="true" class="w-12 h-px bg-white/35"></div>
+                <p class="bio-eyebrow-light">
+                    Khenchen Konchog Gyaltshen Rinpoche
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer (rendered by shared/site-chrome.js) -->
+    <footer id="site-footer" class="bg-surface-container-high border-t border-outline-variant mt-auto"></footer>
+
+    <script type="module" src="./biography/biography.js"></script>
+</body>
+
+</html>

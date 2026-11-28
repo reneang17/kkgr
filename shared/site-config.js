@@ -56,8 +56,8 @@ export const SITE_CONFIG = {
 
   navItems: [
     { id: 'welcome', label: 'Welcome', path: 'index.html' },
-    { id: 'biography', label: 'Biography', path: 'index.html#about' },
     { id: 'practice', label: 'Practice', path: 'index.html#pathways', hasDropdown: true },
+    { id: 'biography', label: 'Biography', path: 'biography.html' },
     { id: 'news', label: 'News', path: 'index.html#announcements' },
     { id: 'support', label: 'Support', path: 'index.html#support' },
   ],

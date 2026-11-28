@@ -65,7 +65,9 @@ kkgr/
 │
 ├── reflections/                      # Daily Reflection page (daily-reflection.html) data & UI
 │   ├── reflections-data.js           # Pure data: curated reflections, themes, getDailyReflectionIndex()
-│   └── reflections.js                # Boots site chrome, daily/permalink card, 1-min breathing timer, theme filters, grid
+│   ├── quote-canvas.js               # Deterministic 1:1 square logical canvas (800x800, equal 140px margins) & auto-paginator
+│   ├── reflection-page.css           # Scoped styles for the 1:1 square Plus Jakarta Sans justified page sheet
+│   └── reflections.js                # Boots site chrome, 1:1 quote canvas, multi-page menu, 1-min timer, theme filters, grid
 │
 ├── course/                           # Interactive course: "The Jewel Ornament of Liberation"
 │   ├── index.html                    # Course curriculum overview (forwards legacy ?lesson= links to watch.html)

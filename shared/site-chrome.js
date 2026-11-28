@@ -18,6 +18,8 @@
 import { SITE_CONFIG, resolveSiteHref } from './site-config.js';
 
 const LOGO_URL = new URL('../images/logo.png', import.meta.url).href;
+const PAGE_ZOOM_STORAGE_KEY = 'kkgr_page_zoom';
+const PAGE_ZOOM_STEPS = [1, 1.15];
 
 function escapeHtml(str) {
   return String(str)
@@ -37,8 +39,8 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
       const isExactPage = isCurrent && item.path === currentPage;
       const dotBorder = item.dotBorder ? ' border border-[#032A6E]/30' : '';
       const linkClass = isCurrent
-        ? 'flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] font-semibold text-[#7c0f2e] bg-[#7c0f2e]/5'
-        : 'flex items-center gap-3 px-4 py-2.5 font-headline-sm text-[18px] text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors';
+        ? 'flex items-center gap-3 px-4 py-2.5 font-label-md text-[15px] font-medium text-[#7c0f2e] bg-[#7c0f2e]/5'
+        : 'flex items-center gap-3 px-4 py-2.5 font-label-md text-[15px] font-normal text-[#032A6E] hover:bg-[#032A6E]/5 hover:text-[#7c0f2e] transition-colors';
       const ariaCurrent = isExactPage ? ' aria-current="page"' : '';
       return `
         <li>
@@ -54,16 +56,16 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
     .map((item) => {
       const isActive = activeNav === item.id;
       const textClass = isActive
-        ? 'text-[#7c0f2e]'
-        : 'text-[#032A6E] hover:text-[#7c0f2e]';
+        ? 'text-[#7c0f2e] font-medium'
+        : 'text-[#032A6E] font-normal hover:text-[#7c0f2e]';
 
       if (item.hasDropdown) {
         return `
           <div class="relative group flex items-center h-full">
-            <a class="inline-flex items-center gap-1 font-headline-sm text-[20px] font-medium ${textClass} transition-colors duration-200"
+            <a class="inline-flex items-center gap-1 font-label-md text-[16px] lg:text-[17px] tracking-[0.01em] ${textClass} transition-colors duration-200"
               href="${escapeHtml(href(item.path))}">
               ${escapeHtml(item.label)}
-              <span class="material-symbols-outlined text-[20px] leading-none transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[19px] leading-none transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true">expand_more</span>
             </a>
             <div class="absolute left-0 top-full pt-1 w-72 opacity-0 invisible translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
               <ul class="bg-[#F7F1E5] border border-[#E5DEC9] rounded-lg shadow-xl py-2 divide-y divide-[#032A6E]/10">
@@ -74,7 +76,7 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
       }
 
       return `
-        <a class="font-headline-sm text-[20px] font-medium ${textClass} transition-colors duration-200"
+        <a class="font-label-md text-[16px] lg:text-[17px] tracking-[0.01em] ${textClass} transition-colors duration-200"
           href="${escapeHtml(href(item.path))}">${escapeHtml(item.label)}</a>`;
     })
     .join('');
@@ -83,8 +85,8 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
     .map((item) => {
       const isCurrent = activePractice === item.id;
       const cls = isCurrent
-        ? 'block py-2 font-headline-sm text-[18px] text-[#F7C343] font-medium'
-        : 'block py-2 font-headline-sm text-[18px] text-white/90 hover:text-[#F7C343] transition-colors';
+        ? 'block py-2 font-label-md text-[15px] text-[#F7C343] font-medium'
+        : 'block py-2 font-label-md text-[15px] font-normal text-white/90 hover:text-[#F7C343] transition-colors';
       return `<li><a data-mobile-nav-link href="${escapeHtml(href(item.path))}" class="${cls}">${escapeHtml(item.label)}</a></li>`;
     })
     .join('');
@@ -101,7 +103,7 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
           <li>
             <div class="flex items-center justify-between">
               <a data-mobile-nav-link
-                class="flex-1 py-3.5 font-headline-sm text-[21px] font-medium ${textClass} drop-shadow-[0_1px_6px_rgba(2,24,64,0.5)] transition-colors"
+                class="flex-1 py-3.5 font-label-md text-[17px] font-normal ${textClass} drop-shadow-[0_1px_6px_rgba(2,24,64,0.5)] transition-colors"
                 href="${escapeHtml(href(item.path))}">${escapeHtml(item.label)}</a>
               <button type="button" id="mobile-practice-toggle" aria-expanded="false"
                 aria-controls="mobile-practice-submenu" aria-label="Toggle Practice submenu"
@@ -124,29 +126,38 @@ function buildHeaderMarkup({ root, currentPage, activeNav, activePractice }) {
       return `
         <li>
           <a data-mobile-nav-link
-            class="block py-3.5 font-headline-sm text-[21px] font-medium ${textClass} drop-shadow-[0_1px_6px_rgba(2,24,64,0.5)] transition-colors"
+            class="block py-3.5 font-label-md text-[17px] font-normal ${textClass} drop-shadow-[0_1px_6px_rgba(2,24,64,0.5)] transition-colors"
             href="${escapeHtml(href(item.path))}">${escapeHtml(item.label)}</a>
         </li>`;
     })
     .join('');
 
   return `
-    <nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-[1360px] mx-auto h-20">
-      <a href="${escapeHtml(homeHref)}" class="flex items-center gap-3.5 group focus:outline-none">
-        <img alt="${escapeHtml(SITE_CONFIG.brand.logoAlt)}" class="w-12 h-12 object-contain shrink-0" src="${escapeHtml(LOGO_URL)}" />
-        <span class="font-headline-md text-[26px] md:text-[31px] font-semibold tracking-tight text-[#032A6E]">
+    <nav class="flex justify-between items-center gap-3 px-margin-mobile md:px-margin-desktop w-full max-w-[1360px] mx-auto h-20">
+      <a href="${escapeHtml(homeHref)}" class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0">
+        <img alt="${escapeHtml(SITE_CONFIG.brand.logoAlt)}" class="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" src="${escapeHtml(LOGO_URL)}" />
+        <span class="font-bitter text-[20px] sm:text-[23px] md:text-[27px] font-medium tracking-[-0.015em] leading-[1.12] text-[#032A6E] truncate">
           ${escapeHtml(SITE_CONFIG.brand.name)}
         </span>
       </a>
-      <div class="hidden md:flex items-center gap-8 h-full">
-        ${desktopNavItems}
-      </div>
-      <div class="flex md:hidden items-center">
-        <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
-          aria-label="Toggle navigation menu"
-          class="inline-flex items-center justify-center p-2 rounded-lg text-[#032A6E] hover:bg-[#032A6E]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#032A6E]/40">
-          <span id="mobile-menu-icon" class="material-symbols-outlined text-[28px] leading-none" aria-hidden="true">menu</span>
+      <div class="flex items-center gap-3 md:gap-8 h-full shrink-0">
+        <div class="hidden md:flex items-center gap-8 h-full">
+          ${desktopNavItems}
+        </div>
+        <button type="button" id="page-zoom-toggle" aria-pressed="false"
+          aria-label="Increase page size for easier reading"
+          title="Increase page size (115%)"
+          class="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg bg-white/80 border border-[#032A6E]/25 text-[#032A6E] hover:border-[#7C0F2E] hover:text-[#7C0F2E] hover:bg-white font-label-md text-[13px] font-semibold tracking-normal shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C0F2E]">
+          <span id="page-zoom-icon" class="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">text_increase</span>
+          <span id="page-zoom-label" class="leading-none hidden"></span>
         </button>
+        <div class="flex md:hidden items-center">
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="inline-flex items-center justify-center p-2 rounded-lg text-[#032A6E] hover:bg-[#032A6E]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#032A6E]/40">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[28px] leading-none" aria-hidden="true">menu</span>
+          </button>
+        </div>
       </div>
     </nav>
     <div id="mobile-menu" aria-hidden="true"
@@ -219,7 +230,105 @@ function buildFooterMarkup({ root, currentPage }) {
     </div>`;
 }
 
+function readSavedZoomIndex() {
+  try {
+    const saved = parseFloat(window.localStorage.getItem(PAGE_ZOOM_STORAGE_KEY) || '');
+    const idx = PAGE_ZOOM_STEPS.findIndex((step) => Math.abs(step - saved) < 0.01);
+    return idx >= 0 ? idx : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function applyPageZoom(zoomValue) {
+  const root = document.documentElement;
+  const supportsZoom =
+    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('zoom', '1.15');
+
+  if (supportsZoom) {
+    root.style.zoom = zoomValue === 1 ? '' : String(zoomValue);
+  } else {
+    root.style.fontSize = zoomValue === 1 ? '' : `${Math.round(zoomValue * 100)}%`;
+  }
+
+  // Notify layout controllers (1:1 quote canvas, 16:9 course slide stage)
+  window.dispatchEvent(new Event('resize'));
+}
+
+function wirePageZoomControl(headerEl) {
+  const btn = headerEl.querySelector('#page-zoom-toggle');
+  const iconEl = headerEl.querySelector('#page-zoom-icon');
+  const labelEl = headerEl.querySelector('#page-zoom-label');
+  let stepIndex = readSavedZoomIndex();
+
+  function syncZoom(persist) {
+    const zoom = PAGE_ZOOM_STEPS[stepIndex];
+    const pct = Math.round(zoom * 100);
+    const nextZoom = PAGE_ZOOM_STEPS[(stepIndex + 1) % PAGE_ZOOM_STEPS.length];
+    const nextPct = Math.round(nextZoom * 100);
+    const isZoomed = stepIndex > 0;
+    const isMax = stepIndex === PAGE_ZOOM_STEPS.length - 1;
+
+    applyPageZoom(zoom);
+
+    if (persist) {
+      try {
+        if (isZoomed) {
+          window.localStorage.setItem(PAGE_ZOOM_STORAGE_KEY, String(zoom));
+        } else {
+          window.localStorage.removeItem(PAGE_ZOOM_STORAGE_KEY);
+        }
+      } catch {
+        // Ignore storage restrictions in private browsing
+      }
+    }
+
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(isZoomed));
+    btn.setAttribute(
+      'aria-label',
+      isMax
+        ? `Page size is ${pct}%. Activate to reset to 100%`
+        : `Page size is ${pct}%. Activate to increase to ${nextPct}%`
+    );
+    btn.title = isMax
+      ? `Reset page size to 100% (currently ${pct}%)`
+      : `Increase page size to ${nextPct}%`;
+
+    btn.classList.toggle('bg-[#7C0F2E]', isZoomed);
+    btn.classList.toggle('border-[#7C0F2E]', isZoomed);
+    btn.classList.toggle('text-white', isZoomed);
+    btn.classList.toggle('hover:bg-[#630C25]', isZoomed);
+    btn.classList.toggle('hover:text-white', isZoomed);
+
+    btn.classList.toggle('bg-white/80', !isZoomed);
+    btn.classList.toggle('border-[#032A6E]/25', !isZoomed);
+    btn.classList.toggle('text-[#032A6E]', !isZoomed);
+    btn.classList.toggle('hover:bg-white', !isZoomed);
+    btn.classList.toggle('hover:text-[#7C0F2E]', !isZoomed);
+
+    if (iconEl) {
+      iconEl.textContent = isZoomed ? 'text_decrease' : 'text_increase';
+    }
+    if (labelEl) {
+      labelEl.textContent = '';
+      labelEl.classList.add('hidden');
+    }
+  }
+
+  syncZoom(false);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      stepIndex = (stepIndex + 1) % PAGE_ZOOM_STEPS.length;
+      syncZoom(true);
+    });
+  }
+}
+
 function wireHeaderControls(headerEl) {
+  wirePageZoomControl(headerEl);
+
   window.addEventListener(
     'scroll',
     () => {

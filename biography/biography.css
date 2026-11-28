@@ -1,0 +1,423 @@
+/**
+ * biography/biography.css
+ * Styles for the Biography page header and silver-gelatin monochrome hero carousel.
+ */
+
+:root {
+  /* Hero & biography photo monochrome tint filter — works like sepia(), with any hex color */
+  --bio-hero-tint-color: #6F93A4;
+  --bio-hero-tint-amount: 0.05;
+  /* 0 = pure black & white, 1 = full color tint */
+  --bio-hero-contrast: 108%;
+  --bio-hero-brightness: 120%;
+
+  /* Uniform contemplative vertical rhythm for the header:
+     ceiling → logo = logo → name = name → menu = menu → bottom */
+  --bio-header-rhythm: 30px;
+
+  /* Biography surface palette (neutral archival grays + subtle rose-tinted gallery white + header burgundy) */
+  --bio-surface-blush-white: #F9F4F5;
+  --bio-surface-stone: #F2F1EC;
+  --bio-surface-ash: #E4E2DD;
+  --bio-surface-burgundy: #7C0F2E;
+
+  /* Uniform contemplative whitespace rhythm for biography sections (mirroring header symmetry) */
+  --bio-section-pad: clamp(72px, 8vw, 128px);
+  --bio-block-gap: clamp(44px, 5vw, 72px);
+  --bio-opener-gap: clamp(18px, 2vw, 26px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --bio-header-rhythm: 38px;
+  }
+}
+
+.bio-header-inner {
+  padding-top: var(--bio-header-rhythm);
+  /* Slight optical compensation for the active nav link's underline beneath the baseline */
+  padding-bottom: calc(var(--bio-header-rhythm) + 3px);
+}
+
+.bio-header-stack,
+.bio-header-brand {
+  row-gap: var(--bio-header-rhythm);
+}
+
+/* Header centered logo */
+.bio-header-logo {
+  width: 56px;
+  height: 56px;
+}
+
+@media (min-width: 640px) {
+  .bio-header-logo {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bio-header-logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Header title: "A Modern Teacher of Ancient Wisdom" (matched with landing header brand) */
+.bio-header-title {
+  font-family: 'Bitter', serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  /* Trim invisible ascender & unused descender box space so optical gaps match --bio-header-rhythm */
+  margin-top: -0.18em;
+  margin-bottom: -0.22em;
+}
+
+@media (min-width: 640px) {
+  .bio-header-title {
+    font-size: 23px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bio-header-title {
+    font-size: 27px;
+  }
+}
+
+.bio-header-nav {
+  /* Trim invisible top cap-inset above Inter nav links so Title → Menu matches Logo → Title */
+  margin-top: -0.2em;
+}
+
+/* Header navigation menu options (matched with landing header nav) */
+.bio-header-nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  .bio-header-nav-link {
+    font-size: 17px;
+  }
+}
+
+.bio-header-nav-link[aria-current='page'] {
+  font-weight: 500;
+}
+
+.bio-hero-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* Custom monochrome tint filter shared by hero and all biography photos
+   (driven by --bio-hero-tint-color / setHeroTintFilter) */
+.bio-hero-image,
+.bio-filtered-photo {
+  filter: url(#bio-hero-tint) contrast(var(--bio-hero-contrast, 108%)) brightness(var(--bio-hero-brightness, 120%));
+}
+
+.bio-hero-image {
+  transform: scale(1.005);
+}
+
+/* Subtle silver-pearl highlight sheen with gentle charcoal edge framing */
+.bio-hero-silver-sheen {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(242, 245, 248, 0.24) 0%, rgba(220, 224, 228, 0.06) 52%, rgba(16, 18, 22, 0.36) 100%),
+    linear-gradient(180deg, rgba(18, 20, 24, 0.18) 0%, rgba(240, 243, 246, 0.08) 45%, rgba(16, 18, 22, 0.28) 100%);
+  mix-blend-mode: soft-light;
+}
+
+/* ---- Contemplative Biography Editorial Typography & Uniform Whitespace ---- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.bio-section {
+  padding-top: var(--bio-section-pad);
+  padding-bottom: var(--bio-section-pad);
+}
+
+/* Balanced longform magazine reading container */
+.bio-reading-container {
+  width: 100%;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+.bio-gallery-container {
+  width: 100%;
+  max-width: 1060px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+.bio-section-stack {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--bio-block-gap);
+}
+
+.bio-chapter-opener {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  row-gap: var(--bio-opener-gap);
+}
+
+.bio-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(124, 15, 46, 0.78);
+  line-height: 1.25;
+}
+
+.bio-eyebrow-light {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.25;
+}
+
+.bio-page-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(38px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #1b1c19;
+}
+
+.bio-section-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #1b1c19;
+}
+
+.bio-section-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 400;
+  line-height: 1.48;
+  color: #574143;
+}
+
+.bio-subsection-title {
+  font-family: 'Bitter', serif;
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #7c0f2e;
+}
+
+.bio-prose {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(20px, 1.55vw, 23px);
+  font-weight: 400;
+  line-height: 1.74;
+  color: #262321;
+}
+
+.bio-prose p + p {
+  margin-top: 1.35em;
+}
+
+/* Book-style drop cap for opening paragraph of a chapter */
+.bio-dropcap::first-letter {
+  float: left;
+  font-family: 'EB Garamond', serif;
+  font-size: 3.3em;
+  line-height: 0.82;
+  padding-top: 0.08em;
+  padding-right: 0.14em;
+  font-weight: 500;
+  color: #7c0f2e;
+}
+
+.bio-caption {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: #5f4f51;
+}
+
+.bio-caption-light {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.bio-quote-icon {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+  user-select: none;
+}
+
+.bio-quote-text {
+  font-family: 'Bitter', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.bio-chapter-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: #574143;
+  transition: color 180ms ease;
+}
+
+.bio-chapter-link:hover {
+  color: #7c0f2e;
+}
+
+/* ---- Minimalist Left Vertical Timeline Rail ---- */
+.bio-timeline-rail {
+  position: fixed;
+  left: clamp(18px, 2vw, 34px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms ease;
+
+  --rail-line: rgba(124, 15, 46, 0.2);
+  --rail-progress: #7c0f2e;
+  --rail-dot: rgba(124, 15, 46, 0.35);
+  --rail-dot-active: #7c0f2e;
+  --rail-text: rgba(87, 65, 67, 0.58);
+  --rail-text-active: #7c0f2e;
+}
+
+@media (min-width: 1280px) {
+  .bio-timeline-rail {
+    display: block;
+  }
+}
+
+.bio-timeline-rail.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Automatically adapts to crisp white when crossing solid #7C0F2E bands */
+.bio-timeline-rail.is-on-dark {
+  --rail-line: rgba(255, 255, 255, 0.24);
+  --rail-progress: #ffffff;
+  --rail-dot: rgba(255, 255, 255, 0.42);
+  --rail-dot-active: #ffffff;
+  --rail-text: rgba(255, 255, 255, 0.58);
+  --rail-text-active: #ffffff;
+}
+
+.bio-timeline-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 4px 0;
+}
+
+.bio-timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background-color: var(--rail-line);
+  transition: background-color 280ms ease;
+}
+
+.bio-timeline-progress {
+  position: absolute;
+  left: 2.5px;
+  top: 9px;
+  width: 2px;
+  height: calc((100% - 18px) * var(--bio-scroll-progress, 0));
+  background-color: var(--rail-progress);
+  border-radius: 999px;
+  transition: background-color 280ms ease;
+}
+
+.bio-timeline-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--rail-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 240ms ease;
+}
+
+.bio-timeline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--rail-dot);
+  transform: scale(0.75);
+  transition: transform 240ms ease, background-color 240ms ease;
+  flex-shrink: 0;
+}
+
+.bio-timeline-item:hover {
+  color: var(--rail-text-active);
+}
+
+.bio-timeline-item:hover .bio-timeline-dot {
+  background-color: var(--rail-dot-active);
+  transform: scale(0.95);
+}
+
+.bio-timeline-item.is-active {
+  color: var(--rail-text-active);
+  font-weight: 500;
+}
+
+.bio-timeline-item.is-active .bio-timeline-dot {
+  background-color: var(--rail-dot-active);
+  transform: scale(1.1);
+}

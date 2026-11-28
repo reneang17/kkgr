@@ -1,0 +1,308 @@
+/**
+ * reflections/reflection-page.css
+ * Styles for the 1:1 square printed/PDF-style Daily Reflection canvas.
+ *
+ * Design rules:
+ *   - Strict 1:1 logical canvas (800 x 800 logical px), scaled uniformly to the
+ *     outer `.quote-page-frame` so line breaks and pagination never reflow.
+ *   - Full-bleed misty mountain artwork (images/reflections/reflection-canvas-mist.jpg).
+ *   - Equal large outer margins on all four sides (112px = 14% each side).
+ *   - Adaptive translucent warm stone-gray card tinted to the painting's sky
+ *     tone (#A19E9C swatch), with pure white typography:
+ *       - Title: Bitter, uppercase, centered
+ *       - Body:  Raleway Regular (400), justified, vertically centered
+ */
+
+/* ==========================================================================
+   EASY TUNING CONTROLS — Edit these values & save (Vite updates live!)
+   ========================================================================== */
+:root {
+  --quote-card-rgb: 98, 96, 94;
+  /* Stone-gray tint (matches #A19E9C swatch over clouds) */
+  --quote-card-opacity: 0.60;
+  /* Fill translucency: 0.0 (clear) -> 1.0 (solid) */
+  --quote-card-blur: 1px;
+  /* Glass frost blur: 0px (sharp) -> 12px (heavy mist) */
+  --quote-card-brightness: 0.94;
+  /* Backdrop dimming behind white text: 0.85 -> 1.0 */
+  --quote-card-border-opacity: 0.22;
+  /* Hairline border visibility: 0.0 -> 0.5 */
+  --quote-line-height: 1.52;
+  /* Vertical spacing between quote lines: 1.35 (tight) -> 1.75 (airy) */
+  --quote-font-size: 27px;
+  /* Body font size for single-paragraph quotes */
+  --quote-font-size-multi: 22px;
+  /* Body font size for multi-paragraph quotes */
+}
+
+.quote-page-frame {
+  --quote-page-scale: 1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #a19e9c;
+  border: 1px solid #d6cfc2;
+  border-radius: 4px;
+  box-shadow:
+    0 18px 48px rgba(27, 28, 25, 0.14),
+    0 2px 6px rgba(27, 28, 25, 0.06);
+  overflow: hidden;
+  overflow: clip;
+}
+
+@media (max-width: 639px) {
+  .quote-page-frame {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
+
+.quote-page-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  padding: 80px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%) scale(var(--quote-page-scale));
+  transform-origin: center center;
+  background-color: #a19e9c;
+  background-image: url('../images/reflections/reflection-canvas-mist.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Adaptive translucent stone-gray square (#A19E9C optical match) hugging title + quote */
+.quote-page-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 640px;
+  padding: 36px 40px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: rgba(var(--quote-card-rgb), var(--quote-card-opacity));
+  border: 1px solid rgba(255, 255, 255, var(--quote-card-border-opacity));
+  box-shadow:
+    0 12px 34px rgba(24, 28, 30, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(var(--quote-card-blur)) brightness(var(--quote-card-brightness));
+  -webkit-backdrop-filter: blur(var(--quote-card-blur)) brightness(var(--quote-card-brightness));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+  text-shadow:
+    0 1px 3px rgba(18, 22, 24, 0.48),
+    0 2px 14px rgba(18, 22, 24, 0.34);
+}
+
+.quote-page-title {
+  margin: 0 0 22px 0;
+  font-family: 'Bitter', serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #ffffff;
+}
+
+.quote-page-title[hidden] {
+  display: none;
+}
+
+.quote-page-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: var(--quote-font-size);
+  line-height: var(--quote-line-height);
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-align: justify;
+  text-align-last: left;
+  overflow-wrap: break-word;
+}
+
+.quote-page-paragraphs.is-multi-paragraph {
+  font-size: var(--quote-font-size-multi);
+}
+
+.quote-page-paragraph {
+  margin: 0;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* Hidden logical measurement mirror — matches .quote-page-body inner layout 1:1 */
+.quote-page-measure {
+  position: absolute;
+  top: 116px;
+  left: 120px;
+  width: 560px;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   CANVAS BACKDROP PRESETS (randomly selected from CANVAS_BACKGROUNDS)
+   1. mist-mountains  — Default misty peaks + translucent stone-gray frame
+   2. luminous-bokeh  — Dark luminous night bokeh, frameless white typography
+   3. monastery-sky   — Warm cream sky & mountain monastery, frameless dark ink
+                        (margins adjusted so text stays in the open sky above
+                         the peaks, keeping the exact 480x488 inner box)
+   ========================================================================== */
+.quote-page-frame[data-backdrop="luminous-bokeh"] {
+  background: #0d161b;
+  border-color: #203038;
+}
+
+.quote-page-frame[data-backdrop="luminous-bokeh"] .quote-page-canvas {
+  background-color: #0d161b;
+  background-image: url('../images/reflections/reflection-canvas-mind-nature.jpg');
+}
+
+.quote-page-frame[data-backdrop="luminous-bokeh"] .quote-page-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(8, 14, 18, 0.24);
+}
+
+.quote-page-frame[data-backdrop="luminous-bokeh"] .quote-page-body {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #ffffff;
+  text-shadow:
+    0 2px 14px rgba(5, 10, 14, 0.78),
+    0 1px 4px rgba(5, 10, 14, 0.62);
+}
+
+.quote-page-frame[data-backdrop="monastery-sky"] {
+  background: #faf2ec;
+  border-color: #dbd5c6;
+}
+
+.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-canvas {
+  padding: 48px 120px 184px 120px;
+  background-color: #faf2ec;
+  background-image: url('../images/reflections/reflection-canvas-bg.jpg');
+  background-position: center bottom;
+}
+
+.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-body {
+  padding: 0;
+  max-height: 568px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #1f2421;
+  text-shadow: none;
+}
+
+.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-title {
+  color: #285e51;
+}
+
+.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-paragraphs,
+.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-paragraph {
+  color: #1f2421;
+}
+
+/* ==========================================================================
+   CONTEMPLATIVE REVEAL ANIMATION
+   1) Frame fades in softly (if this backdrop uses a frame)
+   2) Title fades in first (if the reflection has a title)
+   3) Whole phrase fades in smoothly together
+   ========================================================================== */
+@keyframes quoteFrameFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quoteElementFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quotePhraseFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-page-body.animate-frame {
+  animation: quoteFrameFadeIn var(--frame-fade-ms, 520ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.quote-page-body.animate-title .quote-page-title {
+  opacity: 0;
+  animation: quoteElementFadeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--title-delay, 380ms) forwards;
+}
+
+.quote-page-body.animate-phrase .quote-page-paragraphs {
+  opacity: 0;
+  animation: quotePhraseFadeIn 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--phrase-delay, 640ms) forwards;
+}
+
+/* Clicking the canvas or preferring reduced motion reveals everything immediately */
+.quote-page-body.is-revealed,
+.quote-page-body.is-revealed .quote-page-title,
+.quote-page-body.is-revealed .quote-page-paragraphs {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .quote-page-body,
+  .quote-page-body .quote-page-title,
+  .quote-page-body .quote-page-paragraphs {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -94,6 +94,8 @@ export const TAILWIND_CONFIG = {
         'headline-md': ['EB Garamond', 'serif'],
         'display-lg-mobile': ['EB Garamond', 'serif'],
         bitter: ['Bitter', 'serif'],
+        poppins: ['Poppins', 'sans-serif'],
+        raleway: ['Raleway', 'sans-serif'],
       },
       fontSize: {
         'headline-sm': ['24px', { lineHeight: '32px', fontWeight: '500' }],

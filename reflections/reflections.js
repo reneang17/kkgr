@@ -2,10 +2,14 @@
  * reflections/reflections.js
  * Entry module for daily-reflection.html:
  *   - Applies shared Tailwind theme tokens & renders shared header/footer
- *   - Displays Today's Reflection (deterministic by date, or ?r=<id> permalink)
- *   - Provides prev/next/another navigation, Copy Quote, Share Link, and a
- *     calm 60-second Quiet Contemplation breathing timer
- *   - Renders theme filter pills and the full browsable collection grid
+ *   - Displays Today's Reflection on a pure 1:1 square canvas with a randomly
+ *     selected artwork backdrop and calm title-then-phrase reveal
+ *   - Provides a once-only "Choose Randomly" button paired with a category
+ *     selector so visitors can draw one themed reflection without over-consuming
+ *   - Automatically reveals a page-switching menu ONLY when a quote spans 2+ pages
+ *   - Copies the quote together with its rendered square canvas image
+ *   - Provides a 1-minute Pause & Reflect contemplation timer
+ *   - Treasury of Reflections grid is intentionally disabled/hidden for now
  */
 
 import '../shared/tailwind-config.js';
@@ -14,11 +18,17 @@ import {
   REFLECTION_THEMES,
   REFLECTIONS,
   getDailyReflectionIndex,
+  pickRandomBackground,
+  pickRandomReflectionIndex,
 } from './reflections-data.js';
+import { createSquareQuoteCanvas } from './quote-canvas.js';
+import { renderQuoteCanvasBlob, copyQuoteWithCanvas } from './quote-export.js';
 
 const dailyIndex = getDailyReflectionIndex(new Date(), REFLECTIONS.length);
+const MAX_RANDOM_PICKS = 3;
 let activeIndex = dailyIndex;
-let activeTheme = 'all';
+let activeBackdrop = null;
+let randomPicksUsed = 0;
 
 // Contemplation timer state (60 seconds)
 const CONTEMPLATION_SECONDS = 60;
@@ -26,47 +36,37 @@ let timerInterval = null;
 let timerRemaining = CONTEMPLATION_SECONDS;
 
 // DOM references
-const dateEl = document.getElementById('reflection-date');
-const countEl = document.getElementById('reflection-count');
-const eyebrowEl = document.getElementById('featured-eyebrow');
-const themeBadgeEl = document.getElementById('featured-theme');
-const indexBadgeEl = document.getElementById('featured-index');
 const titleEl = document.getElementById('featured-title');
-const quoteEl = document.getElementById('featured-quote');
 const promptEl = document.getElementById('featured-prompt');
+const sourceWrapEl = document.getElementById('featured-source-wrap');
 const sourceEl = document.getElementById('featured-source');
-const watchLinkEl = document.getElementById('featured-watch-link');
-const cardStageEl = document.getElementById('featured-card-stage');
 
-const prevBtn = document.getElementById('reflection-prev');
-const nextBtn = document.getElementById('reflection-next');
+// 1:1 Square Page Canvas & Continuation Page Menu
+const cardStageEl = document.getElementById('featured-card-stage');
+const quoteCanvasEl = document.getElementById('quote-page-canvas');
+const quoteCardEl = document.getElementById('quote-page-body');
+const quoteParagraphsEl = document.getElementById('quote-page-paragraphs');
+const quotePageMenuEl = document.getElementById('quote-page-menu');
+const quotePagePrevBtn = document.getElementById('quote-page-prev');
+const quotePageNextBtn = document.getElementById('quote-page-next');
+const quotePageButtonsEl = document.getElementById('quote-page-buttons');
+const quotePageStatusEl = document.getElementById('quote-page-status');
+
+// Above-canvas once-only random chooser + category dropdown
 const randomBtn = document.getElementById('reflection-random');
-const todayBtn = document.getElementById('reflection-today');
+const randomLabelEl = document.getElementById('reflection-random-label');
+const categorySelectEl = document.getElementById('reflection-category');
+const categoryNoteEl = document.getElementById('reflection-category-note');
+
+// Below-canvas actions
 const copyBtn = document.getElementById('reflection-copy');
 const copyLabelEl = document.getElementById('reflection-copy-label');
-
 const timerBtn = document.getElementById('contemplation-toggle');
 const timerIconEl = document.getElementById('contemplation-icon');
 const timerLabelEl = document.getElementById('contemplation-label');
 const timerBarWrapEl = document.getElementById('contemplation-bar-wrap');
 const timerBarEl = document.getElementById('contemplation-bar');
 const timerCueEl = document.getElementById('contemplation-cue');
-
-const themeFiltersEl = document.getElementById('theme-filters');
-const gridEl = document.getElementById('reflections-grid');
-const gridCountEl = document.getElementById('grid-count');
-
-function formatTodayDate() {
-  try {
-    return new Intl.DateTimeFormat('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    }).format(new Date());
-  } catch {
-    return '';
-  }
-}
 
 function resolveInitialIndex() {
   const requestedId = new URLSearchParams(window.location.search).get('r');
@@ -76,6 +76,69 @@ function resolveInitialIndex() {
   }
   return dailyIndex;
 }
+
+function populateCategoryDropdown() {
+  if (!categorySelectEl) return;
+  const options = REFLECTION_THEMES.map((theme) => {
+    const opt = document.createElement('option');
+    opt.value = theme.id;
+    opt.textContent = theme.id === 'all' ? 'All Categories' : theme.label;
+    return opt;
+  });
+  categorySelectEl.replaceChildren(...options);
+}
+
+/**
+ * Renders the quote continuation menu ONLY when the current quote spans 2+ pages.
+ */
+function updateQuotePageMenu({ pageIndex, pageCount }) {
+  if (!quotePageMenuEl) return;
+
+  const isMultiPage = pageCount > 1;
+  quotePageMenuEl.hidden = !isMultiPage;
+  quotePageMenuEl.classList.toggle('hidden', !isMultiPage);
+  quotePageMenuEl.classList.toggle('flex', isMultiPage);
+  if (!isMultiPage) return;
+
+  if (quotePagePrevBtn) {
+    quotePagePrevBtn.disabled = pageIndex <= 0;
+  }
+  if (quotePageNextBtn) {
+    quotePageNextBtn.disabled = pageIndex >= pageCount - 1;
+  }
+  if (quotePageStatusEl) {
+    const suffix = pageIndex < pageCount - 1 ? ' · Continues' : '';
+    quotePageStatusEl.textContent = `Page ${pageIndex + 1} of ${pageCount}${suffix}`;
+  }
+  if (quotePageButtonsEl) {
+    const buttons = Array.from({ length: pageCount }, (_, idx) => {
+      const isCurrent = idx === pageIndex;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', `Go to page ${idx + 1} of ${pageCount}`);
+      btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+      btn.className = isCurrent
+        ? 'w-7 h-7 rounded-full bg-[#285E51] text-white font-poppins text-xs font-medium transition-colors'
+        : 'w-7 h-7 rounded-full bg-[#F5F3EE] hover:bg-[#E5DEC9] text-[#1A2744] font-poppins text-xs font-normal transition-colors';
+      btn.addEventListener('click', () => quoteCanvas?.goToPage(idx));
+      return btn;
+    });
+    quotePageButtonsEl.replaceChildren(...buttons);
+  }
+}
+
+const quoteCanvas =
+  cardStageEl && quoteCanvasEl && quoteParagraphsEl
+    ? createSquareQuoteCanvas({
+      frame: cardStageEl,
+      canvas: quoteCanvasEl,
+      body: quoteParagraphsEl,
+      cardEl: quoteCardEl,
+      titleEl,
+      onPageChange: updateQuotePageMenu,
+    })
+    : null;
 
 function stopContemplationTimer() {
   if (timerInterval !== null) {
@@ -106,7 +169,6 @@ function startContemplationTimer() {
     if (timerLabelEl) timerLabelEl.textContent = `Resting in silence · 0:${secStr}`;
 
     if (timerCueEl) {
-      // Gentle 10-second alternating breath cue
       const phase = Math.floor(elapsed / 5) % 2;
       timerCueEl.textContent =
         phase === 0
@@ -131,44 +193,43 @@ function startContemplationTimer() {
   timerInterval = window.setInterval(updateTick, 1000);
 }
 
-function renderFeatured(index, { updateUrl = false, scrollToStage = false } = {}) {
+function renderFeatured(index, { updateUrl = false } = {}) {
   activeIndex = ((index % REFLECTIONS.length) + REFLECTIONS.length) % REFLECTIONS.length;
   const item = REFLECTIONS[activeIndex];
   if (!item) return;
 
   const isToday = activeIndex === dailyIndex;
 
-  if (eyebrowEl) {
-    eyebrowEl.textContent = isToday ? 'Today’s Reflection' : 'Selected Reflection';
+  // Randomly pick a canvas backdrop from the stack (avoiding immediate repeats)
+  activeBackdrop = pickRandomBackground(activeBackdrop?.id || null);
+  if (cardStageEl) {
+    cardStageEl.dataset.backdrop = activeBackdrop.id;
+    cardStageEl.dataset.theme = item.theme || '';
   }
-  if (themeBadgeEl) {
-    themeBadgeEl.textContent = item.themeLabel;
+
+  if (quoteCanvas) {
+    quoteCanvas.setQuote(item.quote, {
+      title: item.title || '',
+      hasFrame: activeBackdrop.hasFrame,
+      resetPage: true,
+      animate: true,
+    });
+  } else if (titleEl) {
+    titleEl.textContent = item.title || '';
+    titleEl.hidden = !item.title;
   }
-  if (indexBadgeEl) {
-    indexBadgeEl.textContent = `${activeIndex + 1} of ${REFLECTIONS.length}`;
-  }
-  if (titleEl) {
-    titleEl.textContent = item.title;
-  }
-  if (quoteEl) {
-    quoteEl.textContent = `“${item.quote}”`;
-  }
+
   if (promptEl) {
-    promptEl.textContent = item.prompt;
+    promptEl.textContent = item.prompt || '';
   }
+
+  const cleanSource = String(item.sourceTitle || '').trim();
   if (sourceEl) {
-    sourceEl.textContent = item.sourceTitle;
+    sourceEl.textContent = cleanSource;
   }
-  if (watchLinkEl) {
-    if (item.lessonId) {
-      watchLinkEl.href = `course/watch.html?lesson=${encodeURIComponent(item.lessonId)}`;
-      watchLinkEl.classList.remove('hidden');
-    } else {
-      watchLinkEl.classList.add('hidden');
-    }
-  }
-  if (todayBtn) {
-    todayBtn.classList.toggle('hidden', isToday);
+  if (sourceWrapEl) {
+    sourceWrapEl.hidden = !cleanSource;
+    sourceWrapEl.classList.toggle('hidden', !cleanSource);
   }
 
   if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
@@ -180,199 +241,115 @@ function renderFeatured(index, { updateUrl = false, scrollToStage = false } = {}
     }
     window.history.replaceState({}, '', url.toString());
   }
-
-  // Highlight matching card in the collection grid
-  if (gridEl) {
-    gridEl.querySelectorAll('[data-reflection-card]').forEach((card) => {
-      const isSelected = card.getAttribute('data-reflection-card') === item.id;
-      card.classList.toggle('border-[#285E51]', isSelected);
-      card.classList.toggle('ring-1', isSelected);
-      card.classList.toggle('ring-[#285E51]/30', isSelected);
-      card.classList.toggle('bg-[#F5F9F7]', isSelected);
-      card.classList.toggle('bg-white', !isSelected);
-      card.setAttribute('aria-current', isSelected ? 'true' : 'false');
-    });
-  }
-
-  if (scrollToStage && cardStageEl) {
-    cardStageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-function renderThemeFilters() {
-  if (!themeFiltersEl) return;
-
-  const buttons = REFLECTION_THEMES.map((theme) => {
-    const isActive = theme.id === activeTheme;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('aria-pressed', String(isActive));
-    btn.className = isActive
-      ? 'px-4 py-2 rounded-full bg-[#285E51] text-white font-label-md text-xs font-semibold tracking-wider uppercase shadow-sm transition-all'
-      : 'px-4 py-2 rounded-full bg-white border border-[#E5DEC9] text-[#574143] hover:border-[#285E51] hover:text-[#285E51] font-label-md text-xs font-semibold tracking-wider uppercase transition-all';
-    btn.textContent = theme.label;
-    btn.addEventListener('click', () => {
-      activeTheme = theme.id;
-      renderThemeFilters();
-      renderCollectionGrid();
-    });
-    return btn;
-  });
-
-  themeFiltersEl.replaceChildren(...buttons);
-}
-
-function buildReflectionCard(item, index) {
-  const isSelected = index === activeIndex;
-  const isToday = index === dailyIndex;
-
-  const card = document.createElement('article');
-  card.setAttribute('data-reflection-card', item.id);
-  card.setAttribute('aria-current', isSelected ? 'true' : 'false');
-  card.className = [
-    'group relative flex flex-col justify-between rounded-xl border p-6 shadow-sm hover:shadow-lg hover:border-[#285E51]/60 transition-all duration-300 hover:-translate-y-0.5',
-    isSelected
-      ? 'border-[#285E51] ring-1 ring-[#285E51]/30 bg-[#F5F9F7]'
-      : 'border-[#E5DEC9] bg-white',
-  ].join(' ');
-
-  const top = document.createElement('div');
-
-  const metaRow = document.createElement('div');
-  metaRow.className = 'flex items-center justify-between gap-2 mb-3';
-
-  const themePill = document.createElement('span');
-  themePill.className =
-    'inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#285E51]/10 text-[#285E51] font-label-md text-[11px] font-semibold tracking-wider uppercase';
-  themePill.textContent = item.themeLabel;
-  metaRow.appendChild(themePill);
-
-  if (isToday) {
-    const todayPill = document.createElement('span');
-    todayPill.className =
-      'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAB75F]/25 text-[#3C2300] font-label-md text-[10px] font-semibold tracking-wider uppercase';
-    todayPill.textContent = 'Today';
-    metaRow.appendChild(todayPill);
-  }
-
-  const heading = document.createElement('h3');
-  heading.className =
-    'font-headline-sm text-[22px] leading-snug font-semibold text-[#1A2744] group-hover:text-[#285E51] transition-colors mb-3';
-  heading.textContent = item.title;
-
-  const blockquote = document.createElement('blockquote');
-  blockquote.className = 'font-bitter italic text-[16px] leading-[1.6] text-[#1B1C19]/90 mb-5';
-  blockquote.textContent = `“${item.quote}”`;
-
-  top.append(metaRow, heading, blockquote);
-
-  const footer = document.createElement('div');
-  footer.className = 'pt-4 border-t border-[#E5DEC9]/80 flex items-center justify-between gap-3';
-
-  const openBtn = document.createElement('button');
-  openBtn.type = 'button';
-  openBtn.className =
-    'inline-flex items-center gap-1.5 text-[#285E51] hover:text-[#1A2744] font-label-md text-xs font-semibold tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] rounded';
-  openBtn.innerHTML =
-    '<span>Reflect on This</span><span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">arrow_upward</span>';
-  openBtn.addEventListener('click', () => {
-    stopContemplationTimer();
-    renderFeatured(index, { updateUrl: true, scrollToStage: true });
-  });
-
-  footer.appendChild(openBtn);
-
-  if (item.lessonId) {
-    const sourceLink = document.createElement('a');
-    sourceLink.href = `course/watch.html?lesson=${encodeURIComponent(item.lessonId)}`;
-    sourceLink.className =
-      'inline-flex items-center gap-1 text-[#574143] hover:text-[#7C0F2E] font-label-md text-[11px] font-medium transition-colors';
-    sourceLink.setAttribute('aria-label', `Watch source teaching for ${item.title}`);
-    sourceLink.innerHTML =
-      '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_circle</span><span>Teaching</span>';
-    footer.appendChild(sourceLink);
-  }
-
-  card.append(top, footer);
-  return card;
-}
-
-function renderCollectionGrid() {
-  if (!gridEl) return;
-
-  const entries = REFLECTIONS.map((item, index) => ({ item, index })).filter(
-    ({ item }) => activeTheme === 'all' || item.theme === activeTheme
-  );
-
-  if (gridCountEl) {
-    gridCountEl.textContent =
-      entries.length === 1 ? '1 reflection' : `${entries.length} reflections`;
-  }
-
-  gridEl.replaceChildren(...entries.map(({ item, index }) => buildReflectionCard(item, index)));
 }
 
 async function copyActiveReflection() {
   const item = REFLECTIONS[activeIndex];
-  if (!item) return;
-  const text = `“${item.quote}”\n— Most Venerable Khenchen Konchog Gyaltshen Rinpoche (${item.sourceTitle})`;
+  if (!item || !copyBtn) return;
+
+  const cleanSource = String(item.sourceTitle || '').trim();
+  const plainText = cleanSource
+    ? `${item.quote}\n\nSource: ${cleanSource}`
+    : item.quote;
+
+  copyBtn.disabled = true;
+  if (copyLabelEl) copyLabelEl.textContent = 'Preparing…';
 
   try {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      document.body.removeChild(area);
-    }
+    const paragraphs = quoteCanvas ? quoteCanvas.getCurrentPageParagraphs() : [item.quote];
+    const isMultiParagraph = quoteCanvas ? quoteCanvas.isMultiParagraph() : false;
+
+    const imageBlob = await renderQuoteCanvasBlob({
+      canvasEl: quoteCanvasEl,
+      backdropId: activeBackdrop?.id || 'mist-mountains',
+      hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
+      title: item.title || '',
+      paragraphs,
+      isMultiParagraph,
+    });
+
+    const outcome = await copyQuoteWithCanvas({
+      imageBlob,
+      plainText,
+      filename: `reflection-${item.id}.png`,
+    });
+
     if (copyLabelEl) {
-      copyLabelEl.textContent = 'Copied';
-      window.setTimeout(() => {
-        copyLabelEl.textContent = 'Copy Quote';
-      }, 2200);
+      copyLabelEl.textContent =
+        outcome === 'image'
+          ? 'Copied with Canvas'
+          : outcome === 'download'
+            ? 'Saved Canvas Image'
+            : 'Copied Text';
     }
   } catch {
-    if (copyLabelEl) copyLabelEl.textContent = 'Copy Quote';
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(plainText);
+      } catch {
+        // Ignore fallback failure
+      }
+    }
+    if (copyLabelEl) copyLabelEl.textContent = 'Copied Text';
+  } finally {
+    copyBtn.disabled = false;
+    window.setTimeout(() => {
+      if (copyLabelEl) copyLabelEl.textContent = 'Copy Quote';
+    }, 2400);
   }
 }
 
-// Wire controls
-if (prevBtn) {
-  prevBtn.addEventListener('click', () => {
-    stopContemplationTimer();
-    renderFeatured(activeIndex - 1, { updateUrl: true });
-  });
+// Wire quote-page continuation buttons
+if (quotePagePrevBtn) {
+  quotePagePrevBtn.addEventListener('click', () => quoteCanvas?.prevPage());
+}
+if (quotePageNextBtn) {
+  quotePageNextBtn.addEventListener('click', () => quoteCanvas?.nextPage());
 }
 
-if (nextBtn) {
-  nextBtn.addEventListener('click', () => {
-    stopContemplationTimer();
-    renderFeatured(activeIndex + 1, { updateUrl: true });
-  });
+function showCategoryNote(message) {
+  if (!categoryNoteEl) return;
+  const hasMessage = Boolean(message);
+  categoryNoteEl.textContent = message || '';
+  categoryNoteEl.hidden = !hasMessage;
+  categoryNoteEl.classList.toggle('hidden', !hasMessage);
+}
+
+// Wire "Choose Randomly" button (usable up to 3 times) paired with the category selector
+if (categorySelectEl) {
+  categorySelectEl.addEventListener('change', () => showCategoryNote(''));
 }
 
 if (randomBtn) {
   randomBtn.addEventListener('click', () => {
-    stopContemplationTimer();
-    if (REFLECTIONS.length <= 1) return;
-    let next = activeIndex;
-    while (next === activeIndex) {
-      next = Math.floor(Math.random() * REFLECTIONS.length);
-    }
-    renderFeatured(next, { updateUrl: true });
-  });
-}
+    if (randomPicksUsed >= MAX_RANDOM_PICKS || REFLECTIONS.length <= 1) return;
 
-if (todayBtn) {
-  todayBtn.addEventListener('click', () => {
+    const selectedCategory = categorySelectEl?.value || 'all';
+    const nextIndex = pickRandomReflectionIndex(selectedCategory, activeIndex);
+    if (nextIndex < 0) {
+      const theme = REFLECTION_THEMES.find((t) => t.id === selectedCategory);
+      const label = theme ? theme.label : 'this category';
+      showCategoryNote(`Reflections for ${label} are coming soon — please choose another category.`);
+      return;
+    }
+
+    showCategoryNote('');
+    randomPicksUsed += 1;
     stopContemplationTimer();
-    renderFeatured(dailyIndex, { updateUrl: true });
+
+    renderFeatured(nextIndex, { updateUrl: true });
+
+    if (randomPicksUsed >= MAX_RANDOM_PICKS) {
+      randomBtn.disabled = true;
+      randomBtn.setAttribute('aria-disabled', 'true');
+      randomBtn.title = 'Take a moment to contemplate this reflection.';
+      if (randomLabelEl) {
+        randomLabelEl.textContent = 'Reflection Chosen';
+      }
+      if (categorySelectEl) {
+        categorySelectEl.disabled = true;
+      }
+    }
   });
 }
 
@@ -390,18 +367,18 @@ if (timerBtn) {
   });
 }
 
-// Boot page
+// Keyboard navigation: turn pages inside a multi-page quote only
+document.addEventListener('keydown', (e) => {
+  if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowRight' && quoteCanvas && quoteCanvas.getPageIndex() < quoteCanvas.getPageCount() - 1) {
+    quoteCanvas.nextPage();
+  } else if (e.key === 'ArrowLeft' && quoteCanvas && quoteCanvas.getPageIndex() > 0) {
+    quoteCanvas.prevPage();
+  }
+});
+
+// Boot page (Treasury of Reflections grid is intentionally skipped while hidden)
 initSiteChrome();
-
-if (dateEl) {
-  const formatted = formatTodayDate();
-  if (formatted) dateEl.textContent = formatted;
-}
-if (countEl) {
-  countEl.textContent = String(REFLECTIONS.length);
-}
-
+populateCategoryDropdown();
 activeIndex = resolveInitialIndex();
-renderThemeFilters();
-renderCollectionGrid();
 renderFeatured(activeIndex, { updateUrl: false });

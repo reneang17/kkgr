@@ -345,7 +345,11 @@ const globalObj = typeof window !== 'undefined' ? window : globalThis;
     }
 
     function applyScale() {
-      const rect = stage.getBoundingClientRect();
+      // Prefer clientWidth/clientHeight (local layout px) so CSS page zoom scales cleanly
+      const rect =
+        stage.clientWidth && stage.clientHeight
+          ? { width: stage.clientWidth, height: stage.clientHeight }
+          : stage.getBoundingClientRect();
       if (rect.width) {
         const next = designFor(rect.width, rect.height);
         if (next !== design) {

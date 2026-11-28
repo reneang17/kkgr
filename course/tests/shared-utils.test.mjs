@@ -11,10 +11,19 @@ import { parseTimestamp, formatTime } from '../utils/time.js';
 import { SITE_CONFIG, resolveSiteHref } from '../../shared/site-config.js';
 import { LESSONS } from '../lessons/index.js';
 import {
+  CANVAS_BACKGROUNDS,
   REFLECTION_THEMES,
   REFLECTIONS,
   getDailyReflectionIndex,
+  pickRandomBackground,
+  pickRandomReflectionIndex,
 } from '../../reflections/reflections-data.js';
+import {
+  SQUARE_PAGE,
+  hasMultipleParagraphs,
+  tokenizeQuote,
+  paginateText,
+} from '../../reflections/quote-canvas.js';
 
 let failures = 0;
 let checks = 0;
@@ -76,6 +85,59 @@ check('getDailyReflectionIndex is deterministic and stays in bounds', (() => {
   const d1 = getDailyReflectionIndex(new Date(2026, 10, 24), REFLECTIONS.length);
   const d2 = getDailyReflectionIndex(new Date(2026, 10, 24), REFLECTIONS.length);
   return d1 === d2 && d1 >= 0 && d1 < REFLECTIONS.length;
+})());
+check('CANVAS_BACKGROUNDS defines >= 3 unique backdrops with boolean hasFrame', (() => {
+  const ids = new Set(CANVAS_BACKGROUNDS.map((bg) => bg.id));
+  return (
+    CANVAS_BACKGROUNDS.length >= 3 &&
+    ids.size === CANVAS_BACKGROUNDS.length &&
+    CANVAS_BACKGROUNDS.every((bg) => typeof bg.hasFrame === 'boolean')
+  );
+})());
+check('pickRandomBackground returns a valid backdrop and avoids immediate repeats', (() => {
+  const first = pickRandomBackground(null, () => 0);
+  const avoided = CANVAS_BACKGROUNDS.every((bg) =>
+    [0, 0.49, 0.99].every((r) => pickRandomBackground(bg.id, () => r).id !== bg.id)
+  );
+  return Boolean(first && first.id) && avoided;
+})());
+check('pickRandomReflectionIndex respects selected category and handles empty categories', (() => {
+  const mindIdx = pickRandomReflectionIndex('nature-of-mind', -1, () => 0);
+  const mindNext = pickRandomReflectionIndex('nature-of-mind', mindIdx, () => 0);
+  const allNext = pickRandomReflectionIndex('all', 0, () => 0);
+  const emptyCategory = pickRandomReflectionIndex('refuge', 0, () => 0);
+  return (
+    REFLECTIONS[mindIdx]?.theme === 'nature-of-mind' &&
+    REFLECTIONS[mindNext]?.theme === 'nature-of-mind' &&
+    mindNext !== mindIdx &&
+    allNext !== 0 &&
+    emptyCategory === -1
+  );
+})());
+
+/* ---- 1:1 square quote canvas & pagination ---- */
+check('SQUARE_PAGE keeps equal four-sided margins and positive inner text box',
+  SQUARE_PAGE.size === 800 &&
+  SQUARE_PAGE.panelSize === SQUARE_PAGE.size - 2 * SQUARE_PAGE.margin &&
+  SQUARE_PAGE.innerWidth === SQUARE_PAGE.panelSize - 2 * SQUARE_PAGE.panelPadX &&
+  SQUARE_PAGE.innerHeight === SQUARE_PAGE.panelSize - 2 * SQUARE_PAGE.panelPadY &&
+  SQUARE_PAGE.innerWidth > 0 && SQUARE_PAGE.innerHeight > 0);
+check('tokenizeQuote preserves paragraph breaks', (() => {
+  const toks = tokenizeQuote('First paragraph.\n\nSecond paragraph.');
+  return toks.length === 4 && toks[0].newParagraph === false && toks[2].newParagraph === true;
+})());
+check('hasMultipleParagraphs distinguishes single vs multi-paragraph quotes',
+  hasMultipleParagraphs('Single paragraph quote.') === false &&
+  hasMultipleParagraphs('First paragraph.\n\nSecond paragraph.') === true);
+check('paginateText keeps short text on a single page', (() => {
+  const pages = paginateText('Short Dharma reflection.', (paras) => paras.join('\n').length <= 60);
+  return pages.length === 1 && pages[0][0] === 'Short Dharma reflection.';
+})());
+check('paginateText splits long text across multiple pages without dropping words', (() => {
+  const sample = 'One two three four five six seven eight nine ten eleven twelve.';
+  const pages = paginateText(sample, (paras) => paras.join(' ').length <= 25);
+  const rejoined = pages.flat().join(' ');
+  return pages.length >= 3 && rejoined === sample;
 })());
 
 console.log(`\n${checks - failures}/${checks} checks passed`);

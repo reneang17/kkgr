@@ -11,12 +11,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@400;500&amp;family=Raleway:wght@400;500&amp;display=swap"
         rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="./shared/site.css" />
+    <link rel="stylesheet" href="./reflections/reflection-page.css" />
 </head>
 
 <body class="bg-surface text-on-surface min-h-screen flex flex-col">
@@ -31,10 +32,10 @@
             <img alt="" aria-hidden="true"
                 class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[320px] md:h-[400px] w-auto opacity-[0.14]"
                 src="images/syllable-padme.png" />
-            <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
+            <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-12">
                 <!-- Breadcrumb -->
                 <nav aria-label="Breadcrumb"
-                    class="flex flex-wrap items-center gap-2 font-label-md text-xs tracking-wider uppercase text-white/75 mb-6">
+                    class="flex flex-wrap items-center gap-2 font-label-md text-xs tracking-wider uppercase text-white/75 mb-5">
                     <a href="index.html" class="hover:text-[#F7C343] transition-colors">Welcome</a>
                     <span aria-hidden="true">/</span>
                     <a href="index.html#pathways" class="hover:text-[#F7C343] transition-colors">Practice</a>
@@ -43,7 +44,7 @@
                 </nav>
 
                 <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2.5 mb-4">
+                    <div class="inline-flex items-center gap-2.5 mb-3">
                         <img alt="" aria-hidden="true" class="h-9 w-auto object-contain"
                             src="images/training-reflection.png?v=2" />
                         <span class="font-label-md text-xs font-semibold tracking-widest uppercase text-[#FAB75F]">
@@ -51,182 +52,154 @@
                         </span>
                     </div>
                     <h1
-                        class="font-display-lg text-[36px] sm:text-[44px] md:text-[52px] leading-[1.1] font-semibold tracking-[-0.01em] text-white mb-5">
+                        class="font-display-lg text-[36px] sm:text-[44px] md:text-[52px] leading-[1.1] font-semibold tracking-[-0.01em] text-white">
                         Daily Reflection
                     </h1>
-                    <p class="font-body-lg text-[19px] sm:text-[21px] leading-relaxed text-white/90 max-w-2xl">
-                        Short reflections from Most Venerable Khenchen Konchog Gyaltshen Rinpoche — take a quiet breath,
-                        contemplate a single point, and carry it gently into your day.
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Daily Reflection — Pure 1:1 Square Page (PDF Viewer Style) -->
+        <section aria-label="Featured Daily Reflection" class="py-10 sm:py-12 md:py-16 bg-[#ECE9E1] border-b border-[#DDD7C8]">
+            <div class="max-w-[660px] mx-auto px-0 sm:px-6">
+                <!-- Centered Section Introduction Above Today's Reflection -->
+                <p
+                    class="px-margin-mobile sm:px-2 mb-8 sm:mb-10 text-center font-body-lg text-[19px] sm:text-[21px] leading-relaxed text-[#3E433F] max-w-[580px] mx-auto">
+                    Short reflections from Most Venerable Khenchen Konchog Gyaltshen Rinpoche — take a quiet breath,
+                    contemplate a single point, and carry it gently into your practice.
+                </p>
+
+                <!-- Pure 1:1 Square Page Canvas (Full-bleed width on narrow screens) -->
+                <article id="featured-card-stage" class="quote-page-frame" aria-label="Reflection quote page">
+                    <div id="quote-page-canvas" class="quote-page-canvas">
+                        <div id="quote-page-body" class="quote-page-body">
+                            <h2 id="featured-title" class="quote-page-title">Digesting the Teachings</h2>
+                            <div id="quote-page-paragraphs" class="quote-page-paragraphs">
+                                <p class="quote-page-paragraph">
+                                    Study and understand — then practice; without practice we can’t digest the
+                                    teachings.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="px-margin-mobile sm:px-0">
+                    <!-- Dynamic Quote Continuation Menu (shown ONLY when the quote spans 2+ square pages) -->
+                    <nav id="quote-page-menu" aria-label="Quote pages" hidden
+                        class="hidden mt-4 px-4 py-3 rounded-[10px] bg-white border border-[#DDD7C8] shadow-sm flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="quote-page-prev"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] border border-[#285E51]/45 text-[#1A2744] hover:border-[#285E51] hover:text-[#285E51] disabled:opacity-40 disabled:pointer-events-none font-headline-sm text-[15px] font-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                            <span>Previous page</span>
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <div id="quote-page-buttons" class="flex items-center gap-1.5" role="group"
+                                aria-label="Select quote page"></div>
+                            <span id="quote-page-status" class="font-poppins text-xs text-[#6B645C] tabular-nums ml-1">
+                                Page 1 of 2
+                            </span>
+                        </div>
+
+                        <button type="button" id="quote-page-next"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[#285E51] hover:bg-[#1F4B40] text-white disabled:opacity-40 disabled:pointer-events-none font-headline-sm text-[15px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
+                            <span>Next page</span>
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                        </button>
+                    </nav>
+
+                    <!-- Source Line Below the Square Page (hidden automatically if a reflection has no source) -->
+                    <p id="featured-source-wrap" class="mt-4 px-1 font-poppins text-[13px] text-[#6B645C]">
+                        <span class="font-medium text-[#1A2744]">Source:</span>
+                        <span id="featured-source">The Jewel Ornament of Liberation · Introduction Part 1</span>
                     </p>
-                </div>
 
-                <!-- Contemplation Metadata Strip -->
-                <div
-                    class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-8 gap-y-3 font-label-md text-xs tracking-wider uppercase text-white/85">
-                    <span class="inline-flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]"
-                            aria-hidden="true">calendar_today</span>
-                        <span id="reflection-date">Today</span>
-                    </span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]"
-                            aria-hidden="true">auto_stories</span>
-                        <span><strong id="reflection-count" class="text-white">14</strong> Curated Reflections</span>
-                    </span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]"
-                            aria-hidden="true">self_improvement</span>
-                        <span>Linked to Source Teachings</span>
-                    </span>
-                </div>
-            </div>
-        </section>
+                    <!-- Row 1: Primary Actions for This Reflection (Balanced 2-up Hero Button Grid) -->
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="contemplation-toggle" aria-pressed="false"
+                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] bg-[#285E51] hover:bg-[#1F4B40] text-white font-headline-sm text-[18px] font-medium shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] focus-visible:ring-offset-2">
+                            <span id="contemplation-icon" class="material-symbols-outlined text-[19px]"
+                                aria-hidden="true">self_improvement</span>
+                            <span id="contemplation-label">Pause &amp; Reflect (1 min)</span>
+                        </button>
 
-        <!-- Featured Daily Reflection Sanctuary Stage -->
-        <section aria-labelledby="featured-eyebrow" class="py-12 md:py-16">
-            <div class="max-w-[960px] mx-auto px-margin-mobile md:px-8">
-                <div id="featured-card-stage"
-                    class="relative bg-white border border-[#E5DEC9] rounded-2xl shadow-lg overflow-hidden">
-                    <!-- Top Forest-Green Accent Bar -->
-                    <div aria-hidden="true" class="h-1.5 w-full bg-gradient-to-r from-[#285E51] via-[#3A7D6C] to-[#FAB75F]">
+                        <button type="button" id="reflection-copy"
+                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#285E51]/55 bg-white hover:bg-[#F5F3EE] text-[#285E51] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                            <span id="reflection-copy-label">Copy Quote</span>
+                        </button>
                     </div>
 
-                    <!-- Subtle Watermark -->
-                    <img alt="" aria-hidden="true"
-                        class="pointer-events-none select-none absolute -right-10 -bottom-10 h-[260px] w-auto opacity-[0.04]"
-                        src="images/syllable-padme.png" />
-
-                    <div class="relative z-10 p-7 sm:p-10 md:p-14">
-                        <!-- Card Eyebrow & Navigation Row -->
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b border-[#F0EEE9]">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <span id="featured-eyebrow"
-                                    class="inline-flex items-center px-3 py-1 rounded bg-[#285E51] text-white font-label-md text-[11px] font-semibold tracking-wider uppercase">
-                                    Today’s Reflection
-                                </span>
-                                <span id="featured-theme"
-                                    class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F3EE] border border-[#E5DEC9] text-[#574143] font-label-md text-[11px] font-medium">
-                                    Study &amp; Practice
-                                </span>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <button type="button" id="reflection-today"
-                                    class="hidden px-2.5 py-1 rounded text-[#285E51] hover:bg-[#285E51]/10 font-label-md text-[11px] font-semibold tracking-wider uppercase transition-colors">
-                                    Back to Today
-                                </button>
-                                <span id="featured-index"
-                                    class="font-label-md text-xs text-[#8A7173] tabular-nums px-1">1 of 14</span>
-                                <button type="button" id="reflection-prev" aria-label="Previous reflection"
-                                    class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E5DEC9] text-[#1A2744] hover:border-[#285E51] hover:text-[#285E51] hover:bg-[#F5F9F7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
-                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
-                                </button>
-                                <button type="button" id="reflection-next" aria-label="Next reflection"
-                                    class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E5DEC9] text-[#1A2744] hover:border-[#285E51] hover:text-[#285E51] hover:bg-[#F5F9F7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
-                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
-                                </button>
-                            </div>
+                    <!-- Quiet Contemplation Progress Strip (shown when 1-min timer is active) -->
+                    <div id="contemplation-bar-wrap"
+                        class="hidden mt-4 p-4 rounded-[10px] bg-white/90 border border-[#285E51]/25 shadow-sm">
+                        <p id="contemplation-cue" class="font-poppins text-[14px] text-[#285E51] text-center mb-2.5">
+                            Inhale gently — welcome clarity and compassion…
+                        </p>
+                        <div class="h-1.5 w-full rounded-full bg-[#285E51]/15 overflow-hidden">
+                            <div id="contemplation-bar" class="h-full bg-[#285E51] transition-all duration-1000 ease-linear"
+                                style="width: 0%;"></div>
                         </div>
+                    </div>
 
-                        <!-- Main Quote Presentation -->
-                        <div class="max-w-reading-width mx-auto text-center">
-                            <span aria-hidden="true"
-                                class="material-symbols-outlined text-[38px] leading-none text-[#285E51]/25 select-none mb-3 inline-block"
-                                style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;">format_quote</span>
+                    <!-- Row 2: Secondary Action — Draw Another Reflection by Category (Up to 3 times) -->
+                    <div class="mt-4 pt-4 border-t border-[#DDD7C8] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="reflection-random"
+                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#D4CBB8] bg-[#F7F1E5] hover:bg-[#EFE7D6] hover:border-[#285E51]/50 text-[#1A2744] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#F7F1E5] disabled:hover:border-[#D4CBB8]">
+                            <span class="material-symbols-outlined text-[19px] text-[#285E51]" aria-hidden="true">shuffle</span>
+                            <span id="reflection-random-label">Choose Another</span>
+                        </button>
 
-                            <h2 id="featured-title"
-                                class="font-headline-md text-[26px] sm:text-[32px] font-semibold text-[#1A2744] mb-5">
-                                Digesting the Teachings
-                            </h2>
-
-                            <blockquote id="featured-quote"
-                                class="font-bitter italic text-[20px] sm:text-[24px] md:text-[26px] leading-[1.6] text-[#1B1C19] mb-7">
-                                “Study and understand — then practice; without practice we can’t digest the teachings.”
-                            </blockquote>
-
-                            <div aria-hidden="true" class="w-12 h-px bg-[#FAB75F] mx-auto mb-5"></div>
-
-                            <p class="font-body-md text-[18px] font-medium text-[#285E51]">
-                                — Most Venerable Khenchen Konchog Gyaltshen Rinpoche
-                            </p>
-                            <p id="featured-source" class="font-label-md text-xs text-[#8A7173] mt-1 tracking-wide">
-                                The Jewel Ornament of Liberation · Introduction Part 1
-                            </p>
+                        <div class="relative w-full">
+                            <label for="reflection-category" class="sr-only">Choose reflection category</label>
+                            <select id="reflection-category"
+                                class="w-full appearance-none rounded-[10px] border border-[#D4CBB8] bg-white hover:border-[#285E51]/60 text-[#1A2744] font-headline-sm text-[18px] pl-4 pr-10 py-3 shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed">
+                                <option value="all">All Categories</option>
+                                <option value="nature-of-mind">Nature of Mind</option>
+                                <option value="precious-human-life">Precious Human Life</option>
+                                <option value="impermanence">Impermanence</option>
+                                <option value="cause-and-effect">Cause &amp; Effect</option>
+                                <option value="sufferings-of-samsara">Sufferings of Samsara</option>
+                                <option value="four-immeasurables">Four Immeasurables</option>
+                                <option value="refuge">Refuge</option>
+                                <option value="bodhicitta">Bodhicitta</option>
+                                <option value="paramitas">Paramitas</option>
+                                <option value="guru-devotion">Guru Devotion</option>
+                                <option value="buddha-qualities">Buddha Qualities</option>
+                            </select>
+                            <span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#285E51]"
+                                aria-hidden="true">expand_more</span>
                         </div>
+                    </div>
+                    <p id="reflection-category-note" role="status" hidden
+                        class="hidden mt-2.5 px-1 font-poppins text-[13px] text-[#574143]"></p>
 
-                        <!-- Contemplation Prompt Box -->
-                        <div
-                            class="mt-9 p-5 sm:p-6 rounded-xl bg-[#F5F3EE] border border-[#E5DEC9] max-w-reading-width mx-auto">
-                            <div class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-[20px] text-[#285E51] mt-0.5 shrink-0"
-                                    aria-hidden="true">spa</span>
-                                <div>
-                                    <h3
-                                        class="font-label-md text-[11px] font-semibold tracking-widest uppercase text-[#285E51] mb-1">
-                                        For Today’s Contemplation
-                                    </h3>
-                                    <p id="featured-prompt"
-                                        class="font-body-md text-[17px] leading-relaxed text-[#574143]">
-                                        Choose one line of Dharma you have already heard and look for one quiet moment
-                                        today to put it directly into action.
-                                    </p>
-                                </div>
+                    <!-- Companion Contemplation Note -->
+                    <div class="mt-5 p-5 rounded-[10px] bg-[#FBF9F4] border border-[#DDD7C8]">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[20px] text-[#285E51] mt-0.5 shrink-0"
+                                aria-hidden="true">spa</span>
+                            <div>
+                                <h3
+                                    class="font-label-md text-[11px] font-semibold tracking-widest uppercase text-[#285E51] mb-1">
+                                    Example For Today’s Contemplation
+                                </h3>
+                                <p id="featured-prompt"
+                                    class="font-poppins font-normal text-[14px] leading-relaxed text-[#574143]">
+                                    Choose one line of Dharma you have already heard and look for one quiet moment today to
+                                    put it directly into action.
+                                </p>
                             </div>
-                        </div>
-
-                        <!-- Quiet Contemplation Progress Strip (shown when 1-min timer is active) -->
-                        <div id="contemplation-bar-wrap"
-                            class="hidden mt-5 max-w-reading-width mx-auto p-4 rounded-xl bg-[#285E51]/5 border border-[#285E51]/20">
-                            <p id="contemplation-cue"
-                                class="font-body-md italic text-[17px] text-[#285E51] text-center mb-2.5">
-                                Inhale gently — welcome clarity and compassion…
-                            </p>
-                            <div class="h-1.5 w-full rounded-full bg-[#285E51]/15 overflow-hidden">
-                                <div id="contemplation-bar"
-                                    class="h-full bg-[#285E51] transition-all duration-1000 ease-linear"
-                                    style="width: 0%;"></div>
-                            </div>
-                        </div>
-
-                        <!-- Action Bar -->
-                        <div
-                            class="mt-8 pt-6 border-t border-[#F0EEE9] flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <button type="button" id="contemplation-toggle" aria-pressed="false"
-                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#285E51] hover:bg-[#1F4B40] text-white font-label-md text-xs font-semibold tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] focus-visible:ring-offset-2">
-                                    <span id="contemplation-icon" class="material-symbols-outlined text-[17px]"
-                                        aria-hidden="true">self_improvement</span>
-                                    <span id="contemplation-label">Pause &amp; Reflect (1 min)</span>
-                                </button>
-
-                                <button type="button" id="reflection-random"
-                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F5F3EE] hover:bg-[#EAE8E3] border border-[#E5DEC9] text-[#1A2744] font-label-md text-xs font-semibold tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
-                                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shuffle</span>
-                                    <span>Another Reflection</span>
-                                </button>
-
-                                <button type="button" id="reflection-copy"
-                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-[#F5F3EE] border border-[#E5DEC9] text-[#574143] font-label-md text-xs font-semibold tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
-                                    <span class="material-symbols-outlined text-[16px]"
-                                        aria-hidden="true">content_copy</span>
-                                    <span id="reflection-copy-label">Copy Quote</span>
-                                </button>
-                            </div>
-
-                            <a id="featured-watch-link" href="course/watch.html?lesson=jewel-ornament-01"
-                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFF9FA] hover:bg-[#7C0F2E] border border-[#DDBFC2] hover:border-[#7C0F2E] text-[#7C0F2E] hover:text-white font-label-md text-xs font-semibold tracking-wider uppercase transition-colors">
-                                <span class="material-symbols-outlined text-[16px]"
-                                    aria-hidden="true">play_circle</span>
-                                <span>Watch Teaching</span>
-                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Browsable Reflections Library by Theme -->
-        <section aria-labelledby="library-heading" class="py-12 md:py-16 bg-surface-container-low border-t border-[#E5DEC9]">
+        <!-- Browsable Reflections Library by Theme (hidden & disabled for now to avoid unnecessary load work) -->
+        <section id="treasury-section" aria-labelledby="library-heading" hidden
+            class="hidden py-12 md:py-16 bg-surface-container-low border-t border-[#E5DEC9]">
             <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
                 <div
                     class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 border-b border-[#E5DEC9] pb-5">

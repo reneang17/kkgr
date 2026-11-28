@@ -8,20 +8,49 @@
  * links (?r=<id>) update automatically.
  */
 
+export const CANVAS_BACKGROUNDS = [
+  { id: 'mist-mountains', label: 'Misty Peaks', hasFrame: true },
+  { id: 'luminous-bokeh', label: 'Luminous Night', hasFrame: false },
+  { id: 'monastery-sky', label: 'Mountain Monastery', hasFrame: false },
+];
+
+/**
+ * Picks a random canvas background from CANVAS_BACKGROUNDS, avoiding repeating
+ * the immediately previous background when multiple options exist.
+ *
+ * @param {string|null} [previousId=null]
+ * @param {() => number} [randomFn=Math.random]
+ * @returns {{ id: string, label: string, hasFrame: boolean }}
+ */
+export function pickRandomBackground(previousId = null, randomFn = Math.random) {
+  const pool =
+    CANVAS_BACKGROUNDS.length > 1 && previousId
+      ? CANVAS_BACKGROUNDS.filter((bg) => bg.id !== previousId)
+      : CANVAS_BACKGROUNDS;
+  const idx = Math.floor(randomFn() * pool.length) % pool.length;
+  return pool[idx];
+}
+
 export const REFLECTION_THEMES = [
-  { id: 'all', label: 'All Reflections' },
-  { id: 'study-practice', label: 'Study & Practice' },
-  { id: 'mind-nature', label: 'Mind & Buddha-Nature' },
-  { id: 'compassion-joy', label: 'Compassion & Joy' },
-  { id: 'precious-life', label: 'Precious Human Life' },
-  { id: 'impermanence', label: 'Impermanence & Peace' },
+  { id: 'all', label: 'All Categories' },
+  { id: 'nature-of-mind', label: 'Nature of Mind' },
+  { id: 'precious-human-life', label: 'Precious Human Life' },
+  { id: 'impermanence', label: 'Impermanence' },
+  { id: 'cause-and-effect', label: 'Cause & Effect' },
+  { id: 'sufferings-of-samsara', label: 'Sufferings of Samsara' },
+  { id: 'four-immeasurables', label: 'Four Immeasurables' },
+  { id: 'refuge', label: 'Refuge' },
+  { id: 'bodhicitta', label: 'Bodhicitta' },
+  { id: 'paramitas', label: 'Paramitas' },
+  { id: 'guru-devotion', label: 'Guru Devotion' },
+  { id: 'buddha-qualities', label: 'Buddha Qualities' },
 ];
 
 export const REFLECTIONS = [
   {
     id: 'study-and-practice',
-    theme: 'study-practice',
-    themeLabel: 'Study & Practice',
+    theme: 'precious-human-life',
+    themeLabel: 'Precious Human Life',
     title: 'Digesting the Teachings',
     quote:
       'Study and understand — then practice; without practice we can’t digest the teachings.',
@@ -32,8 +61,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'joy-and-fearlessness',
-    theme: 'compassion-joy',
-    themeLabel: 'Compassion & Joy',
+    theme: 'precious-human-life',
+    themeLabel: 'Precious Human Life',
     title: 'A Life Full of Meaning',
     quote:
       'Sometimes we think life is meaningless — but when you study and practice this the life is full of meaning. There is fearlessness. There is great joy. A joy comes from nowhere, yet it is there, and that joy is fearlessness.',
@@ -44,8 +73,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'inhale-wisdom-exhale-tension',
-    theme: 'mind-nature',
-    themeLabel: 'Mind & Buddha-Nature',
+    theme: 'nature-of-mind',
+    themeLabel: 'Nature of Mind',
     title: 'Relaxing Like the Nature of Space',
     quote:
       'Take a deep breath: inhale fully, and exhale all our tension, physically and mentally. Inhale all the Buddha’s wisdom and compassion into us, and exhale all our confusion. Then the mind just relaxes like the nature of space.',
@@ -57,7 +86,7 @@ export const REFLECTIONS = [
   {
     id: 'impermanence-as-healing',
     theme: 'impermanence',
-    themeLabel: 'Impermanence & Peace',
+    themeLabel: 'Impermanence',
     title: 'Impermanence as Great Healing',
     quote:
       'Meditating on impermanence is great healing. It’s not a negative thing. When you have impermanence, you are prepared, and also you can live more peacefully. Now is the time we have total freedom about how to manage our mind.',
@@ -68,8 +97,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'rich-in-wisdom',
-    theme: 'study-practice',
-    themeLabel: 'Study & Practice',
+    theme: 'paramitas',
+    themeLabel: 'Paramitas',
     title: 'True Wealth',
     quote:
       'One who studies, understands and practices is rich, not in wealth, but in wisdom and contentment.',
@@ -80,8 +109,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'dharma-within-the-mind',
-    theme: 'mind-nature',
-    themeLabel: 'Mind & Buddha-Nature',
+    theme: 'nature-of-mind',
+    themeLabel: 'Nature of Mind',
     title: 'Not Outside Us',
     quote:
       'The noble Dharma is not outside us, not hidden — it is within the mind. Resolving the problem within the mind — that is what Dharma practice means.',
@@ -92,7 +121,7 @@ export const REFLECTIONS = [
   },
   {
     id: 'appreciate-and-rejoice',
-    theme: 'precious-life',
+    theme: 'precious-human-life',
     themeLabel: 'Precious Human Life',
     title: 'This Precious Human Life',
     quote:
@@ -104,8 +133,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'medicine-for-the-mind',
-    theme: 'compassion-joy',
-    themeLabel: 'Compassion & Joy',
+    theme: 'cause-and-effect',
+    themeLabel: 'Cause & Effect',
     title: 'The Real Medicine',
     quote:
       'When a negative thought comes, immediately remember to practice Dharma and purify that — then you feel: Dharma is the real medicine to heal the mind.',
@@ -116,8 +145,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'buddha-nature-inspiration',
-    theme: 'mind-nature',
-    themeLabel: 'Mind & Buddha-Nature',
+    theme: 'nature-of-mind',
+    themeLabel: 'Nature of Mind',
     title: 'Inspiring Ourselves',
     quote:
       'We should inspire ourselves: “I have the Buddha nature. If I study and practice Dharma, I can make it. I’m so fortunate that now I have met the Dharma teachings in my life.”',
@@ -128,8 +157,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'unconfined-like-space',
-    theme: 'mind-nature',
-    themeLabel: 'Mind & Buddha-Nature',
+    theme: 'nature-of-mind',
+    themeLabel: 'Nature of Mind',
     title: 'Uncontrived Luminosity',
     quote:
       'Like space, the mind has no limit. This practice is not a belief system; it is the way to wake up and reveal our innate nature — uncontrived luminosity, pure, precious.',
@@ -140,8 +169,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'glimpse-your-mind',
-    theme: 'mind-nature',
-    themeLabel: 'Mind & Buddha-Nature',
+    theme: 'nature-of-mind',
+    themeLabel: 'Nature of Mind',
     title: 'Directly Glimpse a Thought',
     quote:
       'To achieve Buddhahood, we don’t seek outside of us; we have to look inside our mind. When any thought manifests, just directly see it. Where is it coming from? Where is it located? It is just an illusory nature.',
@@ -152,7 +181,7 @@ export const REFLECTIONS = [
   },
   {
     id: 'uplift-with-modesty',
-    theme: 'precious-life',
+    theme: 'precious-human-life',
     themeLabel: 'Precious Human Life',
     title: 'Uplift Yourself with Modesty',
     quote:
@@ -164,8 +193,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'gratitude-and-contentment',
-    theme: 'impermanence',
-    themeLabel: 'Impermanence & Peace',
+    theme: 'four-immeasurables',
+    themeLabel: 'Four Immeasurables',
     title: 'Gratitude in Ordinary Moments',
     quote:
       'When you get a bowl of porridge or a few pieces of bread, you appreciate, you rejoice: “It’s because of all the other people’s support that I got this. I’m so fortunate. I appreciate, I rejoice, I’m content with that.” And there’s great peace, joy, because you appreciate.',
@@ -176,8 +205,8 @@ export const REFLECTIONS = [
   },
   {
     id: 'qualities-not-titles',
-    theme: 'study-practice',
-    themeLabel: 'Study & Practice',
+    theme: 'guru-devotion',
+    themeLabel: 'Guru Devotion',
     title: 'Qualities, Not Titles',
     quote:
       'With or without a title doesn’t matter; the important thing is quality. With a good teacher, your quality, your ability of experiencing the teachings grows.',
@@ -185,6 +214,30 @@ export const REFLECTIONS = [
       'Bring to mind a teacher or spiritual friend whose living example inspires your practice, and hold them in gratitude.',
     sourceTitle: 'The Jewel Ornament of Liberation · Chapter 3: The Spiritual Master',
     lessonId: 'jewel-ornament-05',
+  },
+  {
+    id: 'unconfined-mind-cocoon',
+    theme: 'bodhicitta',
+    themeLabel: 'Bodhicitta',
+    title: 'Breaking Out of the Cocoon',
+    quote:
+      'There is no self-liberation: our confusion, our self-grasping, will not disappear by itself. Look at our own minds — even after many years of Dharma practice, self-grasping is still so fresh, if not more.\n\nRight now our mind is in confinement, as if in a small room — the cocoon of self-grasping. Through the wisdom of emptiness and the wisdom of bodhicitta, we can expand our mind, break through that boundary, and realize the unconfined mind like space — the vastness of bodhicitta, the space of mahamudra.',
+    prompt:
+      'Notice where your mind feels tight or confined today, and gently open that small room with the warmth of bodhicitta.',
+    sourceTitle: 'The Jewel Ornament of Liberation · Introduction Part 2',
+    lessonId: 'jewel-ornament-02',
+  },
+  {
+    id: 'impermanence-live-peacefully',
+    theme: 'impermanence',
+    themeLabel: 'Impermanence',
+    title: 'Living Peacefully with Impermanence',
+    quote:
+      'Meditating on impermanence is great healing. It’s not a negative thing. Whether we contemplate on impermanence or not, we are impermanent anyway. Impermanence is not about being careless. You care for each other, you help each other, you support each other — but look at impermanence, practice.\n\nWhen you have impermanence, you are prepared, and also you can live more peacefully. “You are impermanent, I’m impermanent, let’s live peacefully, without fighting.” Now is the time we have total freedom about how to manage our mind.',
+    prompt:
+      'Bring to mind someone close to you and hold the gentle reflection: “We are both impermanent — let us live peacefully, with kindness.”',
+    sourceTitle: 'The Jewel Ornament of Liberation · Chapter 4: Impermanence',
+    lessonId: 'jewel-ornament-07',
   },
 ];
 
@@ -202,4 +255,30 @@ export function getDailyReflectionIndex(date = new Date(), count = REFLECTIONS.l
   const diffMs = date.getTime() - startOfYear.getTime();
   const dayOfYear = Math.floor(diffMs / 86_400_000);
   return ((dayOfYear % count) + count) % count;
+}
+
+/**
+ * Picks a random reflection index from REFLECTIONS matching `themeId` (or any
+ * theme when `themeId === 'all'`), avoiding `currentIndex` whenever another
+ * matching reflection exists.
+ *
+ * @param {string} [themeId='all']
+ * @param {number} [currentIndex=-1]
+ * @param {() => number} [randomFn=Math.random]
+ * @returns {number}
+ */
+export function pickRandomReflectionIndex(
+  themeId = 'all',
+  currentIndex = -1,
+  randomFn = Math.random
+) {
+  const matching = REFLECTIONS.map((item, idx) => ({ item, idx })).filter(
+    ({ item }) => !themeId || themeId === 'all' || item.theme === themeId
+  );
+  if (!matching.length) return -1;
+
+  const withoutCurrent = matching.filter(({ idx }) => idx !== currentIndex);
+  const pool = withoutCurrent.length ? withoutCurrent : matching;
+  const pick = Math.floor(randomFn() * pool.length) % pool.length;
+  return pool[pick].idx;
 }
