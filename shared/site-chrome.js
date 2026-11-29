@@ -255,11 +255,12 @@ function applyPageZoom(zoomValue) {
   window.dispatchEvent(new Event('resize'));
 }
 
-function wirePageZoomControl(headerEl) {
-  const btn = headerEl.querySelector('#page-zoom-toggle');
-  const iconEl = headerEl.querySelector('#page-zoom-icon');
-  const labelEl = headerEl.querySelector('#page-zoom-label');
+export function wirePageZoomControl(headerEl, { variant = 'light' } = {}) {
+  const btn = headerEl?.querySelector('#page-zoom-toggle');
+  const iconEl = headerEl?.querySelector('#page-zoom-icon');
+  const labelEl = headerEl?.querySelector('#page-zoom-label');
   let stepIndex = readSavedZoomIndex();
+  const isDark = variant === 'dark';
 
   function syncZoom(persist) {
     const zoom = PAGE_ZOOM_STEPS[stepIndex];
@@ -295,17 +296,29 @@ function wirePageZoomControl(headerEl) {
       ? `Reset page size to 100% (currently ${pct}%)`
       : `Increase page size to ${nextPct}%`;
 
-    btn.classList.toggle('bg-[#7C0F2E]', isZoomed);
-    btn.classList.toggle('border-[#7C0F2E]', isZoomed);
-    btn.classList.toggle('text-white', isZoomed);
-    btn.classList.toggle('hover:bg-[#630C25]', isZoomed);
-    btn.classList.toggle('hover:text-white', isZoomed);
+    if (isDark) {
+      btn.classList.toggle('bg-white', isZoomed);
+      btn.classList.toggle('border-white', isZoomed);
+      btn.classList.toggle('text-[var(--bio-burgundy,#840B31)]', isZoomed);
+      btn.classList.toggle('hover:bg-white/90', isZoomed);
 
-    btn.classList.toggle('bg-white/80', !isZoomed);
-    btn.classList.toggle('border-[#032A6E]/25', !isZoomed);
-    btn.classList.toggle('text-[#032A6E]', !isZoomed);
-    btn.classList.toggle('hover:bg-white', !isZoomed);
-    btn.classList.toggle('hover:text-[#7C0F2E]', !isZoomed);
+      btn.classList.toggle('bg-white/10', !isZoomed);
+      btn.classList.toggle('border-white/30', !isZoomed);
+      btn.classList.toggle('text-white', !isZoomed);
+      btn.classList.toggle('hover:bg-white/20', !isZoomed);
+    } else {
+      btn.classList.toggle('bg-[#7C0F2E]', isZoomed);
+      btn.classList.toggle('border-[#7C0F2E]', isZoomed);
+      btn.classList.toggle('text-white', isZoomed);
+      btn.classList.toggle('hover:bg-[#630C25]', isZoomed);
+      btn.classList.toggle('hover:text-white', isZoomed);
+
+      btn.classList.toggle('bg-white/80', !isZoomed);
+      btn.classList.toggle('border-[#032A6E]/25', !isZoomed);
+      btn.classList.toggle('text-[#032A6E]', !isZoomed);
+      btn.classList.toggle('hover:bg-white', !isZoomed);
+      btn.classList.toggle('hover:text-[#7C0F2E]', !isZoomed);
+    }
 
     if (iconEl) {
       iconEl.textContent = isZoomed ? 'text_decrease' : 'text_increase';

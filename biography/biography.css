@@ -16,10 +16,13 @@
   --bio-header-rhythm: 30px;
 
   /* Biography surface palette (neutral archival grays + subtle rose-tinted gallery white + header burgundy) */
+  /* Change --bio-burgundy to compare shades across the whole biography page (e.g. #840B31 vs #7C0F2E) */
+  --bio-burgundy: #840B31;
+  --bio-burgundy-dark: color-mix(in srgb, var(--bio-burgundy) 82%, black);
   --bio-surface-blush-white: #F9F4F5;
   --bio-surface-stone: #F2F1EC;
   --bio-surface-ash: #E4E2DD;
-  --bio-surface-burgundy: #7C0F2E;
+  --bio-surface-burgundy: var(--bio-burgundy);
 
   /* Uniform contemplative whitespace rhythm for biography sections (mirroring header symmetry) */
   --bio-section-pad: clamp(72px, 8vw, 128px);
@@ -186,13 +189,73 @@ html {
   row-gap: var(--bio-opener-gap);
 }
 
+.bio-bg-burgundy {
+  background-color: var(--bio-burgundy);
+}
+
+.bio-bg-burgundy-dark {
+  background-color: var(--bio-burgundy-dark);
+}
+
+.bio-text-burgundy {
+  color: var(--bio-burgundy);
+}
+
+.bio-divider {
+  background-color: color-mix(in srgb, var(--bio-burgundy) 30%, transparent);
+}
+
+.bio-divider-quote {
+  background-color: color-mix(in srgb, var(--bio-burgundy) 35%, transparent);
+}
+
+.bio-dot-sep {
+  color: color-mix(in srgb, var(--bio-burgundy) 30%, transparent);
+}
+
+.bio-quote-mark-accent {
+  color: color-mix(in srgb, var(--bio-burgundy) 25%, transparent);
+}
+
+.bio-border-subtle {
+  border-color: color-mix(in srgb, var(--bio-burgundy) 15%, transparent);
+}
+
+.bio-divide-subtle > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 1px;
+  border-color: color-mix(in srgb, var(--bio-burgundy) 15%, transparent);
+}
+
+.bio-aside-border {
+  border-left-color: color-mix(in srgb, var(--bio-burgundy) 40%, transparent);
+}
+
+.bio-photo-feather-desktop {
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--bio-burgundy) 0%, transparent) 58%,
+    color-mix(in srgb, var(--bio-burgundy) 58%, transparent) 85%,
+    var(--bio-burgundy) 100%
+  );
+}
+
+.bio-photo-feather-mobile {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bio-burgundy) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bio-burgundy) 0%, transparent) 56%,
+    color-mix(in srgb, var(--bio-burgundy) 78%, transparent) 86%,
+    var(--bio-burgundy) 100%
+  );
+}
+
 .bio-eyebrow {
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(124, 15, 46, 0.78);
+  color: color-mix(in srgb, var(--bio-burgundy) 78%, transparent);
   line-height: 1.25;
 }
 
@@ -238,7 +301,7 @@ html {
   font-size: clamp(21px, 1.8vw, 25px);
   font-weight: 500;
   line-height: 1.35;
-  color: #7c0f2e;
+  color: var(--bio-burgundy);
 }
 
 .bio-prose {
@@ -262,7 +325,7 @@ html {
   padding-top: 0.08em;
   padding-right: 0.14em;
   font-weight: 500;
-  color: #7c0f2e;
+  color: var(--bio-burgundy);
 }
 
 .bio-caption {
@@ -302,7 +365,7 @@ html {
 }
 
 .bio-chapter-link:hover {
-  color: #7c0f2e;
+  color: var(--bio-burgundy);
 }
 
 /* ---- Minimalist Left Vertical Timeline Rail ---- */
@@ -317,12 +380,12 @@ html {
   pointer-events: none;
   transition: opacity 380ms ease;
 
-  --rail-line: rgba(124, 15, 46, 0.2);
-  --rail-progress: #7c0f2e;
-  --rail-dot: rgba(124, 15, 46, 0.35);
-  --rail-dot-active: #7c0f2e;
+  --rail-line: color-mix(in srgb, var(--bio-burgundy) 20%, transparent);
+  --rail-progress: var(--bio-burgundy);
+  --rail-dot: color-mix(in srgb, var(--bio-burgundy) 35%, transparent);
+  --rail-dot-active: var(--bio-burgundy);
   --rail-text: rgba(87, 65, 67, 0.58);
-  --rail-text-active: #7c0f2e;
+  --rail-text-active: var(--bio-burgundy);
 }
 
 @media (min-width: 1280px) {
@@ -336,7 +399,7 @@ html {
   pointer-events: auto;
 }
 
-/* Automatically adapts to crisp white when crossing solid #7C0F2E bands */
+/* Automatically adapts to crisp white when crossing solid #840B31 bands */
 .bio-timeline-rail.is-on-dark {
   --rail-line: rgba(255, 255, 255, 0.24);
   --rail-progress: #ffffff;

@@ -2,13 +2,13 @@
  * biography/biography.js
  * Entry module for biography.html:
  *   - Applies the shared Tailwind theme config
- *   - Renders the Biography page's full-width #7C0F2E centered header from shared/site-config.js
+ *   - Renders the Biography page's full-width #840B31 centered header from shared/site-config.js
  *   - Runs the full-width archival sepia monochrome crossfade hero carousel
  */
 
 import '../shared/tailwind-config.js';
 import { SITE_CONFIG, resolveSiteHref } from '../shared/site-config.js';
-import { initSiteChrome } from '../shared/site-chrome.js';
+import { initSiteChrome, wirePageZoomControl } from '../shared/site-chrome.js';
 
 const WHITE_LOGO_URL = new URL('../images/logo-white.png', import.meta.url).href;
 const HEADER_TITLE = 'A Modern Teacher of Ancient Wisdom';
@@ -196,7 +196,7 @@ function buildBiographyHeaderMarkup({ root, currentPage, activeNav }) {
               <span class="material-symbols-outlined text-[18px] leading-none transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true">expand_more</span>
             </a>
             <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 opacity-0 invisible translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
-              <ul class="bg-[#660C26] border border-white/20 rounded-lg shadow-xl py-2 divide-y divide-white/10 text-left">
+              <ul class="bio-bg-burgundy-dark border border-white/20 rounded-lg shadow-xl py-2 divide-y divide-white/10 text-left">
                 ${practiceDesktopItems}
               </ul>
             </div>
@@ -259,7 +259,7 @@ function buildBiographyHeaderMarkup({ root, currentPage, activeNav }) {
     .join('');
 
   return `
-    <div class="bio-header-inner w-full px-margin-mobile md:px-margin-desktop">
+    <div class="bio-header-inner relative w-full px-margin-mobile md:px-margin-desktop">
       <div class="bio-header-stack max-w-[1200px] mx-auto flex flex-col items-center text-center">
         <a href="${escapeHtml(homeHref)}" class="bio-header-brand inline-flex flex-col items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-lg">
           <img src="${escapeHtml(WHITE_LOGO_URL)}" alt="${escapeHtml(SITE_CONFIG.brand.logoAlt)}"
@@ -269,19 +269,26 @@ function buildBiographyHeaderMarkup({ root, currentPage, activeNav }) {
           </span>
         </a>
 
-        <!-- Desktop Centered Navigation Menu -->
-        <nav aria-label="Primary navigation"
-          class="bio-header-nav hidden md:flex items-center justify-center flex-wrap gap-x-10 lg:gap-x-14 gap-y-2 w-full max-w-[960px]">
-          ${desktopNavItems}
-        </nav>
+        <!-- Centered Navigation Row with Accessibility Text Size Toggle as Rightmost Option -->
+        <div class="bio-header-nav flex items-center justify-center flex-wrap gap-x-6 md:gap-x-10 lg:gap-x-14 gap-y-2 w-full max-w-[1040px]">
+          <nav aria-label="Primary navigation"
+            class="hidden md:flex items-center justify-center flex-wrap gap-x-10 lg:gap-x-14 gap-y-2">
+            ${desktopNavItems}
+          </nav>
 
-        <!-- Mobile Menu Toggle -->
-        <div class="flex md:hidden justify-center w-full">
           <button type="button" id="bio-mobile-menu-toggle" aria-expanded="false" aria-controls="bio-mobile-menu"
             aria-label="Toggle navigation menu"
-            class="inline-flex items-center gap-2 px-3 py-0.5 rounded-lg text-white hover:bg-white/10 font-label-md font-light text-[18px] tracking-[0.015em] leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+            class="inline-flex md:hidden items-center gap-2 px-3 py-0.5 rounded-lg text-white hover:bg-white/10 font-label-md font-light text-[18px] tracking-[0.015em] leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
             <span id="bio-mobile-menu-icon" class="material-symbols-outlined text-[24px] leading-none" aria-hidden="true">menu</span>
             <span>Menu</span>
+          </button>
+
+          <button type="button" id="page-zoom-toggle" aria-pressed="false"
+            aria-label="Increase page size for easier reading"
+            title="Increase page size (115%)"
+            class="shrink-0 inline-flex items-center justify-center gap-1 h-[32px] min-w-[34px] px-2 py-1 rounded-lg bg-white/10 border border-white/30 text-white hover:bg-white/20 font-label-md text-[13px] font-semibold tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80">
+            <span id="page-zoom-icon" class="material-symbols-outlined text-[19px] leading-none" aria-hidden="true">text_increase</span>
+            <span id="page-zoom-label" class="leading-none hidden"></span>
           </button>
         </div>
       </div>
@@ -291,7 +298,7 @@ function buildBiographyHeaderMarkup({ root, currentPage, activeNav }) {
     <div id="bio-mobile-menu" aria-hidden="true"
       class="md:hidden absolute inset-x-0 top-full grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-300 ease-out z-50">
       <div class="overflow-hidden">
-        <div class="bg-[#6A0D27] border-t border-white/20 shadow-xl px-6 pt-2 pb-6">
+        <div class="bio-bg-burgundy-dark border-t border-white/20 shadow-xl px-6 pt-2 pb-6">
           <ul class="divide-y divide-white/15">
             ${mobileNavItems}
           </ul>
@@ -311,6 +318,7 @@ function initBiographyHeader() {
   };
 
   headerEl.innerHTML = buildBiographyHeaderMarkup(context);
+  wirePageZoomControl(headerEl, { variant: 'dark' });
 
   const toggle = headerEl.querySelector('#bio-mobile-menu-toggle');
   const menu = headerEl.querySelector('#bio-mobile-menu');
@@ -446,7 +454,7 @@ function initHeroCarousel({ intervalMs = 6000, durationClass = 'duration-[1400ms
  * Minimalist left-side vertical timeline rail:
  *   - Appears gently once the reader scrolls past the hero into the biography
  *   - Tracks reading progress smoothly along the hairline and highlights the current period
- *   - Automatically switches between burgundy and white ink when crossing solid #7C0F2E bands
+ *   - Automatically switches between burgundy and white ink when crossing solid #840B31 bands
  */
 function initTimelineRail() {
   const rail = document.getElementById('bio-timeline-rail');
@@ -505,7 +513,7 @@ function initTimelineRail() {
       }
     });
 
-    // Switch ink to white whenever a solid #7C0F2E band sits behind the rail center
+    // Switch ink to white whenever a solid #840B31 band sits behind the rail center
     const onDark = darkBands.some((band) => {
       const r = band.getBoundingClientRect();
       return r.top <= viewportMid && r.bottom >= viewportMid;
