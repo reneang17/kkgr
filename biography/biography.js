@@ -470,6 +470,7 @@ function initTimelineRail() {
 
   if (!targets.length) return;
 
+  const heroSection = document.querySelector('.bio-hero-stage');
   const darkBands = Array.from(document.querySelectorAll('[data-bio-dark-band]'));
   const footer = document.getElementById('site-footer');
   let rafId = null;
@@ -478,14 +479,17 @@ function initTimelineRail() {
     rafId = null;
 
     const firstRect = targets[0].section.getBoundingClientRect();
+    const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
     const lastSection = targets[targets.length - 1].section;
     const footerRect = footer ? footer.getBoundingClientRect() : null;
     const viewportMid = window.innerHeight * 0.5;
 
-    // Show rail once prologue reaches the upper half of viewport, hide when footer takes over
-    const enteredBody = firstRect.top <= window.innerHeight * 0.65;
-    const reachedFooter = footerRect ? footerRect.top < window.innerHeight * 0.55 : false;
-    rail.classList.toggle('is-visible', enteredBody && !reachedFooter);
+    // Show rail only after the hero section has completely scrolled out of view;
+    // hide it again before the footer overlaps the rail.
+    const passedHero = heroRect ? heroRect.bottom <= 0 : firstRect.top <= 0;
+    const railBottom = viewportMid + rail.offsetHeight / 2;
+    const reachedFooter = footerRect ? footerRect.top <= railBottom + 24 : false;
+    rail.classList.toggle('is-visible', passedHero && !reachedFooter);
 
     // Smooth vertical progress from prologue top through the end of the last chapter
     const startY = targets[0].section.offsetTop;

@@ -201,33 +201,12 @@ html {
   color: var(--bio-burgundy);
 }
 
-.bio-divider {
-  background-color: color-mix(in srgb, var(--bio-burgundy) 30%, transparent);
-}
-
-.bio-divider-quote {
-  background-color: color-mix(in srgb, var(--bio-burgundy) 35%, transparent);
-}
-
 .bio-dot-sep {
   color: color-mix(in srgb, var(--bio-burgundy) 30%, transparent);
 }
 
 .bio-quote-mark-accent {
   color: color-mix(in srgb, var(--bio-burgundy) 25%, transparent);
-}
-
-.bio-border-subtle {
-  border-color: color-mix(in srgb, var(--bio-burgundy) 15%, transparent);
-}
-
-.bio-divide-subtle > :not([hidden]) ~ :not([hidden]) {
-  border-top-width: 1px;
-  border-color: color-mix(in srgb, var(--bio-burgundy) 15%, transparent);
-}
-
-.bio-aside-border {
-  border-left-color: color-mix(in srgb, var(--bio-burgundy) 40%, transparent);
 }
 
 .bio-photo-feather-desktop {
