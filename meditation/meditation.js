@@ -1,0 +1,279 @@
+/**
+ * meditation/meditation.js
+ * Entry module for meditation.html:
+ *   - Initializes shared site header, footer, and page zoom controls
+ *   - Drives the featured guided meditation player, timestamp jump markers,
+ *     sadhana resources, optional practice text drawer, and 4-practice library
+ */
+
+import '../shared/tailwind-config.js';
+import { initSiteChrome } from '../shared/site-chrome.js';
+import {
+  MEDITATIONS,
+  buildYouTubeEmbedUrl,
+  buildYouTubeThumbnail,
+  buildYouTubeWatchUrl,
+} from './meditation-data.js';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getInitialSelection() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedId = params.get('practice');
+  const requestedTime = Number(params.get('t'));
+  const found = MEDITATIONS.find((m) => m.id === requestedId) || MEDITATIONS[0];
+  const startSeconds = Number.isFinite(requestedTime) && requestedTime > 0 ? Math.floor(requestedTime) : 0;
+  return { meditation: found, startSeconds };
+}
+
+function updateQueryString(meditationId, startSeconds = 0) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('practice', meditationId);
+    if (startSeconds > 0) {
+      url.searchParams.set('t', String(Math.floor(startSeconds)));
+    } else {
+      url.searchParams.delete('t');
+    }
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // Ignore history errors on restricted origins
+  }
+}
+
+function initMeditationPage() {
+  const stageEl = document.getElementById('meditation-stage');
+  const iframeEl = document.getElementById('med-player-iframe');
+  const categoryEl = document.getElementById('med-active-category');
+  const languageEl = document.getElementById('med-active-language');
+  const durationEl = document.getElementById('med-active-duration');
+  const dateEl = document.getElementById('med-active-date');
+  const titleEl = document.getElementById('med-active-title');
+  const subtitleEl = document.getElementById('med-active-subtitle');
+  const markersWrap = document.getElementById('med-markers-wrap');
+  const markersList = document.getElementById('med-markers-list');
+  const descEl = document.getElementById('med-active-description');
+  const resourcesWrap = document.getElementById('med-resources-wrap');
+  const resourcesList = document.getElementById('med-resources-list');
+  const textWrap = document.getElementById('med-practice-text-wrap');
+  const textTitleEl = document.getElementById('med-practice-text-title');
+  const textBodyEl = document.getElementById('med-practice-text-body');
+  const youtubeLinkEl = document.getElementById('med-youtube-link');
+  const copyBtn = document.getElementById('med-copy-link');
+  const copyLabelEl = document.getElementById('med-copy-link-label');
+  const libraryGrid = document.getElementById('med-library-grid');
+
+  if (!stageEl || !iframeEl || !libraryGrid) return;
+
+  let activeMeditation = MEDITATIONS[0];
+  let activeStartSeconds = 0;
+  let copyResetTimer = null;
+
+  function renderMarkers(meditation, currentStart) {
+    if (!meditation.markers || !meditation.markers.length) {
+      markersWrap.hidden = true;
+      markersList.innerHTML = '';
+      return;
+    }
+
+    markersWrap.hidden = false;
+    markersList.innerHTML = meditation.markers
+      .map((marker) => {
+        const isActive = marker.seconds === currentStart;
+        return `
+          <button type="button" data-marker-seconds="${marker.seconds}"
+            aria-pressed="${String(isActive)}"
+            class="med-marker-btn${isActive ? ' is-active' : ''}">
+            <span class="material-symbols-outlined text-[17px] leading-none" aria-hidden="true">play_arrow</span>
+            <span>${escapeHtml(marker.label)}</span>
+            <span class="med-marker-time">${escapeHtml(marker.timeLabel)}</span>
+          </button>`;
+      })
+      .join('');
+  }
+
+  function renderResources(meditation) {
+    if (!meditation.resources || !meditation.resources.length) {
+      resourcesWrap.hidden = true;
+      resourcesList.innerHTML = '';
+      return;
+    }
+
+    resourcesWrap.hidden = false;
+    resourcesList.innerHTML = meditation.resources
+      .map(
+        (res) => `
+          <li>
+            <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#7C0F2E] hover:text-[#5B0820] underline underline-offset-4 decoration-[#7C0F2E]/40 hover:decoration-[#7C0F2E] font-medium transition-colors">
+              <span>${escapeHtml(res.label)}</span>
+              <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">open_in_new</span>
+            </a>
+            ${res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
+          </li>`
+      )
+      .join('');
+  }
+
+  function renderPracticeText(meditation) {
+    if (!meditation.practiceText) {
+      textWrap.hidden = true;
+      textTitleEl.textContent = '';
+      textBodyEl.textContent = '';
+      return;
+    }
+
+    textWrap.hidden = false;
+    textTitleEl.textContent = meditation.practiceText.heading || 'Practice Text';
+    textBodyEl.textContent = meditation.practiceText.body || '';
+  }
+
+  function renderLibrary() {
+    libraryGrid.innerHTML = MEDITATIONS.map((item) => {
+      const isActive = item.id === activeMeditation.id;
+      const thumbUrl = buildYouTubeThumbnail(item.youtubeId);
+      const markerHint =
+        item.markers && item.markers.length
+          ? `<span class="inline-flex items-center gap-1 text-[12px] font-medium text-[#7C0F2E] mt-2">
+               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">schedule</span>
+               <span>Guided practice begins at ${escapeHtml(item.markers[item.markers.length - 1].timeLabel)}</span>
+             </span>`
+          : '';
+
+      return `
+        <button type="button" data-select-meditation="${escapeHtml(item.id)}"
+          aria-pressed="${String(isActive)}"
+          class="med-card${isActive ? ' is-active' : ''}">
+          <div class="med-card-thumb">
+            <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <div class="med-card-play" aria-hidden="true">
+              <span class="med-card-play-badge">
+                <span class="material-symbols-outlined text-[24px] leading-none">
+                  ${isActive ? 'graphic_eq' : 'play_arrow'}
+                </span>
+              </span>
+            </div>
+            ${isActive ? '<span class="med-card-status">Selected</span>' : ''}
+            <span class="med-card-duration">${escapeHtml(item.duration)}</span>
+          </div>
+
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="font-label-md text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8C5300]">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span aria-hidden="true" class="text-[#C8B99F]">&middot;</span>
+                <span class="font-label-md text-[11px] font-medium tracking-[0.06em] uppercase text-[#6B5A4C]">
+                  ${escapeHtml(item.language)}
+                </span>
+              </div>
+              <h3 class="font-headline-sm text-[20px] sm:text-[21px] font-semibold text-[#2A1700] leading-snug mb-2">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="font-body-md text-[16px] text-[#4E4239] leading-relaxed">
+                ${escapeHtml(item.summary)}
+              </p>
+              ${markerHint}
+            </div>
+
+            <div class="pt-3 border-t border-[#ECE4D5] flex items-center justify-between text-[12px] font-label-md font-semibold uppercase tracking-[0.12em] ${
+              isActive ? 'text-[#7C0F2E]' : 'text-[#5A3A0E]'
+            }">
+              <span>${isActive ? 'Currently Selected' : 'Open Practice'}</span>
+              <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">
+                ${isActive ? 'check_circle' : 'arrow_upward'}
+              </span>
+            </div>
+          </div>
+        </button>`;
+    }).join('');
+  }
+
+  function selectMeditation(meditation, { startSeconds = 0, autoplay = false, scrollToPlayer = false, syncUrl = true } = {}) {
+    activeMeditation = meditation;
+    activeStartSeconds = startSeconds;
+
+    iframeEl.src = buildYouTubeEmbedUrl(meditation.youtubeId, { startSeconds, autoplay });
+    iframeEl.title = `${meditation.title} — Khenchen Konchog Gyaltshen Rinpoche`;
+
+    categoryEl.textContent = meditation.category;
+    languageEl.textContent = meditation.language;
+    durationEl.textContent = meditation.duration;
+    if (meditation.date) {
+      dateEl.hidden = false;
+      dateEl.textContent = meditation.date;
+    } else {
+      dateEl.hidden = true;
+      dateEl.textContent = '';
+    }
+
+    titleEl.textContent = meditation.title;
+    subtitleEl.textContent = meditation.subtitle;
+
+    descEl.innerHTML = meditation.description.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+    youtubeLinkEl.href = buildYouTubeWatchUrl(meditation.youtubeId, startSeconds);
+
+    renderMarkers(meditation, startSeconds);
+    renderResources(meditation);
+    renderPracticeText(meditation);
+    renderLibrary();
+
+    if (syncUrl) {
+      updateQueryString(meditation.id, startSeconds);
+    }
+
+    if (scrollToPlayer) {
+      stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  markersList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-marker-seconds]');
+    if (!btn) return;
+    const seconds = Number(btn.dataset.markerSeconds) || 0;
+    selectMeditation(activeMeditation, { startSeconds: seconds, autoplay: true, syncUrl: true });
+  });
+
+  libraryGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-select-meditation]');
+    if (!card) return;
+    const chosen = MEDITATIONS.find((m) => m.id === card.dataset.selectMeditation);
+    if (!chosen) return;
+    selectMeditation(chosen, { startSeconds: 0, autoplay: false, scrollToPlayer: true, syncUrl: true });
+  });
+
+  if (copyBtn && copyLabelEl) {
+    copyBtn.addEventListener('click', async () => {
+      const shareUrl = window.location.href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyLabelEl.textContent = 'Link Copied';
+      } catch {
+        copyLabelEl.textContent = 'Copy URL from Address Bar';
+      }
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        copyLabelEl.textContent = 'Share Practice';
+      }, 2200);
+    });
+  }
+
+  const initial = getInitialSelection();
+  selectMeditation(initial.meditation, {
+    startSeconds: initial.startSeconds,
+    autoplay: false,
+    syncUrl: false,
+  });
+}
+
+if (typeof document !== 'undefined') {
+  initSiteChrome({ root: '.', currentPage: 'meditation.html' });
+  initMeditationPage();
+}

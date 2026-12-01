@@ -38,6 +38,12 @@ import {
   WORLD_COUNTRY_PATHS,
   projectLonLat,
 } from '../../biography/world-map-paths.js';
+import {
+  MEDITATIONS,
+  buildYouTubeEmbedUrl,
+  buildYouTubeThumbnail,
+  buildYouTubeWatchUrl,
+} from '../../meditation/meditation-data.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -89,6 +95,8 @@ check('SITE_CONFIG includes Jewel Ornament course link',
   SITE_CONFIG.practiceItems.some((item) => item.path === 'course/index.html'));
 check('SITE_CONFIG includes Daily Reflection link',
   SITE_CONFIG.practiceItems.some((item) => item.path === 'daily-reflection.html'));
+check('SITE_CONFIG includes Meditate link',
+  SITE_CONFIG.practiceItems.some((item) => item.path === 'meditation.html'));
 
 /* ---- Reflections data integrity ---- */
 const validThemes = new Set(REFLECTION_THEMES.map((t) => t.id));
@@ -199,6 +207,30 @@ check('every local photo in images/map of teachings/ is referenced once and reso
     diskFiles.length === refSet.size &&
     diskFiles.every((f) => refSet.has(f)) &&
     refFiles.every((f) => diskSet.has(f))
+  );
+})());
+
+/* ---- Guided Meditations catalog ---- */
+check('MEDITATIONS defines 4 unique practices with valid 11-char YouTube IDs', (() => {
+  const ids = new Set(MEDITATIONS.map((m) => m.id));
+  const ytIds = new Set(MEDITATIONS.map((m) => m.youtubeId));
+  return (
+    MEDITATIONS.length === 4 &&
+    ids.size === 4 &&
+    ytIds.size === 4 &&
+    MEDITATIONS.every((m) => /^[A-Za-z0-9_-]{11}$/.test(m.youtubeId))
+  );
+})());
+check('YouTube meditation embed, watch, and thumbnail URLs format start times cleanly', (() => {
+  const embed = buildYouTubeEmbedUrl('L7jFjLNKc68', { startSeconds: 95, autoplay: true });
+  const watch = buildYouTubeWatchUrl('L7jFjLNKc68', 95);
+  const thumb = buildYouTubeThumbnail('L7jFjLNKc68');
+  return (
+    embed.startsWith('https://www.youtube-nocookie.com/embed/L7jFjLNKc68?') &&
+    embed.includes('start=95') &&
+    embed.includes('autoplay=1') &&
+    watch === 'https://www.youtube.com/watch?v=L7jFjLNKc68&t=95s' &&
+    thumb === 'https://i.ytimg.com/vi/L7jFjLNKc68/hqdefault.jpg'
   );
 })());
 

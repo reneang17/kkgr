@@ -50,6 +50,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         biography: resolve(__dirname, 'biography.html'),
         dailyReflection: resolve(__dirname, 'daily-reflection.html'),
+        meditation: resolve(__dirname, 'meditation.html'),
         course: resolve(__dirname, 'course/index.html'),
         watch: resolve(__dirname, 'course/watch.html'),
       },

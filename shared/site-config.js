@@ -49,7 +49,7 @@ export const SITE_CONFIG = {
     {
       id: 'meditate',
       label: 'Meditate',
-      path: 'index.html#pathways',
+      path: 'meditation.html',
       dotColor: '#FAB75F',
     },
   ],
