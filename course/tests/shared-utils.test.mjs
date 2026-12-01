@@ -7,6 +7,9 @@
  * Run with: node course/tests/shared-utils.test.mjs
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseTimestamp, formatTime } from '../utils/time.js';
 import { SITE_CONFIG, resolveSiteHref } from '../../shared/site-config.js';
 import { LESSONS } from '../lessons/index.js';
@@ -24,6 +27,19 @@ import {
   tokenizeQuote,
   paginateText,
 } from '../../reflections/quote-canvas.js';
+import {
+  TEACHINGS_IMAGE_DIR,
+  TEACHING_LOCATIONS,
+  MAP_REGIONS,
+  buildTeachingPhotoSrc,
+} from '../../biography/teachings-map-data.js';
+import {
+  WORLD_MAP_VIEWBOX,
+  WORLD_COUNTRY_PATHS,
+  projectLonLat,
+} from '../../biography/world-map-paths.js';
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 let failures = 0;
 let checks = 0;
@@ -138,6 +154,52 @@ check('paginateText splits long text across multiple pages without dropping word
   const pages = paginateText(sample, (paras) => paras.join(' ').length <= 25);
   const rejoined = pages.flat().join(' ');
   return pages.length >= 3 && rejoined === sample;
+})());
+
+/* ---- Biography World Map of Teachings ---- */
+check('WORLD_COUNTRY_PATHS provides offline Natural Earth geometry',
+  WORLD_COUNTRY_PATHS.length > 150 && WORLD_MAP_VIEWBOX.width === 1000 && WORLD_MAP_VIEWBOX.height === 484);
+check('all teaching locations project cleanly inside map viewBox and have unique ids', (() => {
+  const ids = new Set(TEACHING_LOCATIONS.map((l) => l.id));
+  const validRegions = new Set(MAP_REGIONS.map((r) => r.id));
+  return (
+    ids.size === TEACHING_LOCATIONS.length &&
+    TEACHING_LOCATIONS.every((l) => {
+      const pt = projectLonLat(l.lon, l.lat);
+      return (
+        validRegions.has(l.region) &&
+        pt.x >= 0 &&
+        pt.x <= WORLD_MAP_VIEWBOX.width &&
+        pt.y >= 0 &&
+        pt.y <= WORLD_MAP_VIEWBOX.height
+      );
+    })
+  );
+})());
+check('buildTeachingPhotoSrc encodes spaces, quotes, and accents while keeping commas/ampersands path-safe', (() => {
+  const src = buildTeachingPhotoSrc('"The Jewel Ornament", A & B - avándaro.jpeg');
+  return (
+    src.startsWith('images/map%20of%20teachings/') &&
+    !src.includes(' ') &&
+    !src.includes('"') &&
+    src.includes(',') &&
+    src.includes('&') &&
+    decodeURI(src) === `${TEACHINGS_IMAGE_DIR}/"The Jewel Ornament", A & B - avándaro.jpeg`
+  );
+})());
+check('every local photo in images/map of teachings/ is referenced once and resolves on disk', (() => {
+  const dirPath = path.join(REPO_ROOT, TEACHINGS_IMAGE_DIR);
+  const diskFiles = fs.readdirSync(dirPath).filter((f) => !f.startsWith('.')).sort();
+  const refFiles = TEACHING_LOCATIONS.flatMap((l) => l.events.flatMap((ev) => ev.photos));
+  const refSet = new Set(refFiles);
+  const diskSet = new Set(diskFiles);
+  return (
+    diskFiles.length > 0 &&
+    refFiles.length === refSet.size &&
+    diskFiles.length === refSet.size &&
+    diskFiles.every((f) => refSet.has(f)) &&
+    refFiles.every((f) => diskSet.has(f))
+  );
 })());
 
 console.log(`\n${checks - failures}/${checks} checks passed`);

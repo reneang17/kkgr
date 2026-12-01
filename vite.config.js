@@ -24,6 +24,12 @@ function copyCourseAssets() {
           cpSync(src, dest, { recursive: true });
         }
       }
+
+      const teachingsMapSrc = resolve(__dirname, 'images', 'map of teachings');
+      const teachingsMapDest = resolve(__dirname, 'dist', 'images', 'map of teachings');
+      if (existsSync(teachingsMapSrc)) {
+        cpSync(teachingsMapSrc, teachingsMapDest, { recursive: true });
+      }
     },
   };
 }

@@ -9,6 +9,7 @@
 import '../shared/tailwind-config.js';
 import { SITE_CONFIG, resolveSiteHref } from '../shared/site-config.js';
 import { initSiteChrome, wirePageZoomControl } from '../shared/site-chrome.js';
+import { initTeachingsMap } from './teachings-map.js';
 
 const WHITE_LOGO_URL = new URL('../images/logo-white.png', import.meta.url).href;
 const HEADER_TITLE = 'A Modern Teacher of Ancient Wisdom';
@@ -542,5 +543,6 @@ if (typeof document !== 'undefined') {
   initSiteChrome({ root: '.', currentPage: 'biography.html' });
   initHeroTintFilter();
   initHeroCarousel();
+  initTeachingsMap();
   initTimelineRail();
 }

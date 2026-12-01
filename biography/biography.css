@@ -463,3 +463,683 @@ html {
   background-color: var(--rail-dot-active);
   transform: scale(1.1);
 }
+
+/* ---- Minimalist World Map of Teachings ---- */
+
+.bio-map-toolbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.bio-map-region-btn {
+  background: transparent;
+  border: 0;
+  padding: 6px 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b585b;
+  cursor: pointer;
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.bio-map-region-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--bio-burgundy);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.bio-map-region-btn:hover,
+.bio-map-region-btn:focus-visible {
+  color: var(--bio-burgundy);
+  outline: none;
+}
+
+.bio-map-region-btn:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bio-burgundy) 35%, transparent);
+  border-radius: 3px;
+}
+
+.bio-map-region-btn.is-active {
+  color: var(--bio-burgundy);
+  font-weight: 500;
+}
+
+.bio-map-region-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.bio-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 484;
+  user-select: none;
+}
+
+.bio-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bio-map-country {
+  fill: #e2dcd8;
+  stroke: #f9f4f5;
+  stroke-width: var(--map-border-width, 0.65px);
+  stroke-linejoin: round;
+  transition: fill 180ms ease;
+}
+
+.bio-map-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.bio-map-pin-hit {
+  fill: transparent;
+}
+
+.bio-map-pin-halo {
+  fill: color-mix(in srgb, var(--bio-burgundy) 18%, transparent);
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.bio-map-pin-core {
+  fill: var(--bio-burgundy);
+  stroke: #f9f4f5;
+  stroke-width: 1.15px;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms ease, fill 200ms ease;
+}
+
+.bio-map-pin.is-hovered .bio-map-pin-halo,
+.bio-map-pin:focus-visible .bio-map-pin-halo {
+  opacity: 1;
+  transform: scale(1.65);
+}
+
+.bio-map-pin.is-hovered .bio-map-pin-core,
+.bio-map-pin:focus-visible .bio-map-pin-core {
+  transform: scale(1.25);
+  fill: var(--bio-burgundy-dark);
+}
+
+/* Floating hover tooltip (interactive so users can click either the dot or the card link) */
+.bio-map-tooltip {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  max-width: min(296px, calc(100% - 20px));
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(27, 28, 25, 0.14);
+  pointer-events: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.bio-map-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Invisible hover bridge so moving the cursor from a pin onto the card never drops hover */
+.bio-map-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: -4px;
+  right: -4px;
+  z-index: -1;
+}
+
+.bio-map-tooltip-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--bio-burgundy) 78%, transparent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.bio-map-tooltip-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1b1c19;
+  margin-bottom: 5px;
+}
+
+.bio-map-tooltip-summary {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #463a3c;
+  margin-bottom: 10px;
+}
+
+.bio-map-tooltip-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--bio-burgundy);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--bio-burgundy) 40%, transparent);
+  transition: text-decoration-color 160ms ease, opacity 160ms ease;
+}
+
+.bio-map-tooltip:hover .bio-map-tooltip-action,
+.bio-map-tooltip-action:focus-visible {
+  text-decoration-color: var(--bio-burgundy);
+  outline: none;
+}
+
+/* Quiet caption & collapsible location directory below the map */
+.bio-map-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 4px;
+}
+
+.bio-map-instruction {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #5f4f51;
+}
+
+.bio-map-dir-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bio-burgundy);
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.bio-map-dir-toggle:hover {
+  opacity: 0.78;
+}
+
+.bio-map-dir-toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--bio-burgundy) 45%, transparent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.bio-map-dir-chevron {
+  display: inline-block;
+  font-size: 13px;
+  transition: transform 220ms ease;
+}
+
+.bio-map-dir-toggle.is-open .bio-map-dir-chevron {
+  transform: rotate(180deg);
+}
+
+.bio-map-dir-panel {
+  margin-top: 12px;
+  padding: 28px clamp(20px, 3vw, 36px);
+  background-color: #f2f1ec;
+  border-radius: 4px;
+}
+
+.bio-map-dir-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px 36px;
+}
+
+@media (min-width: 768px) {
+  .bio-map-dir-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bio-map-dir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-map-dir-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.bio-map-dir-btn:hover,
+.bio-map-dir-btn:focus-visible {
+  background-color: color-mix(in srgb, var(--bio-burgundy) 7%, transparent);
+  outline: none;
+}
+
+.bio-map-dir-city {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1b1c19;
+  line-height: 1.25;
+}
+
+.bio-map-dir-btn:hover .bio-map-dir-city {
+  color: var(--bio-burgundy);
+}
+
+.bio-map-dir-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  color: #6b585b;
+  line-height: 1.35;
+}
+
+/* ---- Adaptive Photo Viewer Modal ---- */
+.bio-map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.bio-map-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bio-map-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(22, 16, 18, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.bio-map-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f4f5;
+  color: #1b1c19;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+  transform: translateY(8px);
+  transition: transform 240ms ease;
+}
+
+.bio-map-modal.is-open .bio-map-modal-dialog {
+  transform: translateY(0);
+}
+
+.bio-map-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  flex-shrink: 0;
+}
+
+.bio-map-modal-heading {
+  min-width: 0;
+}
+
+.bio-map-modal-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #1b1c19;
+  margin-top: 4px;
+}
+
+.bio-map-modal-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #463a3c;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bio-map-modal-close-icon {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.bio-map-modal-close:hover,
+.bio-map-modal-close:focus-visible {
+  background-color: color-mix(in srgb, var(--bio-burgundy) 10%, transparent);
+  color: var(--bio-burgundy);
+  outline: none;
+}
+
+.bio-map-modal-events {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 0 24px 14px;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+
+.bio-map-event-tab {
+  flex-shrink: 0;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: #ece9e3;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #4a3d3f;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bio-map-event-tab:hover {
+  background-color: color-mix(in srgb, var(--bio-burgundy) 12%, #ece9e3);
+  color: var(--bio-burgundy);
+}
+
+.bio-map-event-tab.is-active {
+  background-color: var(--bio-burgundy);
+  color: #ffffff;
+}
+
+.bio-map-modal-stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eae7e1;
+  padding: 16px clamp(14px, 4vw, 56px);
+  overflow: hidden;
+}
+
+.bio-map-modal-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Preserves natural aspect ratio for portrait, square, landscape, panoramic, small, and large photos */
+.bio-map-modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: min(54vh, 540px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 8px 28px rgba(27, 28, 25, 0.14);
+}
+
+.bio-map-modal-error {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #6b585b;
+  text-align: center;
+}
+
+.bio-map-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(249, 244, 245, 0.9);
+  border: 0;
+  border-radius: 999px;
+  color: #262321;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27, 28, 25, 0.14);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bio-map-modal-nav--prev {
+  left: 12px;
+}
+
+.bio-map-modal-nav--next {
+  right: 12px;
+}
+
+.bio-map-modal-nav:hover,
+.bio-map-modal-nav:focus-visible {
+  background-color: var(--bio-burgundy);
+  color: #ffffff;
+  outline: none;
+}
+
+.bio-map-modal-footer {
+  padding: 16px 24px 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bio-map-modal-caption-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bio-map-modal-caption-text {
+  min-width: 0;
+}
+
+.bio-map-modal-caption-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a6669;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.bio-map-modal-caption-title {
+  font-family: 'Bitter', serif;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 500;
+  color: var(--bio-burgundy);
+  line-height: 1.35;
+}
+
+.bio-map-modal-caption-title.is-venue-only {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(19px, 1.8vw, 23px);
+  color: #1b1c19;
+}
+
+.bio-map-modal-caption-meta {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #574143;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.bio-map-modal-counter {
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #6b585b;
+  font-variant-numeric: tabular-nums;
+}
+
+.bio-map-modal-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.bio-map-modal-thumb {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 2px;
+  background-color: #eae7e1;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.bio-map-modal-thumb img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 88px;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.bio-map-modal-thumb:hover {
+  opacity: 0.92;
+}
+
+.bio-map-modal-thumb.is-active {
+  opacity: 1;
+  border-color: var(--bio-burgundy);
+}
+
+@media (max-width: 640px) {
+  .bio-map-modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .bio-map-modal-events {
+    padding: 0 16px 12px;
+  }
+
+  .bio-map-modal-footer {
+    padding: 14px 16px 16px;
+  }
+
+  .bio-map-modal-img {
+    max-height: 50vh;
+  }
+
+  .bio-map-footer-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-map-tooltip,
+  .bio-map-modal,
+  .bio-map-modal-dialog,
+  .bio-map-modal-img,
+  .bio-map-pin-halo,
+  .bio-map-pin-core {
+    transition: none;
+  }
+}

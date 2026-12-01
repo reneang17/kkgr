@@ -44,6 +44,10 @@
                 <span aria-hidden="true" class="bio-timeline-dot"></span>
                 <span>Overview</span>
             </a>
+            <a href="#teachings-map" data-timeline-target="teachings-map" class="bio-timeline-item">
+                <span aria-hidden="true" class="bio-timeline-dot"></span>
+                <span>World Map</span>
+            </a>
             <a href="#origins" data-timeline-target="origins" class="bio-timeline-item">
                 <span aria-hidden="true" class="bio-timeline-dot"></span>
                 <span>1950–62</span>
@@ -124,58 +128,81 @@
             </div>
         </section>
 
-        <!-- Prologue & Quiet Chapter Navigation (#F9F4F5 — gallery white with a whisper of header burgundy) -->
+        <!-- Prologue, World Map of Teachings & Quiet Chapter Navigation (#F9F4F5 — gallery white with a whisper of header burgundy) -->
         <section id="biography-prologue" aria-label="Biography introduction" class="bio-section bg-[#F9F4F5]">
-            <div class="bio-reading-container bio-section-stack text-center">
-                <header class="bio-chapter-opener">
-                    <p class="bio-eyebrow">Biography · Born 1950</p>
-                    <h1 class="bio-page-title">
-                        Khenchen Konchog Gyaltshen Rinpoche
-                    </h1>
-                    <p class="bio-section-subtitle max-w-[44ch] mx-auto">
-                        A lama and teacher of the Drikung Kagyu lineage of Tibetan Buddhism
-                    </p>
-                </header>
+            <div class="bio-section-stack">
+                <div class="bio-reading-container bio-section-stack text-center">
+                    <header class="bio-chapter-opener">
+                        <p class="bio-eyebrow">Biography · Born 1950</p>
+                        <h1 class="bio-page-title">
+                            Khenchen Konchog Gyaltshen Rinpoche
+                        </h1>
+                        <p class="bio-section-subtitle max-w-[44ch] mx-auto">
+                            A lama and teacher of the Drikung Kagyu lineage of Tibetan Buddhism
+                        </p>
+                    </header>
 
-                <div class="bio-prose text-left">
-                    <p>
-                        <strong class="font-medium bio-text-burgundy">Khenchen Konchog Gyaltshen Rinpoche</strong>
-                        (b. 1950) is a lama and teacher of the Drikung Kagyu lineage of Tibetan Buddhism. For more than
-                        four decades, he has been a tireless teacher and supporter of the Buddhadharma around the
-                        world—translating core lineage texts into English, publishing books based on his teachings,
-                        helping establish Buddhist centers in the West, and helping foster the monastic study of
-                        foundational texts of the Drikung Kagyu tradition in Asia.
-                    </p>
-                    <p>
-                        Everyone who has met Rinpoche can immediately recognize his utmost adherence to the pure vows of
-                        training and an unwavering compassion for all. In teaching Dharma, he always emphasizes the
-                        importance of letting Dharma penetrate our hearts rather than chasing after so-called “higher”
-                        teachings or practices or engaging in empty ritualism. Rinpoche’s teachings are thoroughly
-                        grounded in the unique view of Kyobpa Jikten Sumgön, founder of Drikung Kagyu. After retiring
-                        from the Tibetan Meditation Center, Rinpoche has maintained a true state of “homelessness,” not
-                        establishing any personal abode anywhere, but going anywhere the Dharma is needed. Khenchen
-                        Rinpoche continues to teach at monasteries in India, Nepal and Tibet and at many centers and
-                        groups in Asia, Europe and the Americas. Recently, Rinpoche has returned to the United States
-                        and is currently residing in Madison, Wisconsin at a Dharma-house established by Drikung Kagyu
-                        Foundation, USA.
-                    </p>
+                    <div class="bio-prose text-left">
+                        <p>
+                            <strong class="font-medium bio-text-burgundy">Khenchen Konchog Gyaltshen Rinpoche</strong>
+                            (b. 1950) is a lama and teacher of the Drikung Kagyu lineage of Tibetan Buddhism. For more than
+                            four decades, he has been a tireless teacher and supporter of the Buddhadharma around the
+                            world—translating core lineage texts into English, publishing books based on his teachings,
+                            helping establish Buddhist centers in the West, and helping foster the monastic study of
+                            foundational texts of the Drikung Kagyu tradition in Asia.
+                        </p>
+                        <p>
+                            Everyone who has met Rinpoche can immediately recognize his utmost adherence to the pure vows of
+                            training and an unwavering compassion for all. In teaching Dharma, he always emphasizes the
+                            importance of letting Dharma penetrate our hearts rather than chasing after so-called “higher”
+                            teachings or practices or engaging in empty ritualism. Rinpoche’s teachings are thoroughly
+                            grounded in the unique view of Kyobpa Jikten Sumgön, founder of Drikung Kagyu. After retiring
+                            from the Tibetan Meditation Center, Rinpoche has maintained a true state of “homelessness,” not
+                            establishing any personal abode anywhere, but going anywhere the Dharma is needed. Khenchen
+                            Rinpoche continues to teach at monasteries in India, Nepal and Tibet and at many centers and
+                            groups in Asia, Europe and the Americas. Recently, Rinpoche has returned to the United States
+                            and is currently residing in Madison, Wisconsin at a Dharma-house established by Drikung Kagyu
+                            Foundation, USA.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive World Map of Teachings -->
+                <div id="teachings-map" aria-labelledby="teachings-map-title"
+                    class="bio-gallery-container bio-section-stack pt-2" style="row-gap: clamp(24px, 3vw, 40px);">
+                    <header class="bio-chapter-opener">
+                        <p class="bio-eyebrow">Map of Teachings</p>
+                        <h2 id="teachings-map-title" class="bio-section-title">
+                            Teachings Around the World
+                        </h2>
+                        <p class="bio-section-subtitle max-w-[48ch]">
+                            Monasteries, Dharma centers, and communities across the Americas, Europe, Asia, and Oceania
+                            where Khenchen Rinpoche has taught.
+                        </p>
+                    </header>
+
+                    <div id="bio-teachings-map-root" class="bio-section-stack"
+                        style="row-gap: clamp(20px, 2.5vw, 32px);">
+                    </div>
                 </div>
 
                 <!-- Quiet Chapter Index -->
-                <nav aria-label="Biography chapters"
-                    class="pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                    <a href="#origins" class="bio-chapter-link">I. Tsari &amp; Exile</a>
-                    <span aria-hidden="true" class="bio-dot-sep">·</span>
-                    <a href="#training" class="bio-chapter-link">II. Study &amp; Teachers</a>
-                    <span aria-hidden="true" class="bio-dot-sep">·</span>
-                    <a href="#retreat" class="bio-chapter-link">III. Three-Year Retreat</a>
-                    <span aria-hidden="true" class="bio-dot-sep">·</span>
-                    <a href="#west" class="bio-chapter-link">IV. East &amp; West</a>
-                    <span aria-hidden="true" class="bio-dot-sep">·</span>
-                    <a href="#today" class="bio-chapter-link">V. Tibet &amp; Today</a>
-                    <span aria-hidden="true" class="bio-dot-sep">·</span>
-                    <a href="#tribute" class="bio-chapter-link">VI. Benefactors &amp; Friends</a>
-                </nav>
+                <div class="bio-reading-container text-center">
+                    <nav aria-label="Biography chapters"
+                        class="pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                        <a href="#origins" class="bio-chapter-link">I. Tsari &amp; Exile</a>
+                        <span aria-hidden="true" class="bio-dot-sep">·</span>
+                        <a href="#training" class="bio-chapter-link">II. Study &amp; Teachers</a>
+                        <span aria-hidden="true" class="bio-dot-sep">·</span>
+                        <a href="#retreat" class="bio-chapter-link">III. Three-Year Retreat</a>
+                        <span aria-hidden="true" class="bio-dot-sep">·</span>
+                        <a href="#west" class="bio-chapter-link">IV. East &amp; West</a>
+                        <span aria-hidden="true" class="bio-dot-sep">·</span>
+                        <a href="#today" class="bio-chapter-link">V. Tibet &amp; Today</a>
+                        <span aria-hidden="true" class="bio-dot-sep">·</span>
+                        <a href="#tribute" class="bio-chapter-link">VI. Benefactors &amp; Friends</a>
+                    </nav>
+                </div>
             </div>
         </section>
 
