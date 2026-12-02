@@ -4,31 +4,33 @@
  *
  * Works like viewing a 4:5 printed PDF page:
  *   - Fixed logical canvas: 800 x 1000 logical px (exact 4:5 aspect ratio)
- *   - Balanced 10% outer margins (80px horizontal, 100px vertical) with comfortable inner padding
- *   - Inner text frame: 560 x 728 logical px, vertically centered, justified Raleway
- *   - Optional title (supports untitled quotes gracefully)
+ *   - Desktop/tablet (>= 640px): floating rounded card (marginX 68px + panelPadX 40px = 584px text width)
+ *   - Small devices (< 640px): full side-to-side translucent band (marginX 0px + panelPadX 64px = 672px text width)
+ *     giving generous left/right margins inside the frosted band while maximizing readability
+ *   - Optional title and author attribution
  *   - Uniform CSS transform scaling via ResizeObserver so line breaks and page
- *     breaks NEVER reflow when the browser window resizes
- *   - When a quote is longer than the available inner height, binary-search
- *     pagination splits it cleanly at word boundaries into multiple pages
+ *     breaks NEVER reflow within a breakpoint, and automatically re-paginate if
+ *     crossing the mobile/desktop breakpoint or toggling accessibility zoom
  */
 
 export const REFLECTION_PAGE = {
   width: 800,
-  height: 1000,       // Strict 4:5 portrait logical canvas
-  marginX: 80,        // 10% horizontal outer margin
-  marginTop: 156,     // Clears the sacred top emblem across all Canva paintings
-  marginBottom: 172,  // Preserves bottom mountain artwork & centers card in the sky
-  panelPadX: 40,      // Horizontal breathing room inside the translucent card
-  panelPadY: 36,      // Vertical breathing room inside the translucent card
+  height: 1000,         // Strict 4:5 portrait logical canvas
+  marginX: 68,          // Desktop horizontal outer margin around the floating card
+  mobileMarginX: 0,     // Small-screen (< 640px) full side-to-side translucent band
+  marginTop: 156,       // Clears the sacred top emblem across all Canva paintings
+  marginBottom: 172,    // Preserves bottom mountain artwork & centers card in the sky
+  panelPadX: 40,        // Desktop horizontal breathing room inside the translucent card
+  mobilePanelPadX: 64,  // Small-screen generous left/right margins inside the full-width band
+  panelPadY: 36,        // Vertical breathing room inside the translucent card
   get panelWidth() {
-    return this.width - this.marginX * 2; // 640 logical px max card width
+    return this.width - this.marginX * 2; // 664 logical px desktop card width
   },
   get panelHeight() {
     return this.height - this.marginTop - this.marginBottom; // 672 logical px max card height
   },
   get innerWidth() {
-    return this.panelWidth - this.panelPadX * 2; // 560 logical px text width
+    return this.panelWidth - this.panelPadX * 2; // 584 logical px desktop text width (672 on mobile)
   },
   get innerHeight() {
     return this.panelHeight - this.panelPadY * 2; // 600 logical px max text height
@@ -224,6 +226,8 @@ export function createQuoteCanvas({
   const AUTHOR_LEAD_AFTER_PHRASE_MS = 340;
   const PAGE_TURN_PHRASE_LEAD_MS = 80;
 
+  let lastMeasureWidth = 0;
+
   function applyScale() {
     if (!frame || !canvas) return;
     // Use clientWidth (unzoomed local layout px) so CSS page zoom scales cleanly without clipping
@@ -231,6 +235,17 @@ export function createQuoteCanvas({
     if (!(width > 0)) return;
     const scale = width / REFLECTION_PAGE.width;
     frame.style.setProperty('--quote-page-scale', String(scale));
+
+    // If crossing the < 640px mobile full-band breakpoint changed the logical text width, re-paginate
+    const mWidth = measureBox ? measureBox.clientWidth : 0;
+    if (mWidth > 0) {
+      if (lastMeasureWidth > 0 && lastMeasureWidth !== mWidth) {
+        lastMeasureWidth = mWidth;
+        repaginate();
+      } else {
+        lastMeasureWidth = mWidth;
+      }
+    }
   }
 
   // Hidden off-flow mirror inside the logical canvas matching title + paragraphs + author 1:1
@@ -350,14 +365,11 @@ export function createQuoteCanvas({
 
   function repaginate() {
     if (!currentText) return;
-    // Re-measure silently after fonts load without replaying the whole animation
+    // Re-measure silently (after web fonts load or accessibility zoom toggles)
+    // and update the visible page + continuation bar without replaying entrance fade
     pages = paginateText(currentText, fitsInCanvas);
     const clamped = Math.min(pageIndex, pages.length - 1);
-    if (clamped !== pageIndex) {
-      showPage(clamped, { animate: false });
-    } else if (typeof onPageChange === 'function') {
-      onPageChange({ pageIndex, pageCount: pages.length });
-    }
+    showPage(clamped, { animate: false });
   }
 
   // Clicking the canvas gently skips to the fully revealed state if the reader wants it immediately
@@ -374,6 +386,12 @@ export function createQuoteCanvas({
     window.addEventListener('resize', applyScale);
   }
   applyScale();
+
+  // Re-scale and re-paginate whenever the header accessibility zoom toggle changes
+  window.addEventListener('kkgr:pagezoom', () => {
+    applyScale();
+    repaginate();
+  });
 
   // Re-measure once web fonts (Bitter + Raleway) finish loading
   if (document.fonts && document.fonts.ready) {

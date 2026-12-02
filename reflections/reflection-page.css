@@ -27,12 +27,55 @@
   /* Backdrop dimming behind white text: 0.85 -> 1.0 */
   --quote-card-border-opacity: 0.22;
   /* Hairline border visibility: 0.0 -> 0.5 */
-  --quote-line-height: 1.52;
+  --quote-margin-x: 68px;
+  /* Outer horizontal margin around the floating card on >= 640px */
+  --quote-pad-x: 40px;
+  /* Inner horizontal breathing room inside the translucent card */
+  --quote-line-height: 1.50;
   /* Vertical spacing between quote lines: 1.35 (tight) -> 1.75 (airy) */
-  --quote-font-size: 27px;
+  --quote-title-size: 23px;
+  /* Heading font size inside the 800x1000 logical canvas */
+  --quote-font-size: 29px;
   /* Body font size for single-paragraph quotes */
-  --quote-font-size-multi: 22px;
+  --quote-font-size-multi: 23.5px;
   /* Body font size for multi-paragraph quotes */
+  --quote-author-size: 19.5px;
+  /* Author attribution font size inside the canvas */
+}
+
+/* Accessibility "Increase page size" mode (#page-zoom-toggle):
+   Enlarges typography inside the fixed 800x1000 logical canvas while
+   quote-canvas.js automatically re-paginates if a longer quote needs 2 pages. */
+html[data-page-zoom="large"] {
+  --quote-title-size: 26px;
+  --quote-font-size: 33px;
+  --quote-font-size-multi: 27px;
+  --quote-author-size: 21.5px;
+  --quote-line-height: 1.46;
+}
+
+/* Small devices (< 640px):
+   The translucent inner frame goes full side-to-side (--quote-margin-x: 0px)
+   with generous left/right inner margins (--quote-pad-x: 64px -> 672px text width)
+   and larger mobile-friendly typography. */
+@media (max-width: 639px) {
+  :root {
+    --quote-margin-x: 0px;
+    --quote-pad-x: 64px;
+    --quote-title-size: 25px;
+    --quote-font-size: 32px;
+    --quote-font-size-multi: 26px;
+    --quote-author-size: 21px;
+    --quote-line-height: 1.48;
+  }
+
+  html[data-page-zoom="large"] {
+    --quote-title-size: 28px;
+    --quote-font-size: 38px;
+    --quote-font-size-multi: 31px;
+    --quote-author-size: 23px;
+    --quote-line-height: 1.44;
+  }
 }
 
 /* ==========================================================================
@@ -84,6 +127,12 @@
     border-right: 0;
     border-radius: 0;
   }
+
+  .quote-page-body {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
 }
 
 .quote-page-canvas {
@@ -92,7 +141,7 @@
   left: 50%;
   width: 800px;
   height: 1000px;
-  padding: 156px 80px 172px 80px;
+  padding: 156px var(--quote-margin-x, 68px) 172px var(--quote-margin-x, 68px);
   box-sizing: border-box;
   transform: translate(-50%, -50%) scale(var(--quote-page-scale));
   transform-origin: center center;
@@ -113,7 +162,7 @@
   z-index: 1;
   width: 100%;
   max-height: 672px;
-  padding: 36px 40px;
+  padding: 36px var(--quote-pad-x, 40px);
   box-sizing: border-box;
   border-radius: 14px;
   background: rgba(var(--quote-card-rgb), var(--quote-card-opacity));
@@ -136,7 +185,7 @@
   margin: 0 0 22px 0;
   font-family: 'Bitter', serif;
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--quote-title-size, 22px);
   line-height: 1.35;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -179,7 +228,7 @@
   font-family: 'Bitter', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 19px;
+  font-size: var(--quote-author-size, 19px);
   line-height: 1.4;
   letter-spacing: 0.02em;
   text-align: right;
@@ -194,8 +243,8 @@
 .quote-page-measure {
   position: absolute;
   top: 192px;
-  left: 120px;
-  width: 560px;
+  left: calc(var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px));
+  width: calc(800px - 2 * (var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px)));
   visibility: hidden;
   pointer-events: none;
   z-index: -1;
@@ -329,7 +378,7 @@
 }
 
 .quote-page-frame[data-backdrop="monastery-sky"] .quote-page-canvas {
-  padding: 156px 120px 244px 120px;
+  padding: 156px calc(var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px)) 244px calc(var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px));
   background-image: url('../images/reflections/reflection-canvas-monastery.png');
   background-position: center bottom;
 }

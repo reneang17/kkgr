@@ -242,6 +242,9 @@ function readSavedZoomIndex() {
 
 function applyPageZoom(zoomValue) {
   const root = document.documentElement;
+  const isLarge = zoomValue > 1;
+  root.dataset.pageZoom = isLarge ? 'large' : 'normal';
+
   const supportsZoom =
     typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('zoom', '1.15');
 
@@ -251,7 +254,8 @@ function applyPageZoom(zoomValue) {
     root.style.fontSize = zoomValue === 1 ? '' : `${Math.round(zoomValue * 100)}%`;
   }
 
-  // Notify layout controllers (1:1 quote canvas, 16:9 course slide stage)
+  // Notify layout controllers (4:5 quote canvas, 16:9 course slide stage)
+  window.dispatchEvent(new CustomEvent('kkgr:pagezoom', { detail: { zoom: zoomValue, isLarge } }));
   window.dispatchEvent(new Event('resize'));
 }
 

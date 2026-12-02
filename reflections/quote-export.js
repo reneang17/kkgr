@@ -161,10 +161,14 @@ export async function renderQuoteCanvasBlob({
 
   const width = REFLECTION_PAGE.width; // 800
   const height = REFLECTION_PAGE.height; // 1000
-  const innerWidth = REFLECTION_PAGE.innerWidth; // 560
   const canvasStyles = canvasEl
     ? window.getComputedStyle(canvasEl)
     : window.getComputedStyle(document.documentElement);
+
+  const marginX = readRootFloat(canvasStyles, '--quote-margin-x', REFLECTION_PAGE.marginX);
+  const panelPadX = readRootFloat(canvasStyles, '--quote-pad-x', REFLECTION_PAGE.panelPadX);
+  const cardW = width - marginX * 2;
+  const innerWidth = cardW - panelPadX * 2;
 
   const isMonastery = backdropStyle === 'monastery' || backdropId === 'monastery-sky';
   const isDarkFrameless = backdropStyle === 'dark-frameless';
@@ -190,10 +194,10 @@ export async function renderQuoteCanvasBlob({
   const authorColor =
     canvasStyles.getPropertyValue('--quote-author-color').trim() ||
     (isLightInk ? '#285e51' : 'rgba(255, 255, 255, 0.92)');
-  const lineHeightRatio = readRootFloat(canvasStyles, '--quote-line-height', 1.52);
+  const lineHeightRatio = readRootFloat(canvasStyles, '--quote-line-height', 1.50);
   const bodyFontSize = isMultiParagraph
-    ? readRootFloat(canvasStyles, '--quote-font-size-multi', 22)
-    : readRootFloat(canvasStyles, '--quote-font-size', 27);
+    ? readRootFloat(canvasStyles, '--quote-font-size-multi', 23.5)
+    : readRootFloat(canvasStyles, '--quote-font-size', 29);
 
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(width * EXPORT_SCALE);
@@ -223,7 +227,7 @@ export async function renderQuoteCanvasBlob({
 
   // 2. Measure title + body paragraphs using exact logical geometry
   const cleanTitle = String(title || '').trim().toUpperCase();
-  const titleFontSize = 22;
+  const titleFontSize = readRootFloat(canvasStyles, '--quote-title-size', 23);
   const titleLineH = titleFontSize * 1.35;
   const titleLetterSpacing = titleFontSize * 0.05;
   const titleBottomGap = 22;
@@ -249,7 +253,7 @@ export async function renderQuoteCanvasBlob({
   }, 0);
 
   const cleanAuthor = String(author || '').trim();
-  const authorFontSize = 19;
+  const authorFontSize = readRootFloat(canvasStyles, '--quote-author-size', 19.5);
   const authorLineH = authorFontSize * 1.4;
   const authorLetterSpacing = authorFontSize * 0.02;
   const authorTopGap = 26;
@@ -258,15 +262,16 @@ export async function renderQuoteCanvasBlob({
   const totalContentH = titleBlockH + bodyBlockH + authorBlockH;
 
   // Vertical centering zone matches CSS padding
-  const textX = REFLECTION_PAGE.marginX + REFLECTION_PAGE.panelPadX; // 120
+  const textX = marginX + panelPadX;
   const zoneTop = REFLECTION_PAGE.marginTop; // 156
   const zoneBottom = isMonastery ? height - 244 : height - REFLECTION_PAGE.marginBottom;
   const zoneH = zoneBottom - zoneTop;
 
-  // 3. Draw optional translucent sky-tinted frame
+  // 3. Draw optional translucent sky-tinted frame (floating rounded card on >= 640px, full-width band on < 640px)
   if (hasFrame) {
-    const cardW = REFLECTION_PAGE.panelWidth; // 640
-    const cardX = REFLECTION_PAGE.marginX; // 80
+    const cardX = marginX;
+    const isFullWidthBand = marginX <= 0;
+    const cardRadius = isFullWidthBand ? 0 : 14;
     const cardH = Math.min(REFLECTION_PAGE.panelHeight, totalContentH + REFLECTION_PAGE.panelPadY * 2);
     const cardY = zoneTop + (zoneH - cardH) / 2;
 
@@ -275,14 +280,14 @@ export async function renderQuoteCanvasBlob({
     ctx.shadowColor = isFramedLight ? 'rgba(48, 38, 26, 0.09)' : 'rgba(24, 28, 30, 0.14)';
     ctx.shadowBlur = isFramedLight ? 32 : 34;
     ctx.shadowOffsetY = 12;
-    traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
+    traceRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
     ctx.fillStyle = `rgba(${cardRgb}, ${cardOpacity})`;
     ctx.fill();
     ctx.restore();
 
     // Clipped frosted backdrop + sky-tinted veil
     ctx.save();
-    traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
+    traceRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
     ctx.clip();
     if (bgImg) {
       ctx.filter = `blur(${cardBlur}px) brightness(${cardBrightness})`;
@@ -293,12 +298,21 @@ export async function renderQuoteCanvasBlob({
     ctx.fillRect(cardX, cardY, cardW, cardH);
     ctx.restore();
 
-    // Subtle hairline border
+    // Subtle hairline border (top & bottom only when spanning full side-to-side width)
     ctx.save();
-    traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
     ctx.strokeStyle = `rgba(${cardBorderRgb}, ${cardBorderOpacity})`;
     ctx.lineWidth = 1;
-    ctx.stroke();
+    if (isFullWidthBand) {
+      ctx.beginPath();
+      ctx.moveTo(0, cardY + 0.5);
+      ctx.lineTo(width, cardY + 0.5);
+      ctx.moveTo(0, cardY + cardH - 0.5);
+      ctx.lineTo(width, cardY + cardH - 0.5);
+      ctx.stroke();
+    } else {
+      traceRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
