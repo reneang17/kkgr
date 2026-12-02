@@ -30,7 +30,7 @@
         <!-- Editorial Hero Banner (Monastic Forest Green matching Landing Page Card 4: Reflect) -->
         <section class="relative bg-[#285E51] text-white overflow-hidden">
             <img alt="" aria-hidden="true"
-                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[320px] md:h-[400px] w-auto opacity-[0.14]"
+                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[84%] w-auto object-contain opacity-[0.14]"
                 src="images/syllable-padme.png" />
             <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-12">
                 <!-- Breadcrumb -->
@@ -59,8 +59,16 @@
             </div>
         </section>
 
+        <!-- Full-Height Contemplative Photograph (No Text Overlay) -->
+        <section aria-label="Contemplative photograph" class="reflection-hero-photo">
+            <img src="images/reflections/jochen-van-wylick-ZguvM_Ey81w-unsplash.jpg"
+                alt="Colorful flags flying in the air" class="reflection-hero-photo-img" decoding="async"
+                fetchpriority="high" />
+        </section>
+
         <!-- Featured Daily Reflection — Pure 1:1 Square Page (PDF Viewer Style) -->
-        <section aria-label="Featured Daily Reflection" class="py-10 sm:py-12 md:py-16 bg-[#ECE9E1] border-b border-[#DDD7C8]">
+        <section aria-label="Featured Daily Reflection"
+            class="py-10 sm:py-12 md:py-16 bg-[#ECE9E1] border-b border-[#DDD7C8]">
             <div class="max-w-[660px] mx-auto px-0 sm:px-6">
                 <!-- Centered Section Introduction Above Today's Reflection -->
                 <p
@@ -138,8 +146,9 @@
                             Inhale gently — welcome clarity and compassion…
                         </p>
                         <div class="h-1.5 w-full rounded-full bg-[#285E51]/15 overflow-hidden">
-                            <div id="contemplation-bar" class="h-full bg-[#285E51] transition-all duration-1000 ease-linear"
-                                style="width: 0%;"></div>
+                            <div id="contemplation-bar"
+                                class="h-full bg-[#285E51] transition-all duration-1000 ease-linear" style="width: 0%;">
+                            </div>
                         </div>
                     </div>
 
@@ -147,7 +156,8 @@
                     <div class="mt-4 pt-4 border-t border-[#DDD7C8] grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" id="reflection-random"
                             class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#D4CBB8] bg-[#F7F1E5] hover:bg-[#EFE7D6] hover:border-[#285E51]/50 text-[#1A2744] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#F7F1E5] disabled:hover:border-[#D4CBB8]">
-                            <span class="material-symbols-outlined text-[19px] text-[#285E51]" aria-hidden="true">shuffle</span>
+                            <span class="material-symbols-outlined text-[19px] text-[#285E51]"
+                                aria-hidden="true">shuffle</span>
                             <span id="reflection-random-label">Choose Another</span>
                         </button>
 
@@ -168,7 +178,8 @@
                                 <option value="guru-devotion">Guru Devotion</option>
                                 <option value="buddha-qualities">Buddha Qualities</option>
                             </select>
-                            <span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#285E51]"
+                            <span
+                                class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#285E51]"
                                 aria-hidden="true">expand_more</span>
                         </div>
                     </div>
@@ -187,7 +198,8 @@
                                 </h3>
                                 <p id="featured-prompt"
                                     class="font-poppins font-normal text-[14px] leading-relaxed text-[#574143]">
-                                    Choose one line of Dharma you have already heard and look for one quiet moment today to
+                                    Choose one line of Dharma you have already heard and look for one quiet moment today
+                                    to
                                     put it directly into action.
                                 </p>
                             </div>
@@ -258,6 +270,23 @@
                 </div>
             </div>
         </section>
+
+        <!-- Subtle Photo Attribution -->
+        <div aria-label="Photo credit" class="bg-surface border-t border-[#E5DEC9]/70 py-4">
+            <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop text-center">
+                <p class="font-poppins text-[12px] text-[#6B645C]">
+                    Photo by
+                    <a href="https://unsplash.com/@jochenvw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+                        target="_blank" rel="noopener noreferrer"
+                        class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Jochen
+                        van Wylick</a>
+                    on
+                    <a href="https://unsplash.com/photos/a-group-of-colorful-flags-flying-in-the-air-ZguvM_Ey81w?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+                        target="_blank" rel="noopener noreferrer"
+                        class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Unsplash</a>
+                </p>
+            </div>
+        </div>
     </main>
 
     <!-- Shared Footer (rendered by shared/site-chrome.js) -->

@@ -35,6 +35,29 @@
   /* Body font size for multi-paragraph quotes */
 }
 
+/* ==========================================================================
+   FULL-HEIGHT CONTEMPLATIVE PHOTOGRAPH BELOW THE HERO HEADER
+   Fills the visible screen height below the sticky 80px site header,
+   edge-to-edge, with no text overlay.
+   ========================================================================== */
+.reflection-hero-photo {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 80px);
+  height: calc(100svh - 80px);
+  min-height: 360px;
+  overflow: hidden;
+  background-color: #285e51;
+}
+
+.reflection-hero-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
 .quote-page-frame {
   --quote-page-scale: 1;
   position: relative;
