@@ -2,12 +2,13 @@
  * reflections/reflections.js
  * Entry module for daily-reflection.html:
  *   - Applies shared Tailwind theme tokens & renders shared header/footer
- *   - Displays Today's Reflection on a pure 1:1 square canvas with a randomly
+ *   - Displays Today's Reflection on a pure 4:5 portrait canvas with a randomly
  *     selected artwork backdrop and calm title-then-phrase reveal
- *   - Provides a once-only "Choose Randomly" button paired with a category
- *     selector so visitors can draw one themed reflection without over-consuming
+ *   - Displays photo attribution whenever an Unsplash backdrop is active
+ *   - Provides a "Choose Another" button paired with a category
+ *     selector so visitors can draw up to 3 themed reflections without over-consuming
  *   - Automatically reveals a page-switching menu ONLY when a quote spans 2+ pages
- *   - Copies the quote together with its rendered square canvas image
+ *   - Copies the quote together with its rendered 4:5 canvas image
  *   - Provides a 1-minute Pause & Reflect contemplation timer
  *   - Treasury of Reflections grid is intentionally disabled/hidden for now
  */
@@ -15,13 +16,14 @@
 import '../shared/tailwind-config.js';
 import { initSiteChrome } from '../shared/site-chrome.js';
 import {
+  DEFAULT_REFLECTION_AUTHOR,
   REFLECTION_THEMES,
   REFLECTIONS,
   getDailyReflectionIndex,
   pickRandomBackground,
   pickRandomReflectionIndex,
 } from './reflections-data.js';
-import { createSquareQuoteCanvas } from './quote-canvas.js';
+import { createQuoteCanvas } from './quote-canvas.js';
 import { renderQuoteCanvasBlob, copyQuoteWithCanvas } from './quote-export.js';
 
 const dailyIndex = getDailyReflectionIndex(new Date(), REFLECTIONS.length);
@@ -37,11 +39,15 @@ let timerRemaining = CONTEMPLATION_SECONDS;
 
 // DOM references
 const titleEl = document.getElementById('featured-title');
+const authorEl = document.getElementById('featured-author');
 const promptEl = document.getElementById('featured-prompt');
 const sourceWrapEl = document.getElementById('featured-source-wrap');
 const sourceEl = document.getElementById('featured-source');
+const photoCreditWrapEl = document.getElementById('featured-photo-credit-wrap');
+const photoCreditAuthorEl = document.getElementById('featured-photo-credit-author');
+const photoCreditViaEl = document.getElementById('featured-photo-credit-via');
 
-// 1:1 Square Page Canvas & Continuation Page Menu
+// 4:5 Portrait Page Canvas & Continuation Page Menu
 const cardStageEl = document.getElementById('featured-card-stage');
 const quoteCanvasEl = document.getElementById('quote-page-canvas');
 const quoteCardEl = document.getElementById('quote-page-body');
@@ -130,12 +136,13 @@ function updateQuotePageMenu({ pageIndex, pageCount }) {
 
 const quoteCanvas =
   cardStageEl && quoteCanvasEl && quoteParagraphsEl
-    ? createSquareQuoteCanvas({
+    ? createQuoteCanvas({
       frame: cardStageEl,
       canvas: quoteCanvasEl,
       body: quoteParagraphsEl,
       cardEl: quoteCardEl,
       titleEl,
+      authorEl,
       onPageChange: updateQuotePageMenu,
     })
     : null;
@@ -204,19 +211,44 @@ function renderFeatured(index, { updateUrl = false } = {}) {
   activeBackdrop = pickRandomBackground(activeBackdrop?.id || null);
   if (cardStageEl) {
     cardStageEl.dataset.backdrop = activeBackdrop.id;
+    cardStageEl.dataset.backdropStyle = activeBackdrop.style || 'framed';
     cardStageEl.dataset.theme = item.theme || '';
   }
+
+  if (photoCreditWrapEl) {
+    const credit = activeBackdrop?.credit || null;
+    const hasCredit = Boolean(credit && credit.author);
+    if (hasCredit) {
+      if (photoCreditAuthorEl) photoCreditAuthorEl.textContent = credit.author;
+      if (photoCreditViaEl) {
+        photoCreditViaEl.textContent = credit.via || 'Unsplash';
+        if (credit.viaUrl) photoCreditViaEl.href = credit.viaUrl;
+      }
+    }
+    photoCreditWrapEl.hidden = !hasCredit;
+    photoCreditWrapEl.classList.toggle('hidden', !hasCredit);
+  }
+
+  const authorName = item.author === '' ? '' : (item.author || DEFAULT_REFLECTION_AUTHOR);
+  const authorLine = authorName ? `— ${authorName}` : '';
 
   if (quoteCanvas) {
     quoteCanvas.setQuote(item.quote, {
       title: item.title || '',
+      author: authorLine,
       hasFrame: activeBackdrop.hasFrame,
       resetPage: true,
       animate: true,
     });
-  } else if (titleEl) {
-    titleEl.textContent = item.title || '';
-    titleEl.hidden = !item.title;
+  } else {
+    if (titleEl) {
+      titleEl.textContent = item.title || '';
+      titleEl.hidden = !item.title;
+    }
+    if (authorEl) {
+      authorEl.textContent = authorLine;
+      authorEl.hidden = !authorLine;
+    }
   }
 
   if (promptEl) {
@@ -247,10 +279,13 @@ async function copyActiveReflection() {
   const item = REFLECTIONS[activeIndex];
   if (!item || !copyBtn) return;
 
+  const authorName = item.author === '' ? '' : (item.author || DEFAULT_REFLECTION_AUTHOR);
+  const authorLine = authorName ? `— ${authorName}` : '';
   const cleanSource = String(item.sourceTitle || '').trim();
-  const plainText = cleanSource
-    ? `${item.quote}\n\nSource: ${cleanSource}`
-    : item.quote;
+  const plainTextParts = [item.quote];
+  if (authorLine) plainTextParts.push(authorLine);
+  if (cleanSource) plainTextParts.push(`Source: ${cleanSource}`);
+  const plainText = plainTextParts.join('\n\n');
 
   copyBtn.disabled = true;
   if (copyLabelEl) copyLabelEl.textContent = 'Preparing…';
@@ -262,8 +297,10 @@ async function copyActiveReflection() {
     const imageBlob = await renderQuoteCanvasBlob({
       canvasEl: quoteCanvasEl,
       backdropId: activeBackdrop?.id || 'mist-mountains',
+      backdropStyle: activeBackdrop?.style || 'framed',
       hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
       title: item.title || '',
+      author: authorLine,
       paragraphs,
       isMultiParagraph,
     });

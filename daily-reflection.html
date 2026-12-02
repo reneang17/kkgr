@@ -66,7 +66,7 @@
                 fetchpriority="high" />
         </section>
 
-        <!-- Featured Daily Reflection — Pure 1:1 Square Page (PDF Viewer Style) -->
+        <!-- Featured Daily Reflection — Pure 4:5 Portrait Page (PDF Viewer Style) -->
         <section aria-label="Featured Daily Reflection"
             class="py-10 sm:py-12 md:py-16 bg-[#ECE9E1] border-b border-[#DDD7C8]">
             <div class="max-w-[660px] mx-auto px-0 sm:px-6">
@@ -77,7 +77,7 @@
                     contemplate a single point, and carry it gently into your practice.
                 </p>
 
-                <!-- Pure 1:1 Square Page Canvas (Full-bleed width on narrow screens) -->
+                <!-- Pure 4:5 Portrait Page Canvas (Full-bleed width on narrow screens) -->
                 <article id="featured-card-stage" class="quote-page-frame" aria-label="Reflection quote page">
                     <div id="quote-page-canvas" class="quote-page-canvas">
                         <div id="quote-page-body" class="quote-page-body">
@@ -88,6 +88,7 @@
                                     teachings.
                                 </p>
                             </div>
+                            <p id="featured-author" class="quote-page-author">— Khenchen Konchog Gyaltshen Rinpoché</p>
                         </div>
                     </div>
                 </article>
@@ -117,10 +118,21 @@
                         </button>
                     </nav>
 
-                    <!-- Source Line Below the Square Page (hidden automatically if a reflection has no source) -->
+                    <!-- Source Line Below the Portrait Page (hidden automatically if a reflection has no source) -->
                     <p id="featured-source-wrap" class="mt-4 px-1 font-poppins text-[13px] text-[#6B645C]">
                         <span class="font-medium text-[#1A2744]">Source:</span>
                         <span id="featured-source">The Jewel Ornament of Liberation · Introduction Part 1</span>
+                    </p>
+
+                    <!-- Dynamic Canvas Photo Credit (shown automatically when an Unsplash backdrop is active) -->
+                    <p id="featured-photo-credit-wrap" hidden class="hidden mt-1 px-1 font-poppins text-[12px] text-[#6B645C]">
+                        Photo by
+                        <span id="featured-photo-credit-author" class="font-medium text-[#574143]"></span>
+                        on
+                        <a id="featured-photo-credit-via"
+                            href="https://unsplash.com/?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+                            target="_blank" rel="noopener noreferrer"
+                            class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Unsplash</a>
                     </p>
 
                     <!-- Row 1: Primary Actions for This Reflection (Balanced 2-up Hero Button Grid) -->
@@ -272,16 +284,25 @@
         </section>
 
         <!-- Subtle Photo Attribution -->
-        <div aria-label="Photo credit" class="bg-surface border-t border-[#E5DEC9]/70 py-4">
+        <div aria-label="Photo credits" class="bg-surface border-t border-[#E5DEC9]/70 py-4">
             <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop text-center">
-                <p class="font-poppins text-[12px] text-[#6B645C]">
-                    Photo by
+                <p class="font-poppins text-[12px] text-[#6B645C] leading-relaxed">
+                    Header photo by
                     <a href="https://unsplash.com/@jochenvw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
                         target="_blank" rel="noopener noreferrer"
                         class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Jochen
                         van Wylick</a>
                     on
                     <a href="https://unsplash.com/photos/a-group-of-colorful-flags-flying-in-the-air-ZguvM_Ey81w?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+                        target="_blank" rel="noopener noreferrer"
+                        class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Unsplash</a>
+                    <span aria-hidden="true" class="mx-1.5 text-[#6B645C]/50">·</span>
+                    Reflection canvas photos by
+                    <span class="font-medium text-[#574143]">Niranjan _ Photographs</span>
+                    and
+                    <span class="font-medium text-[#574143]">Wasis Riyan</span>
+                    on
+                    <a href="https://unsplash.com/?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
                         target="_blank" rel="noopener noreferrer"
                         class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Unsplash</a>
                 </p>

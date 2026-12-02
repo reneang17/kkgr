@@ -22,7 +22,7 @@ import {
   pickRandomReflectionIndex,
 } from '../../reflections/reflections-data.js';
 import {
-  SQUARE_PAGE,
+  REFLECTION_PAGE,
   hasMultipleParagraphs,
   tokenizeQuote,
   paginateText,
@@ -110,12 +110,28 @@ check('getDailyReflectionIndex is deterministic and stays in bounds', (() => {
   const d2 = getDailyReflectionIndex(new Date(2026, 10, 24), REFLECTIONS.length);
   return d1 === d2 && d1 >= 0 && d1 < REFLECTIONS.length;
 })());
-check('CANVAS_BACKGROUNDS defines >= 3 unique backdrops with boolean hasFrame', (() => {
+check('CANVAS_BACKGROUNDS defines 8 unique 4:5 backdrops with existing images and excludes header hero photo', (() => {
   const ids = new Set(CANVAS_BACKGROUNDS.map((bg) => bg.id));
+  const niranjan = CANVAS_BACKGROUNDS.find((bg) => bg.id === 'contemplative-niranjan');
+  const wasis = CANVAS_BACKGROUNDS.find((bg) => bg.id === 'contemplative-wasis-riyan');
+  const framedIds = ['mist-mountains', 'starry-night', 'teal-peaks', 'golden-peaks', 'cave-sky'];
   return (
-    CANVAS_BACKGROUNDS.length >= 3 &&
-    ids.size === CANVAS_BACKGROUNDS.length &&
-    CANVAS_BACKGROUNDS.every((bg) => typeof bg.hasFrame === 'boolean')
+    CANVAS_BACKGROUNDS.length === 8 &&
+    ids.size === 8 &&
+    CANVAS_BACKGROUNDS.every((bg) =>
+      typeof bg.hasFrame === 'boolean' &&
+      typeof bg.style === 'string' &&
+      typeof bg.image === 'string' &&
+      !bg.image.includes('jochen-van-wylick') &&
+      fs.existsSync(path.join(REPO_ROOT, bg.image))
+    ) &&
+    framedIds.every((id) => CANVAS_BACKGROUNDS.find((bg) => bg.id === id)?.hasFrame === true) &&
+    niranjan?.style === 'dark-frameless' &&
+    niranjan?.hasFrame === false &&
+    niranjan?.credit?.author === 'Niranjan _ Photographs' &&
+    wasis?.style === 'dark-frameless' &&
+    wasis?.hasFrame === false &&
+    wasis?.credit?.author === 'Wasis Riyan'
   );
 })());
 check('pickRandomBackground returns a valid backdrop and avoids immediate repeats', (() => {
@@ -139,13 +155,17 @@ check('pickRandomReflectionIndex respects selected category and handles empty ca
   );
 })());
 
-/* ---- 1:1 square quote canvas & pagination ---- */
-check('SQUARE_PAGE keeps equal four-sided margins and positive inner text box',
-  SQUARE_PAGE.size === 800 &&
-  SQUARE_PAGE.panelSize === SQUARE_PAGE.size - 2 * SQUARE_PAGE.margin &&
-  SQUARE_PAGE.innerWidth === SQUARE_PAGE.panelSize - 2 * SQUARE_PAGE.panelPadX &&
-  SQUARE_PAGE.innerHeight === SQUARE_PAGE.panelSize - 2 * SQUARE_PAGE.panelPadY &&
-  SQUARE_PAGE.innerWidth > 0 && SQUARE_PAGE.innerHeight > 0);
+/* ---- 4:5 portrait quote canvas & pagination ---- */
+check('REFLECTION_PAGE keeps exact 4:5 ratio, emblem-safe margins, and positive inner text box',
+  REFLECTION_PAGE.width === 800 &&
+  REFLECTION_PAGE.height === 1000 &&
+  REFLECTION_PAGE.width * 5 === REFLECTION_PAGE.height * 4 &&
+  REFLECTION_PAGE.marginTop >= 150 &&
+  REFLECTION_PAGE.panelWidth === REFLECTION_PAGE.width - 2 * REFLECTION_PAGE.marginX &&
+  REFLECTION_PAGE.panelHeight === REFLECTION_PAGE.height - REFLECTION_PAGE.marginTop - REFLECTION_PAGE.marginBottom &&
+  REFLECTION_PAGE.innerWidth === REFLECTION_PAGE.panelWidth - 2 * REFLECTION_PAGE.panelPadX &&
+  REFLECTION_PAGE.innerHeight === REFLECTION_PAGE.panelHeight - 2 * REFLECTION_PAGE.panelPadY &&
+  REFLECTION_PAGE.innerWidth > 0 && REFLECTION_PAGE.innerHeight > 0);
 check('tokenizeQuote preserves paragraph breaks', (() => {
   const toks = tokenizeQuote('First paragraph.\n\nSecond paragraph.');
   return toks.length === 4 && toks[0].newParagraph === false && toks[2].newParagraph === true;

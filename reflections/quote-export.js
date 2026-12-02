@@ -1,14 +1,14 @@
 /**
  * reflections/quote-export.js
- * Renders the currently visible 1:1 Daily Reflection square canvas (background artwork,
+ * Renders the currently visible 4:5 Daily Reflection portrait canvas (background artwork,
  * optional translucent frame, uppercase Bitter title, and justified Raleway quote)
  * to a crisp high-resolution PNG Blob and copies it to the clipboard (with plain-text
  * and download fallbacks when clipboard image APIs are unavailable).
  */
 
-import { SQUARE_PAGE } from './quote-canvas.js';
+import { REFLECTION_PAGE } from './quote-canvas.js';
 
-const EXPORT_SCALE = 1.5; // 800 * 1.5 = 1200 x 1200 px crisp PNG
+const EXPORT_SCALE = 1.5; // 800x1000 * 1.5 = 1200 x 1500 px crisp 4:5 PNG
 
 /**
  * Extracts a clean URL from a CSS `background-image` computed value.
@@ -132,13 +132,15 @@ function readRootFloat(styles, prop, fallback) {
 }
 
 /**
- * Renders the current square quote canvas into a high-resolution PNG Blob.
+ * Renders the current 4:5 portrait quote canvas into a high-resolution PNG Blob.
  *
  * @param {Object} opts
  * @param {HTMLElement} opts.canvasEl         - `#quote-page-canvas` element (used to read active background URL)
- * @param {string} opts.backdropId            - Active backdrop ID (`mist-mountains`, `luminous-bokeh`, `monastery-sky`)
+ * @param {string} opts.backdropId            - Active backdrop ID
+ * @param {string} [opts.backdropStyle='framed'] - Backdrop preset style (`framed`, `dark-frameless`, `monastery`)
  * @param {boolean} opts.hasFrame             - Whether this backdrop draws the translucent stone-gray frame
  * @param {string} [opts.title='']            - Optional reflection title
+ * @param {string} [opts.author='']           - Optional author signature shown below the quote
  * @param {string[]} opts.paragraphs          - Paragraphs currently visible on this page
  * @param {boolean} opts.isMultiParagraph     - Whether the full quote has multiple paragraphs
  * @returns {Promise<Blob>}
@@ -146,8 +148,10 @@ function readRootFloat(styles, prop, fallback) {
 export async function renderQuoteCanvasBlob({
   canvasEl,
   backdropId = 'mist-mountains',
+  backdropStyle = 'framed',
   hasFrame = true,
   title = '',
+  author = '',
   paragraphs = [],
   isMultiParagraph = false,
 }) {
@@ -155,47 +159,66 @@ export async function renderQuoteCanvasBlob({
     await document.fonts.ready;
   }
 
-  const size = SQUARE_PAGE.size; // 800
-  const innerWidth = SQUARE_PAGE.innerWidth; // 560
-  const rootStyles = window.getComputedStyle(document.documentElement);
+  const width = REFLECTION_PAGE.width; // 800
+  const height = REFLECTION_PAGE.height; // 1000
+  const innerWidth = REFLECTION_PAGE.innerWidth; // 560
+  const canvasStyles = canvasEl
+    ? window.getComputedStyle(canvasEl)
+    : window.getComputedStyle(document.documentElement);
 
-  const cardRgb = rootStyles.getPropertyValue('--quote-card-rgb').trim() || '98, 96, 94';
-  const cardOpacity = readRootFloat(rootStyles, '--quote-card-opacity', 0.6);
-  const cardBlur = readRootFloat(rootStyles, '--quote-card-blur', 1);
-  const cardBrightness = readRootFloat(rootStyles, '--quote-card-brightness', 0.94);
-  const cardBorderOpacity = readRootFloat(rootStyles, '--quote-card-border-opacity', 0.22);
-  const lineHeightRatio = readRootFloat(rootStyles, '--quote-line-height', 1.52);
+  const isMonastery = backdropStyle === 'monastery' || backdropId === 'monastery-sky';
+  const isDarkFrameless = backdropStyle === 'dark-frameless';
+  const isFramedLight = backdropStyle === 'framed-light';
+  const isLightInk = isMonastery || isFramedLight;
+
+  const bgFallback =
+    canvasStyles.getPropertyValue('--quote-bg-fallback').trim() ||
+    (isMonastery ? '#faf2ec' : isDarkFrameless ? '#0d161b' : '#a19e9c');
+  const cardRgb = canvasStyles.getPropertyValue('--quote-card-rgb').trim() || '98, 96, 94';
+  const cardOpacity = readRootFloat(canvasStyles, '--quote-card-opacity', 0.6);
+  const cardBlur = readRootFloat(canvasStyles, '--quote-card-blur', 1);
+  const cardBrightness = readRootFloat(canvasStyles, '--quote-card-brightness', 0.94);
+  const cardBorderRgb =
+    canvasStyles.getPropertyValue('--quote-card-border-rgb').trim() || '255, 255, 255';
+  const cardBorderOpacity = readRootFloat(canvasStyles, '--quote-card-border-opacity', 0.22);
+  const titleColor =
+    canvasStyles.getPropertyValue('--quote-title-color').trim() ||
+    (isLightInk ? '#285e51' : '#ffffff');
+  const bodyColor =
+    canvasStyles.getPropertyValue('--quote-body-color').trim() ||
+    (isLightInk ? '#1f2421' : '#ffffff');
+  const authorColor =
+    canvasStyles.getPropertyValue('--quote-author-color').trim() ||
+    (isLightInk ? '#285e51' : 'rgba(255, 255, 255, 0.92)');
+  const lineHeightRatio = readRootFloat(canvasStyles, '--quote-line-height', 1.52);
   const bodyFontSize = isMultiParagraph
-    ? readRootFloat(rootStyles, '--quote-font-size-multi', 22)
-    : readRootFloat(rootStyles, '--quote-font-size', 24);
-
-  const isMonastery = backdropId === 'monastery-sky';
-  const isBokeh = backdropId === 'luminous-bokeh';
+    ? readRootFloat(canvasStyles, '--quote-font-size-multi', 22)
+    : readRootFloat(canvasStyles, '--quote-font-size', 27);
 
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(size * EXPORT_SCALE);
-  canvas.height = Math.round(size * EXPORT_SCALE);
+  canvas.width = Math.round(width * EXPORT_SCALE);
+  canvas.height = Math.round(height * EXPORT_SCALE);
   const ctx = canvas.getContext('2d');
   ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
 
   // 1. Background color + artwork
-  ctx.fillStyle = isMonastery ? '#faf2ec' : isBokeh ? '#0d161b' : '#a19e9c';
-  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = bgFallback;
+  ctx.fillRect(0, 0, width, height);
 
   const bgUrl = extractBackgroundUrl(canvasEl);
   let bgImg = null;
   if (bgUrl) {
     try {
       bgImg = await loadImage(bgUrl);
-      drawCoverImage(ctx, bgImg, size, size, isMonastery ? 'bottom' : 'center');
+      drawCoverImage(ctx, bgImg, width, height, isMonastery ? 'bottom' : 'center');
     } catch {
       bgImg = null;
     }
   }
 
-  if (isBokeh) {
+  if (isDarkFrameless) {
     ctx.fillStyle = 'rgba(8, 14, 18, 0.24)';
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, 0, width, height);
   }
 
   // 2. Measure title + body paragraphs using exact logical geometry
@@ -224,38 +247,46 @@ export async function renderQuoteCanvasBlob({
   const bodyBlockH = wrappedParagraphs.reduce((sum, lines, idx) => {
     return sum + lines.length * bodyLineH + (idx > 0 ? paragraphGap : 0);
   }, 0);
-  const totalContentH = titleBlockH + bodyBlockH;
+
+  const cleanAuthor = String(author || '').trim();
+  const authorFontSize = 19;
+  const authorLineH = authorFontSize * 1.4;
+  const authorLetterSpacing = authorFontSize * 0.02;
+  const authorTopGap = 26;
+  const authorBlockH = cleanAuthor ? authorTopGap + authorLineH : 0;
+
+  const totalContentH = titleBlockH + bodyBlockH + authorBlockH;
 
   // Vertical centering zone matches CSS padding
-  const textX = 120; // (800 - 560) / 2
-  const zoneTop = isMonastery ? 48 : SQUARE_PAGE.margin;
-  const zoneBottom = isMonastery ? size - 184 : size - SQUARE_PAGE.margin;
+  const textX = REFLECTION_PAGE.marginX + REFLECTION_PAGE.panelPadX; // 120
+  const zoneTop = REFLECTION_PAGE.marginTop; // 156
+  const zoneBottom = isMonastery ? height - 244 : height - REFLECTION_PAGE.marginBottom;
   const zoneH = zoneBottom - zoneTop;
 
-  // 3. Draw optional translucent stone-gray frame (mist-mountains)
+  // 3. Draw optional translucent sky-tinted frame
   if (hasFrame) {
-    const cardW = SQUARE_PAGE.panelSize; // 640
-    const cardX = SQUARE_PAGE.margin; // 80
-    const cardH = Math.min(SQUARE_PAGE.panelSize, totalContentH + SQUARE_PAGE.panelPadY * 2);
+    const cardW = REFLECTION_PAGE.panelWidth; // 640
+    const cardX = REFLECTION_PAGE.marginX; // 80
+    const cardH = Math.min(REFLECTION_PAGE.panelHeight, totalContentH + REFLECTION_PAGE.panelPadY * 2);
     const cardY = zoneTop + (zoneH - cardH) / 2;
 
     // Soft outer card drop shadow
     ctx.save();
-    ctx.shadowColor = 'rgba(24, 28, 30, 0.14)';
-    ctx.shadowBlur = 34;
+    ctx.shadowColor = isFramedLight ? 'rgba(48, 38, 26, 0.09)' : 'rgba(24, 28, 30, 0.14)';
+    ctx.shadowBlur = isFramedLight ? 32 : 34;
     ctx.shadowOffsetY = 12;
     traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
     ctx.fillStyle = `rgba(${cardRgb}, ${cardOpacity})`;
     ctx.fill();
     ctx.restore();
 
-    // Clipped frosted backdrop + stone-gray veil
+    // Clipped frosted backdrop + sky-tinted veil
     ctx.save();
     traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
     ctx.clip();
     if (bgImg) {
       ctx.filter = `blur(${cardBlur}px) brightness(${cardBrightness})`;
-      drawCoverImage(ctx, bgImg, size, size, 'center');
+      drawCoverImage(ctx, bgImg, width, height, 'center');
       ctx.filter = 'none';
     }
     ctx.fillStyle = `rgba(${cardRgb}, ${cardOpacity})`;
@@ -265,22 +296,22 @@ export async function renderQuoteCanvasBlob({
     // Subtle hairline border
     ctx.save();
     traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 14);
-    ctx.strokeStyle = `rgba(255, 255, 255, ${cardBorderOpacity})`;
+    ctx.strokeStyle = `rgba(${cardBorderRgb}, ${cardBorderOpacity})`;
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.restore();
   }
 
-  // 4. Render title & justified quote paragraphs
+  // 4. Render title, justified quote paragraphs & author signature
   let cursorY = zoneTop + (zoneH - totalContentH) / 2;
   ctx.textBaseline = 'middle';
 
   const applyTextShadow = () => {
-    if (isMonastery) {
+    if (isLightInk) {
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
-    } else if (isBokeh) {
+    } else if (isDarkFrameless) {
       ctx.shadowColor = 'rgba(5, 10, 14, 0.78)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 2;
@@ -294,7 +325,7 @@ export async function renderQuoteCanvasBlob({
   if (titleLines.length) {
     ctx.save();
     ctx.font = `500 ${titleFontSize}px "Bitter", Georgia, serif`;
-    ctx.fillStyle = isMonastery ? '#285e51' : '#ffffff';
+    ctx.fillStyle = titleColor;
     applyTextShadow();
 
     titleLines.forEach((words) => {
@@ -311,7 +342,7 @@ export async function renderQuoteCanvasBlob({
   if (wrappedParagraphs.length) {
     ctx.save();
     ctx.font = `400 ${bodyFontSize}px "Raleway", sans-serif`;
-    ctx.fillStyle = isMonastery ? '#1f2421' : '#ffffff';
+    ctx.fillStyle = bodyColor;
     applyTextShadow();
 
     const normalSpaceW = ctx.measureText(' ').width + bodyLetterSpacing;
@@ -340,6 +371,19 @@ export async function renderQuoteCanvasBlob({
       });
     });
 
+    ctx.restore();
+  }
+
+  if (cleanAuthor) {
+    cursorY += authorTopGap;
+    ctx.save();
+    ctx.font = `italic 400 ${authorFontSize}px "Bitter", Georgia, serif`;
+    ctx.fillStyle = authorColor;
+    applyTextShadow();
+
+    const authorW = measureTrackedWidth(ctx, cleanAuthor, authorLetterSpacing);
+    const authorX = textX + innerWidth - authorW;
+    drawTrackedText(ctx, cleanAuthor, authorX, cursorY + authorLineH / 2, authorLetterSpacing);
     ctx.restore();
   }
 

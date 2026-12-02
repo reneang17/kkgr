@@ -8,10 +8,81 @@
  * links (?r=<id>) update automatically.
  */
 
+export const DEFAULT_REFLECTION_AUTHOR = 'Khenchen Konchog Gyaltshen Rinpoché';
+
 export const CANVAS_BACKGROUNDS = [
-  { id: 'mist-mountains', label: 'Misty Peaks', hasFrame: true },
-  { id: 'luminous-bokeh', label: 'Luminous Night', hasFrame: false },
-  { id: 'monastery-sky', label: 'Mountain Monastery', hasFrame: false },
+  {
+    id: 'mist-mountains',
+    label: 'Misty Peaks',
+    style: 'framed',
+    hasFrame: true,
+    image: 'images/reflections/reflection-canvas-mist.png',
+    credit: null,
+  },
+  {
+    id: 'starry-night',
+    label: 'Starry Night Peaks',
+    style: 'framed',
+    hasFrame: true,
+    image: 'images/reflections/reflection-canvas-starry-night.jpg',
+    credit: null,
+  },
+  {
+    id: 'teal-peaks',
+    label: 'Ivory Sky & Teal Peaks',
+    style: 'framed-light',
+    hasFrame: true,
+    image: 'images/reflections/reflection-canvas-teal-peaks.jpg',
+    credit: null,
+  },
+  {
+    id: 'golden-peaks',
+    label: 'Golden Mist Peaks',
+    style: 'framed-light',
+    hasFrame: true,
+    image: 'images/reflections/reflection-canvas-golden-peaks.jpg',
+    credit: null,
+  },
+  {
+    id: 'cave-sky',
+    label: 'Meditation Cave Vista',
+    style: 'framed',
+    hasFrame: true,
+    image: 'images/reflections/reflection-canvas-cave-sky.jpg',
+    credit: null,
+  },
+  {
+    id: 'monastery-sky',
+    label: 'Mountain Monastery',
+    style: 'monastery',
+    hasFrame: false,
+    image: 'images/reflections/reflection-canvas-monastery.png',
+    credit: null,
+  },
+  {
+    id: 'contemplative-niranjan',
+    label: 'Contemplative Horizon I',
+    style: 'dark-frameless',
+    hasFrame: false,
+    image: 'images/reflections/reflection-canvas-niranjan.jpg',
+    credit: {
+      author: 'Niranjan _ Photographs',
+      via: 'Unsplash',
+      viaUrl: 'https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText',
+    },
+  },
+  {
+    id: 'contemplative-wasis-riyan',
+    label: 'Contemplative Horizon II',
+    style: 'dark-frameless',
+    hasFrame: false,
+    image: 'images/reflections/reflection-canvas-wasis-riyan.jpg',
+    credit: {
+      author: 'Wasis Riyan',
+      via: 'Unsplash',
+      viaUrl: 'https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText',
+    },
+  },
 ];
 
 /**
@@ -20,7 +91,7 @@ export const CANVAS_BACKGROUNDS = [
  *
  * @param {string|null} [previousId=null]
  * @param {() => number} [randomFn=Math.random]
- * @returns {{ id: string, label: string, hasFrame: boolean }}
+ * @returns {{ id: string, label: string, style: string, hasFrame: boolean, image: string, credit: { author: string, via: string, viaUrl: string } | null }}
  */
 export function pickRandomBackground(previousId = null, randomFn = Math.random) {
   const pool =

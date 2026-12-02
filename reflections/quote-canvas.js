@@ -1,11 +1,11 @@
 /**
  * reflections/quote-canvas.js
- * Deterministic 1:1 square page layout & automatic multi-page paginator.
+ * Deterministic 4:5 portrait page layout & automatic multi-page paginator.
  *
- * Works like viewing a square printed PDF page:
- *   - Fixed logical canvas: 800 x 800 logical px
- *   - Balanced four-sided margins (80px = 10% per side) with comfortable inner padding
- *   - Inner text frame: 560 x 568 logical px, vertically centered, justified Raleway
+ * Works like viewing a 4:5 printed PDF page:
+ *   - Fixed logical canvas: 800 x 1000 logical px (exact 4:5 aspect ratio)
+ *   - Balanced 10% outer margins (80px horizontal, 100px vertical) with comfortable inner padding
+ *   - Inner text frame: 560 x 728 logical px, vertically centered, justified Raleway
  *   - Optional title (supports untitled quotes gracefully)
  *   - Uniform CSS transform scaling via ResizeObserver so line breaks and page
  *     breaks NEVER reflow when the browser window resizes
@@ -13,19 +13,25 @@
  *     pagination splits it cleanly at word boundaries into multiple pages
  */
 
-export const SQUARE_PAGE = {
-  size: 800,
-  margin: 80,       // Balanced outer margin on all four sides (10% each side)
-  panelPadX: 40,    // Horizontal breathing room inside the translucent card
-  panelPadY: 36,    // Vertical breathing room inside the translucent card
-  get panelSize() {
-    return this.size - this.margin * 2; // 640 x 640 max card footprint
+export const REFLECTION_PAGE = {
+  width: 800,
+  height: 1000,       // Strict 4:5 portrait logical canvas
+  marginX: 80,        // 10% horizontal outer margin
+  marginTop: 156,     // Clears the sacred top emblem across all Canva paintings
+  marginBottom: 172,  // Preserves bottom mountain artwork & centers card in the sky
+  panelPadX: 40,      // Horizontal breathing room inside the translucent card
+  panelPadY: 36,      // Vertical breathing room inside the translucent card
+  get panelWidth() {
+    return this.width - this.marginX * 2; // 640 logical px max card width
+  },
+  get panelHeight() {
+    return this.height - this.marginTop - this.marginBottom; // 672 logical px max card height
   },
   get innerWidth() {
-    return this.panelSize - this.panelPadX * 2; // 560 logical px text width
+    return this.panelWidth - this.panelPadX * 2; // 560 logical px text width
   },
   get innerHeight() {
-    return this.panelSize - this.panelPadY * 2; // 568 logical px max text height
+    return this.panelHeight - this.panelPadY * 2; // 600 logical px max text height
   },
 };
 
@@ -172,31 +178,34 @@ export function renderParagraphs(container, paragraphs) {
 }
 
 /**
- * Creates a live 1:1 square quote page controller that:
- *   1. Keeps the 800x800 logical canvas uniformly scaled to fit `frame`
+ * Creates a live 4:5 portrait quote page controller that:
+ *   1. Keeps the 800x1000 logical canvas uniformly scaled to fit `frame`
  *   2. Measures exact rendered height of (optional title + quote paragraphs)
  *      inside the inner text box
  *   3. Splits any overflowing quote into pages and reveals the frame (if any),
  *      title first (if present), and then the whole phrase smoothly together
  *
  * @param {Object} refs
- * @param {HTMLElement} refs.frame     - Outer responsive 1:1 aspect-ratio box
- * @param {HTMLElement} refs.canvas    - Logical 800x800 scaled sheet
+ * @param {HTMLElement} refs.frame     - Outer responsive 4:5 aspect-ratio box
+ * @param {HTMLElement} refs.canvas    - Logical 800x1000 scaled sheet
  * @param {HTMLElement} refs.body      - Container receiving rendered quote paragraphs
- * @param {HTMLElement} [refs.cardEl]  - Enclosing `.quote-page-body` frame container
- * @param {HTMLElement} [refs.titleEl] - Optional heading element inside the card
+ * @param {HTMLElement} [refs.cardEl]   - Enclosing `.quote-page-body` frame container
+ * @param {HTMLElement} [refs.titleEl]  - Optional heading element inside the card
+ * @param {HTMLElement} [refs.authorEl] - Optional author attribution element inside the card
  * @param {(state: { pageIndex: number, pageCount: number }) => void} [refs.onPageChange]
  */
-export function createSquareQuoteCanvas({
+export function createQuoteCanvas({
   frame,
   canvas,
   body,
   cardEl = null,
   titleEl = null,
+  authorEl = null,
   onPageChange,
 }) {
   let currentTitle = '';
   let currentText = '';
+  let currentAuthor = '';
   let currentHasFrame = true;
   let pages = [['']];
   let pageIndex = 0;
@@ -205,12 +214,14 @@ export function createSquareQuoteCanvas({
   //   1) Translucent frame fades in (when hasFrame is true)
   //   2) Title fades in first (when the quote has a title)
   //   3) Whole phrase fades in second
+  //   4) Author signature fades in gently after the phrase
   const FRAME_FADE_MS = 520;
   const TITLE_LEAD_WITH_FRAME_MS = 380;
   const TITLE_LEAD_NO_FRAME_MS = 100;
   const PHRASE_LEAD_AFTER_TITLE_MS = 560;
   const PHRASE_LEAD_NO_TITLE_WITH_FRAME_MS = 420;
   const PHRASE_LEAD_NO_TITLE_NO_FRAME_MS = 120;
+  const AUTHOR_LEAD_AFTER_PHRASE_MS = 340;
   const PAGE_TURN_PHRASE_LEAD_MS = 80;
 
   function applyScale() {
@@ -218,11 +229,11 @@ export function createSquareQuoteCanvas({
     // Use clientWidth (unzoomed local layout px) so CSS page zoom scales cleanly without clipping
     const width = frame.clientWidth || frame.getBoundingClientRect().width;
     if (!(width > 0)) return;
-    const scale = width / SQUARE_PAGE.size;
+    const scale = width / REFLECTION_PAGE.width;
     frame.style.setProperty('--quote-page-scale', String(scale));
   }
 
-  // Hidden off-flow mirror inside the logical canvas matching title + paragraphs 1:1
+  // Hidden off-flow mirror inside the logical canvas matching title + paragraphs + author 1:1
   const measureBox = document.createElement('div');
   measureBox.className = 'quote-page-measure';
   measureBox.setAttribute('aria-hidden', 'true');
@@ -231,26 +242,32 @@ export function createSquareQuoteCanvas({
   measureTitle.className = 'quote-page-title';
   const measureParagraphs = document.createElement('div');
   measureParagraphs.className = 'quote-page-paragraphs';
+  const measureAuthor = document.createElement('p');
+  measureAuthor.className = 'quote-page-author';
 
-  measureBox.append(measureTitle, measureParagraphs);
+  measureBox.append(measureTitle, measureParagraphs, measureAuthor);
   canvas.appendChild(measureBox);
 
-  function fitsInSquare(paragraphs) {
+  function fitsInCanvas(paragraphs) {
     const hasTitle = Boolean(currentTitle);
+    const hasAuthor = Boolean(currentAuthor);
     measureTitle.textContent = currentTitle;
     measureTitle.hidden = !hasTitle;
     renderParagraphs(measureParagraphs, paragraphs);
-    // scrollHeight is untransformed logical px on the 800x800 canvas
-    return measureBox.scrollHeight <= SQUARE_PAGE.innerHeight + 1;
+    measureAuthor.textContent = currentAuthor;
+    measureAuthor.hidden = !hasAuthor;
+    // scrollHeight is untransformed logical px on the 800x1000 canvas
+    return measureBox.scrollHeight <= REFLECTION_PAGE.innerHeight + 1;
   }
 
-  function applyRevealAnimation({ animateFrame, animateTitle, animatePhrase }) {
+  function applyRevealAnimation({ animateFrame, animateTitle, animatePhrase, animateAuthor }) {
     if (!cardEl) return;
-    cardEl.classList.remove('is-revealed', 'animate-frame', 'animate-title', 'animate-phrase');
+    cardEl.classList.remove('is-revealed', 'animate-frame', 'animate-title', 'animate-phrase', 'animate-author');
     // Force reflow so CSS keyframe animations restart cleanly on each change
     void cardEl.offsetWidth;
 
     const hasTitle = Boolean(currentTitle);
+    const hasAuthor = Boolean(currentAuthor);
     const titleDelay = animateFrame ? TITLE_LEAD_WITH_FRAME_MS : TITLE_LEAD_NO_FRAME_MS;
 
     let phraseDelay = PAGE_TURN_PHRASE_LEAD_MS;
@@ -262,18 +279,23 @@ export function createSquareQuoteCanvas({
       phraseDelay = PHRASE_LEAD_NO_TITLE_NO_FRAME_MS;
     }
 
+    const authorDelay = phraseDelay + AUTHOR_LEAD_AFTER_PHRASE_MS;
+
     cardEl.style.setProperty('--frame-fade-ms', `${FRAME_FADE_MS}ms`);
     cardEl.style.setProperty('--title-delay', `${titleDelay}ms`);
     cardEl.style.setProperty('--phrase-delay', `${phraseDelay}ms`);
+    cardEl.style.setProperty('--author-delay', `${authorDelay}ms`);
 
     if (animateFrame) cardEl.classList.add('animate-frame');
     if (animateTitle && hasTitle) cardEl.classList.add('animate-title');
     if (animatePhrase) cardEl.classList.add('animate-phrase');
+    if (animateAuthor && hasAuthor) cardEl.classList.add('animate-author');
   }
 
   function showPage(index, { animate = true, animateFrame = false, animateTitle = false } = {}) {
     pageIndex = Math.max(0, Math.min(pages.length - 1, index));
     const hasTitle = Boolean(currentTitle);
+    const hasAuthor = Boolean(currentAuthor);
 
     if (titleEl) {
       titleEl.textContent = currentTitle;
@@ -282,14 +304,20 @@ export function createSquareQuoteCanvas({
 
     renderParagraphs(body, pages[pageIndex] || ['']);
 
+    if (authorEl) {
+      authorEl.textContent = currentAuthor;
+      authorEl.hidden = !hasAuthor;
+    }
+
     if (animate) {
       applyRevealAnimation({
         animateFrame,
         animateTitle,
         animatePhrase: true,
+        animateAuthor: animateTitle,
       });
     } else if (cardEl) {
-      cardEl.classList.remove('animate-frame', 'animate-title', 'animate-phrase');
+      cardEl.classList.remove('animate-frame', 'animate-title', 'animate-phrase', 'animate-author');
       cardEl.classList.add('is-revealed');
     }
 
@@ -300,17 +328,18 @@ export function createSquareQuoteCanvas({
 
   function setQuote(
     text,
-    { title = currentTitle, hasFrame = currentHasFrame, resetPage = true, animate = true } = {}
+    { title = currentTitle, author = currentAuthor, hasFrame = currentHasFrame, resetPage = true, animate = true } = {}
   ) {
     currentTitle = String(title || '').trim();
     currentText = String(text || '').trim();
+    currentAuthor = String(author || '').trim();
     currentHasFrame = Boolean(hasFrame);
 
     const isMultiParagraph = hasMultipleParagraphs(currentText);
     measureParagraphs.classList.toggle('is-multi-paragraph', isMultiParagraph);
     body.classList.toggle('is-multi-paragraph', isMultiParagraph);
 
-    pages = paginateText(currentText, fitsInSquare);
+    pages = paginateText(currentText, fitsInCanvas);
     const targetPage = resetPage ? 0 : Math.min(pageIndex, pages.length - 1);
     showPage(targetPage, {
       animate,
@@ -322,7 +351,7 @@ export function createSquareQuoteCanvas({
   function repaginate() {
     if (!currentText) return;
     // Re-measure silently after fonts load without replaying the whole animation
-    pages = paginateText(currentText, fitsInSquare);
+    pages = paginateText(currentText, fitsInCanvas);
     const clamped = Math.min(pageIndex, pages.length - 1);
     if (clamped !== pageIndex) {
       showPage(clamped, { animate: false });
