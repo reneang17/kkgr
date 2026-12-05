@@ -52,6 +52,7 @@ function initScrollReveal() {
  * @param {string} [opts.dotSelector]
  * @param {Element|null} [opts.pauseContainer]
  * @param {boolean} [opts.togglePointerAuto=false]
+ * @param {boolean} [opts.autoStart=true]
  */
 function initCrossfadeCarousel({
   slideSelector,
@@ -60,9 +61,10 @@ function initCrossfadeCarousel({
   dotSelector = null,
   pauseContainer = null,
   togglePointerAuto = false,
+  autoStart = true,
 }) {
   const slides = Array.from(document.querySelectorAll(slideSelector));
-  if (!slides.length) return;
+  if (!slides.length) return null;
 
   const dots = dotSelector ? Array.from(document.querySelectorAll(dotSelector)) : [];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -132,7 +134,14 @@ function initCrossfadeCarousel({
 
   applyMotionPreference();
   showSlide(0);
-  start();
+  if (autoStart) start();
+
+  return {
+    showSlide,
+    getCurrentIndex: () => currentIndex,
+    start,
+    stop,
+  };
 }
 
 /**
@@ -220,13 +229,131 @@ function initPosterLightbox() {
 initSiteChrome();
 initScrollReveal();
 
-initCrossfadeCarousel({
-  slideSelector: '[data-hero-slide]',
-  dotSelector: '[data-hero-dot]',
+/* ============================================================================
+ * HERO SECTION CAROUSELS & TEMPORARY VERSION COMPARISON (Current vs. Previous)
+ *
+ * CLEANUP GUIDE (once you choose which hero version to keep):
+ *   If keeping CURRENT hero:
+ *     1. Remove [HERO-COMPARE] and [HERO-VARIANT: PREVIOUS] from index.html.
+ *     2. Replace the hero setup below with a single initCrossfadeCarousel({
+ *          slideSelector: '[data-hero-slide]',
+ *          dotSelector: '[data-hero-dot]',
+ *          intervalMs: 5500,
+ *          durationClass: 'duration-700',
+ *          togglePointerAuto: true,
+ *        });
+ *     3. Keep initHeroSymmetricalOffset().
+ *     4. Delete initHeroVersionComparison().
+ *
+ *   If keeping PREVIOUS (pre-merge) hero:
+ *     1. Remove [HERO-COMPARE] and [HERO-VARIANT: CURRENT] from index.html,
+ *        and remove the "hidden" class on [data-hero-variant="previous"].
+ *     2. Replace the hero setup below with a single initCrossfadeCarousel({
+ *          slideSelector: '[data-hero-slide]',
+ *          dotSelector: '[data-hero-dot]',
+ *          intervalMs: 5500,
+ *          durationClass: 'duration-700',
+ *          togglePointerAuto: true,
+ *        });
+ *     3. Delete initHeroSymmetricalOffset() and initHeroVersionComparison().
+ * ============================================================================ */
+const currentHeroCarousel = initCrossfadeCarousel({
+  slideSelector: '[data-hero-variant="current"] [data-hero-slide]',
+  dotSelector: '[data-hero-variant="current"] [data-hero-dot]',
   intervalMs: 5500,
   durationClass: 'duration-700',
   togglePointerAuto: true,
+  autoStart: true,
 });
+
+const previousHeroCarousel = initCrossfadeCarousel({
+  slideSelector: '[data-hero-variant="previous"] [data-hero-slide]',
+  dotSelector: '[data-hero-variant="previous"] [data-hero-dot]',
+  intervalMs: 5500,
+  durationClass: 'duration-700',
+  togglePointerAuto: true,
+  autoStart: false,
+});
+
+function initHeroSymmetricalOffset() {
+  const section = document.querySelector('[data-hero-section]');
+  const textBlock = document.querySelector('[data-hero-text-block]');
+  const slideGroup = document.querySelector('[data-hero-slide-group]');
+  const slide1Img = document.querySelector('[data-hero-variant="current"] [data-hero-slide="0"] img');
+  if (!section || !textBlock || !slideGroup || !slide1Img) return null;
+
+  function applyOffset() {
+    slideGroup.style.transform = '';
+    if (window.innerWidth < 768) return;
+
+    const sectionRect = section.getBoundingClientRect();
+    const textRect = textBlock.getBoundingClientRect();
+    const slide1Rect = slide1Img.getBoundingClientRect();
+    if (!slide1Rect.width) return;
+
+    const leftMargin = textRect.left - sectionRect.left;
+    const rightMargin = sectionRect.right - slide1Rect.right;
+    const shiftX = rightMargin - leftMargin;
+
+    slideGroup.style.transform = `translateX(${shiftX}px)`;
+  }
+
+  if (slide1Img.complete) {
+    applyOffset();
+  } else {
+    slide1Img.addEventListener('load', applyOffset, { once: true });
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(() => applyOffset());
+    observer.observe(section);
+  } else {
+    window.addEventListener('resize', applyOffset);
+  }
+
+  return { applyOffset };
+}
+
+const heroSymmetricalOffset = initHeroSymmetricalOffset();
+
+function initHeroVersionComparison() {
+  const toggleBtn = document.querySelector('[data-hero-version-toggle]');
+  const toggleLabel = document.querySelector('[data-hero-toggle-label]');
+  const currentVariant = document.querySelector('[data-hero-variant="current"]');
+  const previousVariant = document.querySelector('[data-hero-variant="previous"]');
+  if (!toggleBtn || !currentVariant || !previousVariant) return;
+
+  let showingPrevious = false;
+
+  toggleBtn.addEventListener('click', () => {
+    showingPrevious = !showingPrevious;
+
+    const outgoingCarousel = showingPrevious ? currentHeroCarousel : previousHeroCarousel;
+    const incomingCarousel = showingPrevious ? previousHeroCarousel : currentHeroCarousel;
+    const activeSlideIndex = outgoingCarousel ? outgoingCarousel.getCurrentIndex() : 0;
+
+    outgoingCarousel?.stop();
+
+    currentVariant.classList.toggle('hidden', showingPrevious);
+    previousVariant.classList.toggle('hidden', !showingPrevious);
+
+    toggleBtn.setAttribute('aria-pressed', String(showingPrevious));
+    if (toggleLabel) {
+      toggleLabel.textContent = showingPrevious ? 'Hero: Previous' : 'Hero: Current';
+    }
+
+    if (incomingCarousel) {
+      incomingCarousel.showSlide(activeSlideIndex);
+      incomingCarousel.start();
+    }
+
+    if (!showingPrevious && heroSymmetricalOffset) {
+      window.requestAnimationFrame(() => heroSymmetricalOffset.applyOffset());
+    }
+  });
+}
+
+initHeroVersionComparison();
 
 const studyCarouselContainer = document.querySelector('[data-study-quote-carousel]');
 initCrossfadeCarousel({
