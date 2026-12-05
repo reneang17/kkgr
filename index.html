@@ -30,7 +30,8 @@
             <button type="button" data-hero-version-toggle aria-pressed="false"
                 aria-label="Switch between current and previous hero section"
                 class="absolute top-4 left-4 sm:top-5 sm:left-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#032A6E]/80 hover:bg-[#032A6E] text-white border border-[#F7C343]/60 hover:border-[#F7C343] backdrop-blur-sm px-3.5 py-1.5 font-label-md text-[13px] sm:text-[14px] shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]">
-                <span class="material-symbols-outlined text-[17px] leading-none text-[#F7C343]" aria-hidden="true">swap_horiz</span>
+                <span class="material-symbols-outlined text-[17px] leading-none text-[#F7C343]"
+                    aria-hidden="true">swap_horiz</span>
                 <span data-hero-toggle-label>Hero: Current</span>
                 <span class="text-[#F7C343] text-[12px] font-medium">Switch</span>
             </button>
@@ -57,7 +58,7 @@
                  --hum-mobile-top         : vertical position of HUM behind text on mobile in px (negative values move it higher up)
                  --hum-mobile-size        : height of HUM on mobile (<md) -->
             <div data-hero-variant="current" data-hero-section class="relative"
-                style="--shakyamuni-size: 1100px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 11.5%; --hero-mobile-top: 100px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px;">
+                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --hero-mobile-top: 150px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px;">
                 <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
                 <img alt="" aria-hidden="true"
                     class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))]"
@@ -133,11 +134,14 @@
                         <!-- Accessible Controls for Manually Switching Photographs -->
                         <div role="group" aria-label="Hero photograph selector"
                             class="absolute bottom-5 right-4 max-md:bottom-auto max-md:top-4 max-md:right-5 z-20 flex items-center gap-2 bg-[#032A6E]/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3" aria-current="true"
+                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3"
+                                aria-current="true"
                                 class="w-2 h-2 rounded-full bg-white/90 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3" aria-current="false"
+                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3"
+                                aria-current="false"
                                 class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3" aria-current="false"
+                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3"
+                                aria-current="false"
                                 class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
                         </div>
                     </div>
@@ -227,11 +231,14 @@
                         <!-- Accessible Controls for Manually Switching Photographs -->
                         <div role="group" aria-label="Hero photograph selector"
                             class="absolute bottom-5 right-4 max-md:bottom-auto max-md:top-4 max-md:right-5 z-20 flex items-center gap-2 bg-[#032A6E]/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3" aria-current="true"
+                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3"
+                                aria-current="true"
                                 class="w-2 h-2 rounded-full bg-white/90 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3" aria-current="false"
+                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3"
+                                aria-current="false"
                                 class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3" aria-current="false"
+                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3"
+                                aria-current="false"
                                 class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
                         </div>
                     </div>
