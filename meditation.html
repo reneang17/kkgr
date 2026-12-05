@@ -29,9 +29,13 @@
     <main class="flex-1">
         <!-- Editorial Hero Banner (Monastic Saffron matching Landing Page Card 5: Meditate) -->
         <section class="relative bg-[#FAB75F] text-[#2A1700] overflow-hidden">
-            <img alt="" aria-hidden="true"
-                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[310px] md:h-[390px] w-auto opacity-[0.13]"
-                src="images/syllable-hum.png" />
+            <!-- HUM watermark: aligned to the same content container (and side padding) as the text -->
+            <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0">
+                <div
+                    class="h-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop flex items-center justify-end">
+                    <img alt="" class="h-[85%] max-h-[390px] w-auto opacity-[0.13]" src="images/syllable-hum.png" />
+                </div>
+            </div>
             <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-12">
                 <!-- Breadcrumb -->
                 <nav aria-label="Breadcrumb"

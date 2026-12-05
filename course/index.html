@@ -35,7 +35,7 @@
         <!-- Editorial Course Hero Banner (Monastic Burgundy matching Landing Page Card 3) -->
         <section class="relative bg-[#7C0F2E] text-white overflow-hidden">
             <img alt="" aria-hidden="true"
-                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[340px] md:h-[420px] w-auto opacity-[0.10]"
+                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[85%] max-h-[420px] w-auto opacity-[0.10]"
                 src="../images/syllable-ni.png" />
             <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
                 <!-- Breadcrumb -->
@@ -71,8 +71,8 @@
                 <div
                     class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-8 gap-y-3 font-label-md text-xs tracking-wider uppercase text-white/85">
                     <span class="inline-flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">play_circle</span>
-                        <span><strong id="teaching-count" class="text-white">7</strong> Video Teachings</span>
+                        <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">toc</span>
+                        <span>Clickable Video Index</span>
                     </span>
                     <span class="inline-flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px] text-[#F7C343]" aria-hidden="true">auto_awesome</span>
@@ -88,6 +88,14 @@
                     </span>
                 </div>
             </div>
+        </section>
+
+        <!-- Gampopa Banner Image (full width, directly below the red course banner) -->
+        <section aria-label="Gampopa meditating in the mountains" class="bg-[#EFE3CC]">
+            <img alt="Painting of Gampopa seated in meditation on a mountaintop among misty peaks"
+                class="block w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[2/1] lg:aspect-auto lg:h-auto lg:max-h-[560px] object-cover object-[50%_40%]"
+                src="../images/jewel-ornament-of-liberation/gampopa-in-mountains.png" width="1983" height="793"
+                decoding="async" loading="lazy" />
         </section>
 
         <!-- Teachings Grid -->
@@ -108,7 +116,7 @@
                     </p>
                 </div>
 
-                <div id="lesson-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div id="lesson-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                     <!-- Rendered dynamically from ./lessons/index.js by ./course-landing.js -->
                 </div>
             </div>

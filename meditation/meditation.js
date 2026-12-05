@@ -288,6 +288,17 @@ function initMeditationHeroStage() {
   const toggleBtn = document.getElementById('med-hero-view-toggle');
   const toggleLabel = document.getElementById('med-hero-view-toggle-label');
 
+  // Tell the CSS how far down the page the hero starts (site header + yellow
+  // banner, which vary by screen size) so the Bodh Gaya photo can leave a peek
+  // of the next section on the first screen. See .med-hero-photo in meditation.css.
+  const syncHeroTop = () => {
+    const top = Math.round(stageEl.getBoundingClientRect().top + window.scrollY);
+    stageEl.style.setProperty('--med-hero-top', `${top}px`);
+  };
+  syncHeroTop();
+  window.addEventListener('resize', syncHeroTop, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeroTop);
+
   // Initialize 4-panel Siddhartha strip / carousel logic
   let refreshGalleryLayout = () => {};
   if (siddharthaView) {

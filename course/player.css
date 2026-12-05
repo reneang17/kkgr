@@ -700,21 +700,21 @@
 .kkgr-player-scope .top-corner-menu-btn {
   display: none;
   position: absolute;
-  top: 6px;
-  right: 6px;
+  /* Hug the right edge, clear of YouTube's settings gear */
+  top: 4px;
+  right: 2px;
   z-index: 15;
-  width: clamp(34px, 5.5cqw, 40px);
-  height: clamp(34px, 5.5cqw, 40px);
-  background: var(--kp-stage-glass);
-  border: 1px solid var(--kp-stage-border-light);
+  width: 28px;
+  height: clamp(30px, 5cqw, 38px);
+  /* Barely-there glass: visible enough to find, quiet enough not to distract */
+  background: rgba(10, 14, 24, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--kp-radius-sm);
   color: var(--kp-stage-text);
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
   transition: opacity 0.25s ease, visibility 0.25s ease, background 0.2s ease, transform 0.2s ease;
   appearance: none;
   opacity: 0;
@@ -729,9 +729,15 @@
 }
 
 .kkgr-player-scope .top-corner-menu-btn.is-visible {
-  opacity: 1;
+  opacity: 0.45;
   visibility: visible;
   pointer-events: auto;
+}
+
+.kkgr-player-scope .top-corner-menu-btn.is-visible:hover,
+.kkgr-player-scope .top-corner-menu-btn.is-visible:focus-visible,
+.kkgr-player-scope .top-corner-menu-btn.is-visible.active {
+  opacity: 1;
 }
 
 .kkgr-player-scope .top-corner-menu-btn:hover {
@@ -1167,7 +1173,8 @@
   outline-offset: 2px;
 }
 
-.kkgr-player-scope .player-aspect-box.is-pseudo-fullscreen .top-corner-menu-btn {
+.kkgr-player-scope .player-aspect-box.is-pseudo-fullscreen .top-corner-menu-btn,
+.kkgr-player-scope .player-aspect-box:fullscreen .top-corner-menu-btn {
   display: flex;
 }
 
@@ -1590,5 +1597,17 @@ body.has-pseudo-fullscreen {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.kkgr-player-scope .player-aspect-box:-webkit-full-screen .top-corner-menu-btn {
+  display: flex;
+}
+
+/* Large screens: start the player big (most of the viewport height) so viewers
+   who never use full screen still get a generous picture. */
+@media (min-width: 1024px) {
+  .kkgr-player-scope.kkgr-player-wide {
+    max-width: max(1008px, min(100vw - 48px, calc((100vh - 120px) * 16 / 9)));
   }
 }

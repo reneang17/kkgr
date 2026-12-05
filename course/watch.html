@@ -24,47 +24,54 @@
         data-active-practice="jewel-ornament"
         class="site-topbar bg-[#F7F1E5] border-b border-[#E5DEC9] top-0 z-50 sticky transition-shadow min-h-[80px]"></header>
 
-    <main class="flex-1 py-8 md:py-12">
-        <!-- Reference width ~960px on desktop matches kkgr-player's calibrated laptop stage -->
-        <div class="kkgr-player-scope w-full max-w-[1008px] mx-auto px-4 sm:px-6">
+    <!-- Teaching Hero Banner (Monastic Burgundy, mirrors the course page hero) -->
+    <section class="relative bg-[#7C0F2E] text-white overflow-hidden">
+        <img alt="" aria-hidden="true"
+            class="pointer-events-none select-none absolute right-4 md:right-16 top-1/2 -translate-y-1/2 h-[85%] max-h-[300px] w-auto opacity-[0.10]"
+            src="../images/syllable-ni.png" />
+        <div class="relative z-10 w-full max-w-[1008px] mx-auto px-4 sm:px-6 py-8 md:py-12">
             <!-- Top Navigation & Breadcrumb Row -->
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <nav aria-label="Breadcrumb"
-                    class="flex flex-wrap items-center gap-2 font-label-md text-xs tracking-wider uppercase text-[#574143]">
-                    <a href="../index.html" class="hover:text-[#7C0F2E] transition-colors">Welcome</a>
-                    <span class="text-[#DDBFC2]" aria-hidden="true">/</span>
-                    <a href="index.html" class="hover:text-[#7C0F2E] transition-colors">The Jewel Ornament of Liberation</a>
-                    <span class="text-[#DDBFC2]" aria-hidden="true">/</span>
-                    <span id="breadcrumb-lesson" aria-current="page" class="text-[#7C0F2E] font-semibold">Teaching</span>
+                    class="flex flex-wrap items-center gap-2 font-label-md text-xs tracking-wider uppercase text-white/75">
+                    <a href="../index.html" class="hover:text-[#F7C343] transition-colors">Welcome</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html" class="hover:text-[#F7C343] transition-colors">The Jewel Ornament of Liberation</a>
+                    <span aria-hidden="true">/</span>
+                    <span id="breadcrumb-lesson" aria-current="page" class="text-[#F7C343]">Teaching</span>
                 </nav>
                 <a href="index.html"
-                    class="inline-flex items-center gap-1.5 font-label-md text-xs font-semibold tracking-wider uppercase text-[#032A6E] hover:text-[#7C0F2E] transition-colors">
+                    class="inline-flex items-center gap-1.5 font-label-md text-xs font-semibold tracking-wider uppercase text-white/85 hover:text-[#F7C343] transition-colors">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
                     <span>All Teachings</span>
                 </a>
             </div>
 
             <!-- 1. Editorial Teaching Header -->
-            <header class="teaching-header mb-6 pb-5 border-b border-[#E5DEC9]">
-                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <header class="teaching-header">
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <img alt="" aria-hidden="true" class="h-8 w-auto object-contain"
+                        src="../images/training-jewel-ornament.png" />
                     <span id="teaching-badge"
-                        class="inline-flex items-center px-2.5 py-0.5 rounded bg-[#7C0F2E] text-white font-label-md text-[11px] font-semibold tracking-wider uppercase">
+                        class="inline-flex items-center px-2.5 py-0.5 rounded bg-white/15 border border-white/25 text-white font-label-md text-[11px] font-semibold tracking-wider uppercase">
                         Teaching
                     </span>
-                    <span class="font-label-md text-xs font-medium tracking-wider uppercase text-[#574143]">
+                    <span class="font-label-md text-xs font-semibold tracking-widest uppercase text-[#FAB75F]">
                         The Jewel Ornament of Liberation
                     </span>
                 </div>
                 <!-- Populated by player.js from activeLesson.name -->
                 <h1 id="lesson-name"
-                    class="font-display-lg text-[32px] sm:text-[40px] md:text-[44px] leading-[1.12] font-semibold text-[#1A2744] tracking-[-0.01em]">
+                    class="font-display-lg text-[32px] sm:text-[40px] md:text-[48px] leading-[1.1] font-semibold text-white tracking-[-0.01em]">
                     The Jewel Ornament of Liberation
                 </h1>
-                <p id="teaching-subtitle" class="mt-2 font-body-lg text-[19px] italic text-[#574143]">
-                    Khenchen Rinpoche · Teachings on the Jewel Ornament of Liberation
-                </p>
             </header>
+        </div>
+    </section>
 
+    <main class="flex-1 py-8 md:py-12">
+        <!-- Reference width ~960px on desktop matches kkgr-player's calibrated laptop stage -->
+        <div class="kkgr-player-scope kkgr-player-wide w-full max-w-[1008px] mx-auto px-4 sm:px-6">
             <!-- 2. Player with 16:9 Aspect Ratio Container (exact kkgr-player stage markup) -->
             <div class="player-aspect-box" id="player-box">
                 <div class="player-stage" id="player-stage">
