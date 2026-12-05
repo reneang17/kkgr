@@ -277,16 +277,41 @@ const previousHeroCarousel = initCrossfadeCarousel({
 
 function initHeroSymmetricalOffset() {
   const section = document.querySelector('[data-hero-section]');
+  const leftGroup = document.querySelector('[data-hero-left-group]');
   const textBlock = document.querySelector('[data-hero-text-block]');
   const slideGroup = document.querySelector('[data-hero-slide-group]');
   const slide1Img = document.querySelector('[data-hero-variant="current"] [data-hero-slide="0"] img');
   if (!section || !textBlock || !slideGroup || !slide1Img) return null;
 
+  const BASE_CONTAINER_WIDTH = 1440;
+
   function applyOffset() {
+    if (leftGroup) leftGroup.style.transform = '';
     slideGroup.style.transform = '';
     if (window.innerWidth < 768) return;
 
     const sectionRect = section.getBoundingClientRect();
+
+    // Symmetrical outward spread on wide screens (> 1440px), capped at --hero-max-width (16-inch laptop)
+    if (leftGroup && sectionRect.width > BASE_CONTAINER_WIDTH) {
+      const styles = window.getComputedStyle(section);
+      const spread = Math.max(0, parseFloat(styles.getPropertyValue('--hero-spread')) || 0);
+      const maxWidth = Math.max(
+        BASE_CONTAINER_WIDTH + 1,
+        parseFloat(styles.getPropertyValue('--hero-max-width')) || 1728
+      );
+      const effectiveWidth = Math.min(sectionRect.width, maxWidth);
+      const progress = Math.min(
+        1,
+        Math.max(0, (effectiveWidth - BASE_CONTAINER_WIDTH) / (maxWidth - BASE_CONTAINER_WIDTH))
+      );
+      const maxSafeShift = Math.max(0, (effectiveWidth - BASE_CONTAINER_WIDTH) / 2 + 24);
+      const outwardShift = Math.min(spread * progress, maxSafeShift);
+      if (outwardShift > 0) {
+        leftGroup.style.transform = `translateX(${-outwardShift}px)`;
+      }
+    }
+
     const textRect = textBlock.getBoundingClientRect();
     const slide1Rect = slide1Img.getBoundingClientRect();
     if (!slide1Rect.width) return;

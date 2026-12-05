@@ -50,27 +50,29 @@
                    3. Remove the "hidden" class on [HERO-VARIANT: PREVIOUS] below.
                  =========================================================================
                  Mobile & Desktop tuning parameters:
-                 --shakyamuni-size        : Shakyamuni height on desktop (md+)
-                 --shakyamuni-mobile-size : Shakyamuni height on mobile (<md)
-                 --shakyamuni-top-crop    : % of upper halo cropped from top
-                 --hero-mobile-top        : vertical start of hero photos on mobile (below Shakyamuni's neck)
-                 --hero-mobile-height     : height of hero photos on mobile
-                 --hum-mobile-top         : vertical position of HUM behind text on mobile in px (negative values move it higher up)
-                 --hum-mobile-size        : height of HUM on mobile (<md) -->
+                 --shakyamuni-size            : Shakyamuni height on desktop (md+)
+                 --shakyamuni-mobile-size     : Shakyamuni height on mobile (<md)
+                 --shakyamuni-top-crop        : % of upper halo cropped from top on desktop (md+)
+                 --shakyamuni-mobile-top-crop : % cropped from top on mobile (<md) (13% = starts right below the topknot jewel)
+                 --hero-mobile-top            : vertical start of hero photos on mobile (below Shakyamuni's neck)
+                 --hero-mobile-height         : height of hero photos on mobile
+                 --hum-mobile-top             : vertical position of HUM behind text on mobile in px (negative values move it higher up)
+                 --hum-mobile-size            : height of HUM on mobile (<md)
+                 --hero-spread                : extra px each side (left HUM+text+buttons block & right hero photos) shifts outward on wide laptops (0px = baseline, larger = wider spacing / smaller outer margins)
+                 --hero-max-width             : max viewport width (16-inch laptop = 1728px) where --hero-spread caps so wider monitors don't drift too far apart -->
             <div data-hero-variant="current" data-hero-section class="relative"
-                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --hero-mobile-top: 150px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px;">
+                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --shakyamuni-mobile-top-crop: 13%; --hero-mobile-top: 105px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px; --hero-spread: 72px; --hero-max-width: 1728px;">
                 <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
                 <img alt="" aria-hidden="true"
-                    class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))]"
-                    style="transform: translate(-50%, calc(-1 * var(--shakyamuni-top-crop)));"
+                    class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))] -translate-x-1/2 translate-y-[calc(-1_*_var(--shakyamuni-mobile-top-crop))] md:translate-y-[calc(-1_*_var(--shakyamuni-top-crop))]"
                     src="images/shakyamuni.png" />
                 <div
-                    class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[700px] max-sm:min-h-[680px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[clamp(520px,53vw,760px)] px-6 sm:px-10 md:px-10 lg:px-14 xl:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
+                    class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[645px] max-sm:min-h-[625px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[clamp(520px,53vw,760px)] px-6 sm:px-10 md:px-10 lg:px-14 xl:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
                     <!-- Left Column on Desktop: Stationary HUM, Text, and Buttons -->
                     <div
-                        class="relative z-10 md:col-span-6 w-full min-h-0 pt-[390px] pb-12 px-0 md:min-h-[clamp(520px,53vw,760px)] md:py-14 lg:py-20 flex items-center justify-center md:justify-start">
+                        class="relative z-10 md:col-span-6 w-full min-h-0 pt-[335px] pb-12 px-0 md:min-h-[clamp(520px,53vw,760px)] md:py-14 lg:py-20 flex items-center justify-center md:justify-start">
                         <!-- Content Block: Width hugs the longest headline line so left-1/2 centers the HUM directly behind it -->
-                        <div class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
+                        <div data-hero-left-group class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
                             <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
                             <img alt="" aria-hidden="true"
                                 class="pointer-events-none select-none absolute left-1/2 top-[var(--hum-mobile-top)] md:top-1/2 -translate-x-1/2 -translate-y-1/2 h-[var(--hum-mobile-size)] md:h-[clamp(360px,40vw,580px)] w-auto max-w-none object-contain opacity-45 md:opacity-90"
