@@ -237,7 +237,6 @@ initScrollReveal();
  *     1. Remove [HERO-COMPARE] and [HERO-VARIANT: PREVIOUS] from index.html.
  *     2. Replace the hero setup below with a single initCrossfadeCarousel({
  *          slideSelector: '[data-hero-slide]',
- *          dotSelector: '[data-hero-dot]',
  *          intervalMs: 5500,
  *          durationClass: 'duration-700',
  *          togglePointerAuto: true,
@@ -250,7 +249,6 @@ initScrollReveal();
  *        and remove the "hidden" class on [data-hero-variant="previous"].
  *     2. Replace the hero setup below with a single initCrossfadeCarousel({
  *          slideSelector: '[data-hero-slide]',
- *          dotSelector: '[data-hero-dot]',
  *          intervalMs: 5500,
  *          durationClass: 'duration-700',
  *          togglePointerAuto: true,
@@ -259,7 +257,6 @@ initScrollReveal();
  * ============================================================================ */
 const currentHeroCarousel = initCrossfadeCarousel({
   slideSelector: '[data-hero-variant="current"] [data-hero-slide]',
-  dotSelector: '[data-hero-variant="current"] [data-hero-dot]',
   intervalMs: 5500,
   durationClass: 'duration-700',
   togglePointerAuto: true,
@@ -268,7 +265,6 @@ const currentHeroCarousel = initCrossfadeCarousel({
 
 const previousHeroCarousel = initCrossfadeCarousel({
   slideSelector: '[data-hero-variant="previous"] [data-hero-slide]',
-  dotSelector: '[data-hero-variant="previous"] [data-hero-dot]',
   intervalMs: 5500,
   durationClass: 'duration-700',
   togglePointerAuto: true,

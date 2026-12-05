@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;display:flex;gap:20px;background:#ccc">
+<iframe data-i="1" src="/" style="width:390px;height:1000px;border:0"></iframe>
+<iframe data-i="2" src="/" style="width:360px;height:1000px;border:0"></iframe>
+<iframe data-i="0" src="/" style="width:768px;height:1000px;border:0"></iframe>
+<script>
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>{const d=f.contentDocument;const i=f.dataset.i;
+d.querySelectorAll('[data-hero-slide]').forEach(s=>{const on=s.dataset.heroSlide===i;s.style.transition='none';s.style.opacity=on?'1':'0';});
+f.contentWindow.setInterval=()=>0;}));
+</script></body></html>

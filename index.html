@@ -61,10 +61,10 @@
                  --hero-spread                : extra px each side (left HUM+text+buttons block & right hero photos) shifts outward on wide laptops (0px = baseline, larger = wider spacing / smaller outer margins)
                  --hero-max-width             : max viewport width (16-inch laptop = 1728px) where --hero-spread caps so wider monitors don't drift too far apart -->
             <div data-hero-variant="current" data-hero-section class="relative"
-                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --shakyamuni-mobile-top-crop: 13%; --hero-mobile-top: 105px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px; --hero-spread: 72px; --hero-max-width: 1728px;">
+                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --shakyamuni-mobile-top-crop: 10%; --hero-mobile-top: 105px; --hero-mobile-height: 300px; --hum-mobile-top: 30px; --hum-mobile-size: 250px; --hero-spread: 72px; --hero-max-width: 1728px;">
                 <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
-                <img alt="" aria-hidden="true"
-                    class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))] -translate-x-1/2 translate-y-[calc(-1_*_var(--shakyamuni-mobile-top-crop))] md:translate-y-[calc(-1_*_var(--shakyamuni-top-crop))]"
+                <img alt="" aria-hidden="true" data-hero-shakyamuni
+                    class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))]"
                     src="images/shakyamuni.png" />
                 <div
                     class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[645px] max-sm:min-h-[625px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[clamp(520px,53vw,760px)] px-6 sm:px-10 md:px-10 lg:px-14 xl:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
@@ -75,16 +75,16 @@
                         <div data-hero-left-group class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
                             <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
                             <img alt="" aria-hidden="true"
-                                class="pointer-events-none select-none absolute left-1/2 top-[var(--hum-mobile-top)] md:top-1/2 -translate-x-1/2 -translate-y-1/2 h-[var(--hum-mobile-size)] md:h-[clamp(360px,40vw,580px)] w-auto max-w-none object-contain opacity-45 md:opacity-90"
+                                class="pointer-events-none select-none absolute left-1/2 top-[var(--hum-mobile-top)] md:top-1/2 -translate-x-1/2 -translate-y-1/2 h-[var(--hum-mobile-size)] md:h-[clamp(360px,40vw,580px)] w-auto max-w-none object-contain opacity-100 md:opacity-90"
                                 src="images/hum.png?v=2" />
-                            <div class="relative z-10 text-left" data-hero-text-block>
+                            <div class="relative z-10 text-center md:text-left" data-hero-text-block>
                                 <h1
                                     class="font-display-lg text-[clamp(2.1rem,3.6vw,3.75rem)] md:text-[clamp(2.35rem,3.8vw,3.75rem)] leading-[1.08] font-normal text-white tracking-[-0.01em] drop-shadow-[0_2px_14px_rgba(3,42,110,0.65)]">
                                     <span class="sm:whitespace-nowrap">Collected Teachings</span><br /><span
                                         class="sm:whitespace-nowrap">of Khenchen Rinpoche</span>
                                 </h1>
                                 <p
-                                    class="mt-5 sm:mt-6 lg:mt-7 font-body-lg text-[clamp(1.15rem,1.5vw,1.45rem)] md:text-[clamp(1.125rem,1.55vw,1.45rem)] leading-[1.38] text-white/95 font-normal max-w-[40ch] drop-shadow-[0_1px_10px_rgba(3,42,110,0.55)]">
+                                    class="mt-5 sm:mt-6 lg:mt-7 font-body-lg text-[clamp(1.15rem,1.5vw,1.45rem)] md:text-[clamp(1.125rem,1.55vw,1.45rem)] leading-[1.38] text-white/95 font-normal max-w-[40ch] max-md:mx-auto drop-shadow-[0_1px_10px_rgba(3,42,110,0.55)]">
                                     Welcome to this website dedicated to sharing the Dharma teachings of Most Venerable
                                     Khenchen Konchog Gyaltshen Rinpoche
                                 </p>
@@ -132,19 +132,6 @@
                         <!-- Mobile-only Bottom Gradient -->
                         <div aria-hidden="true"
                             class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_45%,rgba(4,51,128,0.72)_78%,#043380_100%)]">
-                        </div>
-                        <!-- Accessible Controls for Manually Switching Photographs -->
-                        <div role="group" aria-label="Hero photograph selector"
-                            class="absolute bottom-5 right-4 max-md:bottom-auto max-md:top-4 max-md:right-5 z-20 flex items-center gap-2 bg-[#032A6E]/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3"
-                                aria-current="true"
-                                class="w-2 h-2 rounded-full bg-white/90 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3"
-                                aria-current="false"
-                                class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3"
-                                aria-current="false"
-                                class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
                         </div>
                     </div>
                 </div>
@@ -229,19 +216,6 @@
                         <!-- Mobile-only Bottom Gradient -->
                         <div aria-hidden="true"
                             class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_52%,rgba(4,51,128,0.68)_76%,#043380_97%)]">
-                        </div>
-                        <!-- Accessible Controls for Manually Switching Photographs -->
-                        <div role="group" aria-label="Hero photograph selector"
-                            class="absolute bottom-5 right-4 max-md:bottom-auto max-md:top-4 max-md:right-5 z-20 flex items-center gap-2 bg-[#032A6E]/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                            <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3"
-                                aria-current="true"
-                                class="w-2 h-2 rounded-full bg-white/90 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3"
-                                aria-current="false"
-                                class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                            <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3"
-                                aria-current="false"
-                                class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
                         </div>
                     </div>
                 </div>

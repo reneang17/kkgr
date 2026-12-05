@@ -15,13 +15,20 @@
   --med-border: #e1d8c6;
 }
 
-/* Full-height contemplative hero photograph (matching .reflection-hero-photo on Daily Reflection) */
+/* Contemplative hero visual stage (sized so full artwork is visible above the fold without scrolling) */
+.med-hero-stage {
+  position: relative;
+  width: 100%;
+  background-color: #2a1700;
+}
+
 .med-hero-photo {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px);
-  height: calc(100svh - 80px);
+  height: calc(100vh - 260px);
+  height: calc(100svh - 260px);
   min-height: 360px;
+  max-height: 760px;
   overflow: hidden;
   background-color: #2a1700;
 }
@@ -32,6 +39,146 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+/* 4-panel Siddhartha artwork banner (strip when width >= 810px so each panel is >= 9:16, carousel otherwise) */
+.med-hero-gallery {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 260px);
+  height: calc(100svh - 260px);
+  min-height: 360px;
+  max-height: 760px;
+  overflow: hidden;
+  background-color: #2a1700;
+}
+
+.med-hero-gallery[data-mode="strip"] {
+  height: min(calc(100vh - 260px), calc(100vw / 2.25));
+  height: min(calc(100svh - 260px), calc(100vw / 2.25));
+}
+
+.med-hero-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.med-hero-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.med-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.med-hero-dots {
+  display: none;
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background-color: rgba(42, 23, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.med-hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.med-hero-dot:hover,
+.med-hero-dot:focus-visible {
+  background-color: rgba(255, 255, 255, 0.78);
+  outline: 2px solid var(--med-saffron);
+  outline-offset: 2px;
+}
+
+.med-hero-dot.is-active {
+  background-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.med-hero-gallery[data-mode="carousel"] .med-hero-track {
+  display: block;
+}
+
+.med-hero-gallery[data-mode="carousel"] .med-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+}
+
+.med-hero-gallery[data-mode="carousel"] .med-hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.med-hero-gallery[data-mode="carousel"] .med-hero-dots {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-hero-gallery[data-mode="carousel"] .med-hero-slide {
+    transition: none;
+  }
+}
+
+/* Subtle header-image preview switcher button */
+.med-hero-switch-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(42, 23, 0, 0.62);
+  backdrop-filter: blur(6px);
+  color: #fffaf0;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.med-hero-switch-btn:hover,
+.med-hero-switch-btn:focus-visible {
+  background-color: rgba(42, 23, 0, 0.85);
+  border-color: var(--med-saffron);
+  outline: none;
+}
+
+.med-hero-stage [hidden] {
+  display: none !important;
 }
 
 .med-player-shell {

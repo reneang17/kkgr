@@ -275,5 +275,137 @@ function initMeditationPage() {
 
 if (typeof document !== 'undefined') {
   initSiteChrome({ root: '.', currentPage: 'meditation.html' });
+  initMeditationHeroStage();
   initMeditationPage();
+}
+
+function initMeditationHeroStage() {
+  const stageEl = document.querySelector('[data-med-hero-stage]');
+  if (!stageEl) return;
+
+  const bodhgayaView = stageEl.querySelector('[data-med-hero-view="bodhgaya"]');
+  const siddharthaView = stageEl.querySelector('[data-med-hero-view="siddhartha"]');
+  const toggleBtn = document.getElementById('med-hero-view-toggle');
+  const toggleLabel = document.getElementById('med-hero-view-toggle-label');
+
+  // Initialize 4-panel Siddhartha strip / carousel logic
+  let refreshGalleryLayout = () => {};
+  if (siddharthaView) {
+    const slides = Array.from(siddharthaView.querySelectorAll('[data-med-hero-slide]'));
+    const dots = Array.from(siddharthaView.querySelectorAll('[data-med-hero-dot]'));
+    const MIN_PANEL_ASPECT = 9 / 16;
+    const MIN_STRIP_HEIGHT = 360;
+    const MIN_STRIP_WIDTH = MIN_STRIP_HEIGHT * slides.length * MIN_PANEL_ASPECT; // 810px
+    const INTERVAL_MS = 5000;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIndex = 0;
+    let timerId = null;
+    let isPaused = false;
+
+    function setActiveSlide(index) {
+      activeIndex = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const isActive = i === activeIndex;
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute(
+          'aria-hidden',
+          siddharthaView.dataset.mode === 'carousel' ? String(!isActive) : 'false'
+        );
+      });
+      dots.forEach((dot, i) => {
+        const isActive = i === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    }
+
+    function stopCarousel() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      if (
+        prefersReducedMotion ||
+        isPaused ||
+        siddharthaView.hidden ||
+        siddharthaView.dataset.mode !== 'carousel'
+      ) {
+        return;
+      }
+      timerId = window.setInterval(() => {
+        setActiveSlide(activeIndex + 1);
+      }, INTERVAL_MS);
+    }
+
+    refreshGalleryLayout = () => {
+      if (siddharthaView.hidden) {
+        stopCarousel();
+        return;
+      }
+      const width = siddharthaView.clientWidth;
+      if (!width) return;
+
+      const nextMode = width >= MIN_STRIP_WIDTH ? 'strip' : 'carousel';
+      if (siddharthaView.dataset.mode !== nextMode) {
+        siddharthaView.dataset.mode = nextMode;
+        setActiveSlide(activeIndex);
+      }
+
+      if (nextMode === 'carousel') {
+        startCarousel();
+      } else {
+        stopCarousel();
+      }
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        setActiveSlide(i);
+        startCarousel();
+      });
+    });
+
+    siddharthaView.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopCarousel();
+    });
+
+    siddharthaView.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startCarousel();
+    });
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => refreshGalleryLayout());
+      observer.observe(siddharthaView);
+    } else {
+      window.addEventListener('resize', refreshGalleryLayout);
+    }
+  }
+
+  function setHeroView(view) {
+    const showSiddhartha = view === 'siddhartha';
+    stageEl.dataset.activeView = showSiddhartha ? 'siddhartha' : 'bodhgaya';
+    if (bodhgayaView) bodhgayaView.hidden = showSiddhartha;
+    if (siddharthaView) siddharthaView.hidden = !showSiddhartha;
+    if (toggleLabel) {
+      toggleLabel.textContent = showSiddhartha ? 'View: Bodh Gaya' : 'View: Four Stages';
+    }
+    refreshGalleryLayout();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const next = stageEl.dataset.activeView === 'bodhgaya' ? 'siddhartha' : 'bodhgaya';
+      setHeroView(next);
+    });
+  }
 }
