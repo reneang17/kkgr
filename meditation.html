@@ -29,9 +29,13 @@
     <main class="flex-1">
         <!-- Editorial Hero Banner (Monastic Saffron matching Landing Page Card 5: Meditate) -->
         <section class="relative bg-[#FAB75F] text-[#2A1700] overflow-hidden">
-            <img alt="" aria-hidden="true"
-                class="pointer-events-none select-none absolute right-6 md:right-16 top-1/2 -translate-y-1/2 h-[310px] md:h-[390px] w-auto opacity-[0.13]"
-                src="images/syllable-hum.png" />
+            <!-- HUM watermark: aligned to the same content container (and side padding) as the text -->
+            <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0">
+                <div
+                    class="h-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop flex items-center justify-end">
+                    <img alt="" class="h-[85%] max-h-[390px] w-auto opacity-[0.13]" src="images/syllable-hum.png" />
+                </div>
+            </div>
             <div class="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-12">
                 <!-- Breadcrumb -->
                 <nav aria-label="Breadcrumb"
@@ -59,10 +63,54 @@
             </div>
         </section>
 
-        <!-- Full-Height Contemplative Photograph (No Text Overlay, matching Daily Reflection) -->
-        <section aria-label="Contemplative photograph of Bodh Gaya" class="med-hero-photo">
-            <img src="images/meditate/bodhgaya.jpg" alt="Mahabodhi Temple in Bodh Gaya"
-                class="med-hero-photo-img" decoding="async" fetchpriority="high" />
+        <!-- Contemplative Hero Visual Stage (Toggleable between Bodh Gaya and 4-Panel Siddhartha for review) -->
+        <section aria-label="Contemplative meditation header visual" class="med-hero-stage" data-med-hero-stage
+            data-active-view="bodhgaya">
+            <!-- View 1: Bodh Gaya Full-Width Photograph -->
+            <div class="med-hero-photo" data-med-hero-view="bodhgaya">
+                <img src="images/meditate/bodhgaya.jpg" alt="Mahabodhi Temple in Bodh Gaya"
+                    class="med-hero-photo-img" decoding="async" fetchpriority="high" />
+            </div>
+
+            <!-- View 2: 4-Panel Siddhartha Artwork (Strip >= 810px, Single-Image Carousel < 810px) -->
+            <div class="med-hero-gallery" data-med-hero-view="siddhartha" data-med-hero-gallery data-mode="strip"
+                hidden>
+                <div class="med-hero-track">
+                    <figure class="med-hero-slide is-active" data-med-hero-slide="0">
+                        <img src="images/meditate/siddharta-1.png" alt="Siddhartha contemplative artwork, panel 1 of 4"
+                            class="med-hero-img" decoding="async" />
+                    </figure>
+                    <figure class="med-hero-slide" data-med-hero-slide="1">
+                        <img src="images/meditate/siddharta-2.png" alt="Siddhartha contemplative artwork, panel 2 of 4"
+                            class="med-hero-img" decoding="async" />
+                    </figure>
+                    <figure class="med-hero-slide" data-med-hero-slide="2">
+                        <img src="images/meditate/siddharta-3.png" alt="Siddhartha contemplative artwork, panel 3 of 4"
+                            class="med-hero-img" decoding="async" />
+                    </figure>
+                    <figure class="med-hero-slide" data-med-hero-slide="3">
+                        <img src="images/meditate/siddharta-4.png" alt="Siddhartha contemplative artwork, panel 4 of 4"
+                            class="med-hero-img" decoding="async" />
+                    </figure>
+                </div>
+                <div role="group" aria-label="Artwork slide selector" class="med-hero-dots">
+                    <button type="button" class="med-hero-dot is-active" data-med-hero-dot="0"
+                        aria-label="Show artwork 1 of 4" aria-current="true"></button>
+                    <button type="button" class="med-hero-dot" data-med-hero-dot="1"
+                        aria-label="Show artwork 2 of 4" aria-current="false"></button>
+                    <button type="button" class="med-hero-dot" data-med-hero-dot="2"
+                        aria-label="Show artwork 3 of 4" aria-current="false"></button>
+                    <button type="button" class="med-hero-dot" data-med-hero-dot="3"
+                        aria-label="Show artwork 4 of 4" aria-current="false"></button>
+                </div>
+            </div>
+
+            <!-- Subtle Preview Switcher Button (below header, top-right of banner) -->
+            <button type="button" id="med-hero-view-toggle" class="med-hero-switch-btn"
+                aria-label="Switch between Bodh Gaya photograph and Four Stages of the Buddha">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+                <span id="med-hero-view-toggle-label">View: Four Stages</span>
+            </button>
         </section>
 
         <!-- Featured Active Meditation Sanctuary -->

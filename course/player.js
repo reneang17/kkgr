@@ -1022,15 +1022,9 @@ function updateTopCornerMenuVisibility() {
     return;
   }
 
-  // 4. Otherwise: visible when paused (2), unstarted (-1), ended (0), cued (5)
-  const state = playerGetState();
-  const isPlaying = (state === 1); // 1 = YT.PlayerState.PLAYING
-
-  if (!isPlaying) {
-    topCornerMenuBtn.classList.add('is-visible');
-  } else {
-    topCornerMenuBtn.classList.remove('is-visible');
-  }
+  // 4. Otherwise (mobile/touch, where CSS displays it): keep the translucent
+  //    button available during playback too, so chapters are always reachable.
+  topCornerMenuBtn.classList.add('is-visible');
 }
 
 /* Fullscreen Controller */

@@ -24,98 +24,203 @@
 
     <main class="flex-1">
         <!-- Hero Section: Deep Royal Blue -->
-        <!-- Hero Section: Deep Royal Blue
-             Mobile & Desktop tuning parameters:
-             --shakyamuni-size        : Shakyamuni height on desktop (md+)
-             --shakyamuni-mobile-size : Shakyamuni height on mobile (<md)
-             --shakyamuni-top-crop    : % of upper halo cropped from top
-             --hero-mobile-top        : vertical start of hero photos on mobile (below Shakyamuni's neck)
-             --hero-mobile-height     : height of hero photos on mobile
-             --hum-mobile-top         : vertical position of HUM behind text on mobile in px (negative values move it higher up)
-             --hum-mobile-size        : height of HUM on mobile (<md) -->
-        <section aria-label="Featured Portrait and Introduction" class="relative bg-[#043380] overflow-hidden"
-            style="--shakyamuni-size: 1100px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 11.5%; --hero-mobile-top: 100px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px;">
-            <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
-            <img alt="" aria-hidden="true"
-                class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[var(--shakyamuni-size)]"
-                style="transform: translate(-50%, calc(-1 * var(--shakyamuni-top-crop)));"
-                src="images/shakyamuni.png" />
-            <div
-                class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[700px] max-sm:min-h-[680px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[680px] lg:min-h-[760px] px-6 sm:px-10 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
-                <!-- Left Column on Desktop: Stationary HUM, Text, and Buttons -->
+        <section aria-label="Featured Portrait and Introduction" class="relative bg-[#043380] overflow-hidden">
+            <!-- [HERO-COMPARE: START] Temporary button to toggle between Current Hero and Previous (pre-merge) Hero.
+                 CLEANUP: Delete this <button> block once one hero version is chosen. -->
+            <button type="button" data-hero-version-toggle aria-pressed="false"
+                aria-label="Switch between current and previous hero section"
+                class="absolute top-4 left-4 sm:top-5 sm:left-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#032A6E]/80 hover:bg-[#032A6E] text-white border border-[#F7C343]/60 hover:border-[#F7C343] backdrop-blur-sm px-3.5 py-1.5 font-label-md text-[13px] sm:text-[14px] shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]">
+                <span class="material-symbols-outlined text-[17px] leading-none text-[#F7C343]"
+                    aria-hidden="true">swap_horiz</span>
+                <span data-hero-toggle-label>Hero: Current</span>
+                <span class="text-[#F7C343] text-[12px] font-medium">Switch</span>
+            </button>
+            <!-- [HERO-COMPARE: END] -->
+
+            <!-- =========================================================================
+                 [HERO-VARIANT: CURRENT] Post-merge hero (Shakyamuni backdrop + cutout Slide 1 + symmetrical offset).
+                 TO KEEP THIS VERSION:
+                   1. Delete [HERO-COMPARE] button above.
+                   2. Delete the entire [HERO-VARIANT: PREVIOUS] block below.
+                   3. In landing/landing.js, delete previousHeroCarousel & initHeroVersionComparison(),
+                      and wire the single initCrossfadeCarousel() + initHeroSymmetricalOffset() directly.
+                 TO REMOVE THIS VERSION (keep Previous):
+                   1. Delete [HERO-COMPARE] button above.
+                   2. Delete this entire [HERO-VARIANT: CURRENT] block.
+                   3. Remove the "hidden" class on [HERO-VARIANT: PREVIOUS] below.
+                 =========================================================================
+                 Mobile & Desktop tuning parameters:
+                 --shakyamuni-size            : Shakyamuni height on desktop (md+)
+                 --shakyamuni-mobile-size     : Shakyamuni height on mobile (<md)
+                 --shakyamuni-top-crop        : % of upper halo cropped from top on desktop (md+)
+                 --shakyamuni-mobile-top-crop : % cropped from top on mobile (<md) (13% = starts right below the topknot jewel)
+                 --hero-mobile-top            : vertical start of hero photos on mobile (below Shakyamuni's neck)
+                 --hero-mobile-height         : height of hero photos on mobile
+                 --hum-mobile-top             : vertical position of HUM behind text on mobile in px (negative values move it higher up)
+                 --hum-mobile-size            : height of HUM on mobile (<md)
+                 --hero-spread                : extra px each side (left HUM+text+buttons block & right hero photos) shifts outward on wide laptops (0px = baseline, larger = wider spacing / smaller outer margins)
+                 --hero-max-width             : max viewport width (16-inch laptop = 1728px) where --hero-spread caps so wider monitors don't drift too far apart -->
+            <div data-hero-variant="current" data-hero-section class="relative"
+                style="--shakyamuni-size: 700px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 0%; --shakyamuni-mobile-top-crop: 10%; --hero-mobile-top: 105px; --hero-mobile-height: 300px; --hum-mobile-top: 30px; --hum-mobile-size: 250px; --hero-spread: 72px; --hero-max-width: 1728px;">
+                <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
+                <img alt="" aria-hidden="true" data-hero-shakyamuni
+                    class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[clamp(680px,76vw,var(--shakyamuni-size))]"
+                    src="images/shakyamuni.png" />
                 <div
-                    class="relative z-10 md:col-span-6 w-full min-h-[540px] sm:min-h-[620px] md:min-h-[680px] lg:min-h-[760px] py-16 sm:py-20 md:py-20 flex items-center justify-start max-md:justify-center max-md:min-h-0 max-md:pt-[390px] max-md:pb-12 max-md:px-0">
-                    <!-- Content Block: Width hugs the longest headline line so left-1/2 centers the HUM directly behind it -->
-                    <div class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
-                        <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
-                        <img alt="" aria-hidden="true"
-                            class="pointer-events-none select-none absolute left-1/2 top-1/2 max-md:top-[var(--hum-mobile-top)] -translate-x-1/2 -translate-y-1/2 h-[440px] sm:h-[530px] md:h-[550px] lg:h-[640px] w-auto max-w-none object-contain opacity-90 max-md:h-[var(--hum-mobile-size)] max-md:opacity-45"
-                            src="images/hum.png?v=2" />
-                        <div class="relative z-10 text-left">
-                            <h1
-                                class="font-display-lg text-[clamp(2.1rem,3.6vw,3.75rem)] leading-[1.08] font-normal text-white tracking-[-0.01em] drop-shadow-[0_2px_14px_rgba(3,42,110,0.65)]">
-                                <span class="sm:whitespace-nowrap">Collected Teachings</span><br /><span
-                                    class="sm:whitespace-nowrap">of Khenchen Rinpoche</span>
-                            </h1>
-                            <p
-                                class="mt-5 sm:mt-6 lg:mt-7 font-body-lg text-[clamp(1.15rem,1.5vw,1.45rem)] leading-[1.38] text-white/95 font-normal max-w-[40ch] drop-shadow-[0_1px_10px_rgba(3,42,110,0.55)]">
-                                Welcome to this website dedicated to sharing the Dharma teachings of Most Venerable
-                                Khenchen Konchog Gyaltshen Rinpoche
-                            </p>
-                            <div
-                                class="mt-8 sm:mt-10 lg:mt-11 flex flex-wrap md:flex-nowrap items-center gap-3.5 sm:gap-5 max-md:flex-col max-md:items-stretch">
-                                <a href="news.html"
-                                    class="bg-[#F7C343] text-[#032A6E] font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-medium px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] shadow-md hover:brightness-105 transition-all inline-flex items-center justify-center min-w-[170px] sm:min-w-[205px] lg:min-w-[225px] whitespace-nowrap max-md:w-full">
-                                    See News
-                                </a>
-                                <a href="daily-reflection.html"
-                                    class="border border-[#F7C343]/85 text-white font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-normal px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] bg-[#032A6E]/35 hover:bg-white/10 transition-all inline-flex items-center justify-center min-w-[160px] sm:min-w-[190px] lg:min-w-[205px] whitespace-nowrap max-md:w-full max-md:bg-[#032A6E]/40">
-                                    Daily Reflection
-                                </a>
+                    class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[645px] max-sm:min-h-[625px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[clamp(520px,53vw,760px)] px-6 sm:px-10 md:px-10 lg:px-14 xl:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
+                    <!-- Left Column on Desktop: Stationary HUM, Text, and Buttons -->
+                    <div
+                        class="relative z-10 md:col-span-6 w-full min-h-0 pt-[335px] pb-12 px-0 md:min-h-[clamp(520px,53vw,760px)] md:py-14 lg:py-20 flex items-center justify-center md:justify-start">
+                        <!-- Content Block: Width hugs the longest headline line so left-1/2 centers the HUM directly behind it -->
+                        <div data-hero-left-group class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
+                            <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
+                            <img alt="" aria-hidden="true"
+                                class="pointer-events-none select-none absolute left-1/2 top-[var(--hum-mobile-top)] md:top-1/2 -translate-x-1/2 -translate-y-1/2 h-[var(--hum-mobile-size)] md:h-[clamp(360px,40vw,580px)] w-auto max-w-none object-contain opacity-100 md:opacity-90"
+                                src="images/hum.png?v=2" />
+                            <div class="relative z-10 text-center md:text-left" data-hero-text-block>
+                                <h1
+                                    class="font-display-lg text-[clamp(2.1rem,3.6vw,3.75rem)] md:text-[clamp(2.35rem,3.8vw,3.75rem)] leading-[1.08] font-normal text-white tracking-[-0.01em] drop-shadow-[0_2px_14px_rgba(3,42,110,0.65)]">
+                                    <span class="sm:whitespace-nowrap">Collected Teachings</span><br /><span
+                                        class="sm:whitespace-nowrap">of Khenchen Rinpoche</span>
+                                </h1>
+                                <p
+                                    class="mt-5 sm:mt-6 lg:mt-7 font-body-lg text-[clamp(1.15rem,1.5vw,1.45rem)] md:text-[clamp(1.125rem,1.55vw,1.45rem)] leading-[1.38] text-white/95 font-normal max-w-[40ch] max-md:mx-auto drop-shadow-[0_1px_10px_rgba(3,42,110,0.55)]">
+                                    Welcome to this website dedicated to sharing the Dharma teachings of Most Venerable
+                                    Khenchen Konchog Gyaltshen Rinpoche
+                                </p>
+                                <div
+                                    class="mt-8 md:mt-[clamp(24px,2.8vw,44px)] flex flex-wrap md:flex-nowrap items-center gap-3.5 md:gap-[clamp(12px,1.4vw,20px)] max-md:flex-col max-md:items-stretch">
+                                    <a href="news.html"
+                                        class="bg-[#F7C343] text-[#032A6E] font-headline-sm text-[18px] sm:text-[20px] md:text-[clamp(16px,1.5vw,22px)] font-medium px-7 sm:px-9 md:px-[clamp(20px,2.6vw,40px)] py-3 sm:py-3.5 md:py-[clamp(10px,0.95vw,14px)] rounded-[10px] shadow-md hover:brightness-105 transition-all inline-flex items-center justify-center min-w-[170px] sm:min-w-[205px] md:min-w-[clamp(140px,15.5vw,225px)] whitespace-nowrap max-md:w-full">
+                                        See News
+                                    </a>
+                                    <a href="daily-reflection.html"
+                                        class="border border-[#F7C343]/85 text-white font-headline-sm text-[18px] sm:text-[20px] md:text-[clamp(16px,1.5vw,22px)] font-normal px-7 sm:px-9 md:px-[clamp(20px,2.6vw,40px)] py-3 sm:py-3.5 md:py-[clamp(10px,0.95vw,14px)] rounded-[10px] bg-[#032A6E]/35 hover:bg-white/10 transition-all inline-flex items-center justify-center min-w-[160px] sm:min-w-[190px] md:min-w-[clamp(135px,14.2vw,205px)] whitespace-nowrap max-md:w-full max-md:bg-[#032A6E]/40">
+                                        Daily Reflection
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <!-- Right Column on Desktop: Visual Stage for 3 Alternating Hero Photographs -->
-                <div
-                    class="relative z-10 md:col-span-6 w-full h-[500px] sm:h-[600px] md:h-[680px] lg:h-[760px] flex items-center justify-center max-md:absolute max-md:inset-x-0 max-md:top-[var(--hero-mobile-top)] max-md:h-[var(--hero-mobile-height)] max-md:px-0 max-md:z-[1]">
-                    <!-- Slide 1: Smiling Rinpoche Cutout -->
-                    <div data-hero-slide="0" aria-hidden="false"
-                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto">
-                        <img alt="Smiling portrait of Khenchen Konchog Gyaltshen Rinpoche"
-                            class="h-[92%] sm:h-[94%] md:h-[90%] lg:h-[92%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
-                            src="images/hero-slide-1-2.png" />
-                    </div>
-                    <!-- Slide 2: Rinpoche Extending Hand Cutout -->
-                    <div data-hero-slide="1" aria-hidden="true"
-                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
-                        <img alt="Khenchen Konchog Gyaltshen Rinpoche extending his hand in welcome"
-                            class="h-[94%] sm:h-[96%] md:h-[95%] lg:h-[96%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
-                            src="images/hero-slide-2.png" />
-                    </div>
-                    <!-- Slide 3: Rinpoche Holding Prayer Wheel Cutout -->
-                    <div data-hero-slide="2" aria-hidden="true"
-                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
-                        <img alt="Khenchen Konchog Gyaltshen Rinpoche holding a prayer wheel and sacred text"
-                            class="h-[93%] sm:h-[95%] md:h-[94%] lg:h-[95%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
-                            src="images/hero-slide-3.png" />
-                    </div>
-                    <!-- Mobile-only Bottom Gradient -->
-                    <div aria-hidden="true"
-                        class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_45%,rgba(4,51,128,0.72)_78%,#043380_100%)]">
-                    </div>
-                    <!-- Accessible Controls for Manually Switching Photographs -->
-                    <div role="group" aria-label="Hero photograph selector"
-                        class="absolute bottom-5 right-4 max-md:bottom-auto max-md:top-4 max-md:right-5 z-20 flex items-center gap-2 bg-[#032A6E]/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                        <button type="button" data-hero-dot="0" aria-label="Show photograph 1 of 3" aria-current="true"
-                            class="w-2 h-2 rounded-full bg-white/90 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                        <button type="button" data-hero-dot="1" aria-label="Show photograph 2 of 3" aria-current="false"
-                            class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
-                        <button type="button" data-hero-dot="2" aria-label="Show photograph 3 of 3" aria-current="false"
-                            class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all focus:outline-none focus:ring-2 focus:ring-[#F7C343]"></button>
+                    <!-- Right Column on Desktop: Visual Stage for 3 Alternating Hero Photographs -->
+                    <div
+                        class="relative z-10 md:col-span-6 w-full h-[var(--hero-mobile-height)] md:h-[clamp(520px,53vw,760px)] flex items-center justify-center max-md:absolute max-md:inset-x-0 max-md:top-[var(--hero-mobile-top)] max-md:overflow-hidden max-md:px-0 max-md:z-[1]">
+                        <!-- Unified Group Wrapper: applies identical horizontal offset to all 3 slides on desktop -->
+                        <div data-hero-slide-group class="absolute inset-0">
+                            <!-- Slide 1: Smiling Rinpoche Cutout (floating above bottom, head size & top locked to 12% stage height like Slides 2–3) -->
+                            <div data-hero-slide="0" aria-hidden="false"
+                                class="hero-photo-state absolute inset-0 flex items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto">
+                                <img alt="Smiling portrait of Khenchen Konchog Gyaltshen Rinpoche"
+                                    class="relative h-[80%] md:h-[78%] lg:h-[80%] max-md:h-[104%] w-auto max-w-none object-contain object-top md:top-[9.2%] md:-translate-x-[5%] max-md:top-0 max-md:translate-x-[3%] drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                                    src="images/hero-slide-1-2.png" />
+                            </div>
+                            <!-- Slide 2: Rinpoche Extending Hand Cutout (reference head scale & 12% top line for all 3 slides) -->
+                            <div data-hero-slide="1" aria-hidden="true"
+                                class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                                <img alt="Khenchen Konchog Gyaltshen Rinpoche extending his hand in welcome"
+                                    class="h-[88%] md:h-[86%] lg:h-[88%] max-md:h-[98%] w-auto max-w-none object-contain object-bottom max-md:object-top md:translate-x-[12%] max-md:translate-x-[4%] drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                                    src="images/hero-slide-2.png" />
+                            </div>
+                            <!-- Slide 3: Rinpoche Holding Prayer Wheel Cutout (scaled & locked to 12% stage height to match Slide 2) -->
+                            <div data-hero-slide="2" aria-hidden="true"
+                                class="hero-photo-state absolute inset-0 flex items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                                <img alt="Khenchen Konchog Gyaltshen Rinpoche holding a prayer wheel and sacred text"
+                                    class="relative h-[108%] md:h-[106%] lg:h-[108%] max-md:h-[120%] w-auto max-w-none object-contain object-top md:top-[12%] md:translate-x-[7.5%] max-md:top-0 max-md:translate-x-[9%] drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                                    src="images/hero-slide-3.png" />
+                            </div>
+                        </div>
+                        <!-- Mobile-only Bottom Gradient -->
+                        <div aria-hidden="true"
+                            class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_45%,rgba(4,51,128,0.72)_78%,#043380_100%)]">
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- [/HERO-VARIANT: CURRENT] -->
+
+            <!-- =========================================================================
+                 [HERO-VARIANT: PREVIOUS] Pre-merge hero (before lord-shakyamuni merge; rectangular portrait Slide 1, no Shakyamuni backdrop).
+                 TO KEEP THIS VERSION:
+                   1. Delete [HERO-COMPARE] button above.
+                   2. Delete the entire [HERO-VARIANT: CURRENT] block above.
+                   3. Remove the "hidden" class on the <div data-hero-variant="previous"> below.
+                   4. In landing/landing.js, delete currentHeroCarousel, initHeroSymmetricalOffset(),
+                      and initHeroVersionComparison(), keeping only one initCrossfadeCarousel().
+                 TO REMOVE THIS VERSION (keep Current):
+                   1. Delete this entire [HERO-VARIANT: PREVIOUS] block.
+                 ========================================================================= -->
+            <div data-hero-variant="previous" class="relative hidden">
+                <div
+                    class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[700px] max-sm:min-h-[680px] relative w-full max-w-[1280px] mx-auto md:min-h-[680px] lg:min-h-[760px] px-6 sm:px-10 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
+                    <!-- Left Column on Desktop: Stationary HUM, Text, and Buttons -->
+                    <div
+                        class="relative z-10 md:col-span-6 w-full min-h-[540px] sm:min-h-[620px] md:min-h-[680px] lg:min-h-[760px] py-16 sm:py-20 md:py-20 flex items-center justify-start max-md:justify-center max-md:min-h-0 max-md:pt-[320px] max-md:pb-12 max-md:px-0">
+                        <!-- Content Block: Width hugs the longest headline line so left-1/2 centers the HUM directly behind it -->
+                        <div class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
+                            <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
+                            <img alt="" aria-hidden="true"
+                                class="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[440px] sm:h-[530px] md:h-[550px] lg:h-[640px] w-auto max-w-none object-contain opacity-90 max-md:h-[380px] max-md:opacity-45"
+                                src="images/hum.png?v=2" />
+                            <div class="relative z-10 text-left">
+                                <!-- Mobile-only Gold Accent Line -->
+                                <div aria-hidden="true" class="md:hidden w-12 h-1 bg-[#F7C343] mb-5 rounded-full"></div>
+                                <h1
+                                    class="font-display-lg text-[clamp(2.1rem,3.6vw,3.75rem)] leading-[1.08] font-normal text-white tracking-[-0.01em] drop-shadow-[0_2px_14px_rgba(3,42,110,0.65)]">
+                                    <span class="sm:whitespace-nowrap">Collected Teachings</span><br /><span
+                                        class="sm:whitespace-nowrap">of Khenchen Rinpoche</span>
+                                </h1>
+                                <p
+                                    class="mt-5 sm:mt-6 lg:mt-7 font-body-lg text-[clamp(1.15rem,1.5vw,1.45rem)] leading-[1.38] text-white/95 font-normal max-w-[40ch] drop-shadow-[0_1px_10px_rgba(3,42,110,0.55)]">
+                                    Welcome to this website dedicated to sharing the Dharma teachings of Most Venerable
+                                    Khenchen Konchog Gyaltshen Rinpoche
+                                </p>
+                                <div
+                                    class="mt-8 sm:mt-10 lg:mt-11 flex flex-wrap md:flex-nowrap items-center gap-3.5 sm:gap-5 max-md:flex-col max-md:items-stretch">
+                                    <a href="news.html"
+                                        class="bg-[#F7C343] text-[#032A6E] font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-medium px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] shadow-md hover:brightness-105 transition-all inline-flex items-center justify-center min-w-[170px] sm:min-w-[205px] lg:min-w-[225px] whitespace-nowrap max-md:w-full">
+                                        See News
+                                    </a>
+                                    <a href="daily-reflection.html"
+                                        class="border border-[#F7C343]/85 text-white font-headline-sm text-[18px] sm:text-[20px] lg:text-[22px] font-normal px-7 sm:px-9 lg:px-10 py-3 sm:py-3.5 rounded-[10px] bg-[#032A6E]/35 hover:bg-white/10 transition-all inline-flex items-center justify-center min-w-[160px] sm:min-w-[190px] lg:min-w-[205px] whitespace-nowrap max-md:w-full max-md:bg-[#032A6E]/40">
+                                        Daily Reflection
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column on Desktop: Visual Stage for 3 Alternating Hero Photographs -->
+                    <div
+                        class="relative z-10 md:col-span-6 w-full h-[500px] sm:h-[600px] md:h-[680px] lg:h-[760px] flex items-center justify-center max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:h-[72%] max-md:px-0 max-md:z-0">
+                        <!-- Slide 1: Rectangular Portrait Composition -->
+                        <div data-hero-slide="0" aria-hidden="false"
+                            class="hero-photo-state absolute inset-0 flex items-center justify-center py-4 md:py-8 lg:py-9 max-md:py-0 transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto">
+                            <img alt="Smiling portrait of Khenchen Konchog Gyaltshen Rinpoche"
+                                class="h-[90%] sm:h-[92%] md:h-[86%] lg:h-[88%] w-auto max-w-full aspect-[620/873] object-cover shadow-[0_24px_60px_rgba(0,10,35,0.45)] ring-1 ring-white/15 max-md:ring-0 max-md:w-full max-md:h-full max-md:aspect-auto max-md:object-[center_18%] max-md:shadow-none"
+                                src="images/hero-slide-1.png" />
+                        </div>
+                        <!-- Slide 2: Rinpoche Extending Hand Cutout -->
+                        <div data-hero-slide="1" aria-hidden="true"
+                            class="hero-photo-state absolute inset-0 flex items-end justify-center transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                            <img alt="Khenchen Konchog Gyaltshen Rinpoche extending his hand in welcome"
+                                class="h-[94%] sm:h-[96%] md:h-[95%] lg:h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                                src="images/hero-slide-2.png" />
+                        </div>
+                        <!-- Slide 3: Rinpoche Holding Prayer Wheel Cutout -->
+                        <div data-hero-slide="2" aria-hidden="true"
+                            class="hero-photo-state absolute inset-0 flex items-end justify-center transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                            <img alt="Khenchen Konchog Gyaltshen Rinpoche holding a prayer wheel and sacred text"
+                                class="h-[93%] sm:h-[95%] md:h-[94%] lg:h-[95%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                                src="images/hero-slide-3.png" />
+                        </div>
+                        <!-- Mobile-only Bottom Gradient -->
+                        <div aria-hidden="true"
+                            class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_52%,rgba(4,51,128,0.68)_76%,#043380_97%)]">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [/HERO-VARIANT: PREVIOUS] -->
         </section>
 
         <!-- Study, Reflection & Practice Section: Soft Parchment -->
@@ -300,6 +405,7 @@
                     </a>
                 </div>
             </div>
+            <!-- [/HERO-VARIANT: PREVIOUS] -->
         </section>
 
         <!-- Biography Section: Monastic Burgundy -->
@@ -346,6 +452,7 @@
                     </div>
                 </div>
             </div>
+            <!-- [/HERO-VARIANT: PREVIOUS] -->
         </section>
 
         <!-- Announcements Section: Monastic Saffron -->
@@ -546,6 +653,7 @@
                     </a>
                 </div>
             </div>
+            <!-- [/HERO-VARIANT: PREVIOUS] -->
         </section>
 
         <!-- Sacred Offerings Section -->
@@ -582,6 +690,7 @@
                     </div>
                 </div>
             </div>
+            <!-- [/HERO-VARIANT: PREVIOUS] -->
         </section>
     </main>
 

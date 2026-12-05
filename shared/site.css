@@ -23,3 +23,14 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Shakyamuni hero backdrop vertical crop (mobile vs desktop) */
+[data-hero-shakyamuni] {
+  transform: translate(-50%, calc(-1 * var(--shakyamuni-mobile-top-crop, 13%)));
+}
+
+@media (min-width: 768px) {
+  [data-hero-shakyamuni] {
+    transform: translate(-50%, calc(-1 * var(--shakyamuni-top-crop, 0%)));
+  }
+}
