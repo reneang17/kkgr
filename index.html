@@ -24,21 +24,34 @@
 
     <main class="flex-1">
         <!-- Hero Section: Deep Royal Blue -->
-        <section aria-label="Featured Portrait and Introduction" class="relative bg-[#043380] overflow-hidden">
+        <!-- Hero Section: Deep Royal Blue
+             Mobile & Desktop tuning parameters:
+             --shakyamuni-size        : Shakyamuni height on desktop (md+)
+             --shakyamuni-mobile-size : Shakyamuni height on mobile (<md)
+             --shakyamuni-top-crop    : % of upper halo cropped from top
+             --hero-mobile-top        : vertical start of hero photos on mobile (below Shakyamuni's neck)
+             --hero-mobile-height     : height of hero photos on mobile
+             --hum-mobile-top         : vertical position of HUM behind text on mobile in px (negative values move it higher up)
+             --hum-mobile-size        : height of HUM on mobile (<md) -->
+        <section aria-label="Featured Portrait and Introduction" class="relative bg-[#043380] overflow-hidden"
+            style="--shakyamuni-size: 1100px; --shakyamuni-mobile-size: 440px; --shakyamuni-top-crop: 11.5%; --hero-mobile-top: 100px; --hero-mobile-height: 300px; --hum-mobile-top: 80px; --hum-mobile-size: 250px;">
+            <!-- Background: Shakyamuni, horizontally centered behind hero (mobile & desktop) -->
+            <img alt="" aria-hidden="true"
+                class="pointer-events-none select-none absolute z-0 left-1/2 top-0 w-auto max-w-none object-contain opacity-40 h-[var(--shakyamuni-mobile-size)] md:h-[var(--shakyamuni-size)]"
+                style="transform: translate(-50%, calc(-1 * var(--shakyamuni-top-crop)));"
+                src="images/shakyamuni.png" />
             <div
-                class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[700px] max-sm:min-h-[680px] relative w-full max-w-[1280px] mx-auto md:min-h-[680px] lg:min-h-[760px] px-6 sm:px-10 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
+                class="max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[700px] max-sm:min-h-[680px] relative w-full max-w-[1280px] xl:max-w-[1440px] mx-auto md:min-h-[680px] lg:min-h-[760px] px-6 sm:px-10 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 items-center">
                 <!-- Left Column on Desktop: Stationary HUM, Text, and Buttons -->
                 <div
-                    class="relative z-10 md:col-span-6 w-full min-h-[540px] sm:min-h-[620px] md:min-h-[680px] lg:min-h-[760px] py-16 sm:py-20 md:py-20 flex items-center justify-start max-md:justify-center max-md:min-h-0 max-md:pt-[320px] max-md:pb-12 max-md:px-0">
+                    class="relative z-10 md:col-span-6 w-full min-h-[540px] sm:min-h-[620px] md:min-h-[680px] lg:min-h-[760px] py-16 sm:py-20 md:py-20 flex items-center justify-start max-md:justify-center max-md:min-h-0 max-md:pt-[390px] max-md:pb-12 max-md:px-0">
                     <!-- Content Block: Width hugs the longest headline line so left-1/2 centers the HUM directly behind it -->
                     <div class="relative w-fit max-w-full max-md:w-full max-md:max-w-[540px]">
                         <!-- Stationary Brush-Painted Tibetan HUM Symbol -->
                         <img alt="" aria-hidden="true"
-                            class="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[440px] sm:h-[530px] md:h-[550px] lg:h-[640px] w-auto max-w-none object-contain opacity-90 max-md:h-[380px] max-md:opacity-45"
+                            class="pointer-events-none select-none absolute left-1/2 top-1/2 max-md:top-[var(--hum-mobile-top)] -translate-x-1/2 -translate-y-1/2 h-[440px] sm:h-[530px] md:h-[550px] lg:h-[640px] w-auto max-w-none object-contain opacity-90 max-md:h-[var(--hum-mobile-size)] max-md:opacity-45"
                             src="images/hum.png?v=2" />
                         <div class="relative z-10 text-left">
-                            <!-- Mobile-only Gold Accent Line -->
-                            <div aria-hidden="true" class="md:hidden w-12 h-1 bg-[#F7C343] mb-5 rounded-full"></div>
                             <h1
                                 class="font-display-lg text-[clamp(2.1rem,3.6vw,3.75rem)] leading-[1.08] font-normal text-white tracking-[-0.01em] drop-shadow-[0_2px_14px_rgba(3,42,110,0.65)]">
                                 <span class="sm:whitespace-nowrap">Collected Teachings</span><br /><span
@@ -65,31 +78,31 @@
                 </div>
                 <!-- Right Column on Desktop: Visual Stage for 3 Alternating Hero Photographs -->
                 <div
-                    class="relative z-10 md:col-span-6 w-full h-[500px] sm:h-[600px] md:h-[680px] lg:h-[760px] flex items-center justify-center max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:h-[72%] max-md:px-0 max-md:z-0">
-                    <!-- Slide 1: Rectangular Portrait Composition -->
+                    class="relative z-10 md:col-span-6 w-full h-[500px] sm:h-[600px] md:h-[680px] lg:h-[760px] flex items-center justify-center max-md:absolute max-md:inset-x-0 max-md:top-[var(--hero-mobile-top)] max-md:h-[var(--hero-mobile-height)] max-md:px-0 max-md:z-[1]">
+                    <!-- Slide 1: Smiling Rinpoche Cutout -->
                     <div data-hero-slide="0" aria-hidden="false"
-                        class="hero-photo-state absolute inset-0 flex items-center justify-center py-4 md:py-8 lg:py-9 max-md:py-0 transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto">
+                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto">
                         <img alt="Smiling portrait of Khenchen Konchog Gyaltshen Rinpoche"
-                            class="h-[90%] sm:h-[92%] md:h-[86%] lg:h-[88%] w-auto max-w-full aspect-[620/873] object-cover shadow-[0_24px_60px_rgba(0,10,35,0.45)] ring-1 ring-white/15 max-md:ring-0 max-md:w-full max-md:h-full max-md:aspect-auto max-md:object-[center_18%] max-md:shadow-none"
-                            src="images/hero-slide-1.png" />
+                            class="h-[92%] sm:h-[94%] md:h-[90%] lg:h-[92%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                            src="images/hero-slide-1-2.png" />
                     </div>
                     <!-- Slide 2: Rinpoche Extending Hand Cutout -->
                     <div data-hero-slide="1" aria-hidden="true"
-                        class="hero-photo-state absolute inset-0 flex items-end justify-center transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
                         <img alt="Khenchen Konchog Gyaltshen Rinpoche extending his hand in welcome"
-                            class="h-[94%] sm:h-[96%] md:h-[95%] lg:h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                            class="h-[94%] sm:h-[96%] md:h-[95%] lg:h-[96%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
                             src="images/hero-slide-2.png" />
                     </div>
                     <!-- Slide 3: Rinpoche Holding Prayer Wheel Cutout -->
                     <div data-hero-slide="2" aria-hidden="true"
-                        class="hero-photo-state absolute inset-0 flex items-end justify-center transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                        class="hero-photo-state absolute inset-0 flex items-end max-md:items-start justify-center md:justify-end transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
                         <img alt="Khenchen Konchog Gyaltshen Rinpoche holding a prayer wheel and sacred text"
-                            class="h-[93%] sm:h-[95%] md:h-[94%] lg:h-[95%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
+                            class="h-[93%] sm:h-[95%] md:h-[94%] lg:h-[95%] max-md:h-full w-auto max-w-none object-contain object-bottom max-md:object-top drop-shadow-[0_18px_40px_rgba(0,10,35,0.35)] max-md:drop-shadow-none"
                             src="images/hero-slide-3.png" />
                     </div>
                     <!-- Mobile-only Bottom Gradient -->
                     <div aria-hidden="true"
-                        class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_52%,rgba(4,51,128,0.68)_76%,#043380_97%)]">
+                        class="md:hidden pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,51,128,0)_0%,rgba(4,51,128,0)_45%,rgba(4,51,128,0.72)_78%,#043380_100%)]">
                     </div>
                     <!-- Accessible Controls for Manually Switching Photographs -->
                     <div role="group" aria-label="Hero photograph selector"
@@ -125,8 +138,8 @@
                             aria-hidden="true"
                             class="absolute inset-0 w-full h-full object-contain bg-[#7C0F2E] transition-opacity duration-[1400ms] ease-in-out opacity-0"
                             src="images/study-practice/00002933-PHOTO-2026-07-28-15-27-44%20copy.jpg" />
-                        <img alt="Khenchen Konchog Gyaltshen Rinpoche in contemplation and practice" data-study-photo="3"
-                            aria-hidden="true"
+                        <img alt="Khenchen Konchog Gyaltshen Rinpoche in contemplation and practice"
+                            data-study-photo="3" aria-hidden="true"
                             class="absolute inset-0 w-full h-full object-contain bg-[#7C0F2E] transition-opacity duration-[1400ms] ease-in-out opacity-0"
                             src="images/study-practice/00004249-PHOTO-2026-10-26-18-06-17%20copy.jpg" />
                         <img alt="Khenchen Konchog Gyaltshen Rinpoche translating sacred texts" data-study-photo="4"
@@ -204,7 +217,8 @@
                     </div>
 
                     <!-- Card 2: Listen (White #FFFFFF, MA Seed Syllable) -->
-                    <div class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md border border-[#E4E2DD] p-6 flex flex-col justify-between text-[#1B1C19] transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-white">
+                    <div
+                        class="relative overflow-hidden w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-19.2px)] rounded shadow-md border border-[#E4E2DD] p-6 flex flex-col justify-between text-[#1B1C19] transition-transform hover:-translate-y-1 duration-300 min-h-[380px] bg-white">
                         <img alt="" aria-hidden="true"
                             class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 xl:translate-y-0 xl:top-[140px] h-[186px] w-auto max-w-none object-contain opacity-[0.24]"
                             src="images/syllable-ma.png" />
@@ -297,7 +311,7 @@
                         <div
                             class="aspect-[7/10] rounded-lg overflow-hidden shadow-2xl ring-1 ring-white/15 bg-black/20">
                             <img alt="Young portrait of Khenchen Konchog Gyaltshen Rinpoche"
-                                class="w-full h-full object-cover" src="images/biography/young.jpeg" />
+                                class="w-full h-full object-cover" src="images/biography/young-2.jpg" />
                         </div>
                         <div
                             class="aspect-[7/10] mt-10 sm:mt-14 rounded-lg overflow-hidden shadow-2xl ring-1 ring-white/15 bg-black/20">
@@ -309,7 +323,8 @@
                 <div class="order-1 md:order-2 space-y-6">
                     <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg">Biography</h2>
                     <p class="font-body-lg text-body-lg opacity-90 leading-relaxed">
-                        Khenchen Konchog Gyaltshen Rinpoche is a renowned Buddhist scholar, author, and meditation master
+                        Khenchen Konchog Gyaltshen Rinpoche is a renowned Buddhist scholar, author, and meditation
+                        master
                         who pioneered the spread of the Drikung Kagyu lineage in the West. Founder of the Tibetan
                         Meditation Center, he has devoted his life to sharing Buddhist wisdom and teachings
                         worldwide.
@@ -356,8 +371,7 @@
                     <!-- Card 1: Teachings on Mahamudra -->
                     <article
                         class="group relative rounded-xl overflow-hidden shadow-lg ring-1 ring-[#3C2300]/20 min-h-[460px] flex flex-col justify-end bg-[#2A1700]">
-                        <img src="images/announcements/poster-mahamudra.jpg"
-                            alt="Teachings on Mahamudra poster"
+                        <img src="images/announcements/poster-mahamudra.jpg" alt="Teachings on Mahamudra poster"
                             class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                         <div aria-hidden="true"
                             class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(42,23,0,0)_0%,rgba(42,23,0,0)_34%,rgba(42,23,0,0.68)_58%,rgba(42,23,0,0.94)_76%,#2A1700_92%)]">
@@ -376,11 +390,13 @@
                                     Teachings on Mahamudra</h3>
                                 <ul class="space-y-1 text-[#FBF9F4]/90 font-body-md text-[17px]">
                                     <li class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[18px] text-[#FAB75F]">calendar_month</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-[#FAB75F]">calendar_month</span>
                                         <span>Dec 12–13 &amp; 19–20</span>
                                     </li>
                                     <li class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[18px] text-[#FAB75F]">location_on</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-[#FAB75F]">location_on</span>
                                         <span>Escondido, CA &amp; Zoom</span>
                                     </li>
                                 </ul>
@@ -407,8 +423,7 @@
                     <!-- Card 2: Vajra Publications -->
                     <article
                         class="group relative rounded-xl overflow-hidden shadow-lg ring-1 ring-[#3C2300]/20 min-h-[460px] flex flex-col justify-end bg-[#2A1700]">
-                        <img src="images/announcements/poster-vajra-publications.jpg"
-                            alt="Vajra Publications poster"
+                        <img src="images/announcements/poster-vajra-publications.jpg" alt="Vajra Publications poster"
                             class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                         <div aria-hidden="true"
                             class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(42,23,0,0)_0%,rgba(42,23,0,0)_34%,rgba(42,23,0,0.68)_58%,rgba(42,23,0,0.94)_76%,#2A1700_92%)]">
@@ -427,7 +442,8 @@
                                     Vajra Publications</h3>
                                 <ul class="space-y-1 text-[#FBF9F4]/90 font-body-md text-[17px]">
                                     <li class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[18px] text-[#FAB75F]">auto_stories</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-[#FAB75F]">auto_stories</span>
                                         <span>Books, Commentaries &amp; Sadhanas</span>
                                     </li>
                                     <li class="flex items-center gap-2">
@@ -477,11 +493,13 @@
                                     Spring Phowa Retreat</h3>
                                 <ul class="space-y-1 text-[#FBF9F4]/90 font-body-md text-[17px]">
                                     <li class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[18px] text-[#FAB75F]">calendar_month</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-[#FAB75F]">calendar_month</span>
                                         <span>Apr 17–19</span>
                                     </li>
                                     <li class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[18px] text-[#FAB75F]">location_on</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-[#FAB75F]">location_on</span>
                                         <span>Frederick, MD &amp; Online</span>
                                     </li>
                                 </ul>
@@ -571,14 +589,12 @@
     <footer id="site-footer" class="bg-surface-container-high border-t border-outline-variant mt-auto"></footer>
 
     <!-- Accessible Poster Lightbox Modal -->
-    <div id="poster-lightbox" role="dialog" aria-modal="true" aria-labelledby="poster-lightbox-title"
-        aria-hidden="true"
+    <div id="poster-lightbox" role="dialog" aria-modal="true" aria-labelledby="poster-lightbox-title" aria-hidden="true"
         class="hidden fixed inset-0 z-[100] bg-[#1b1c19]/85 backdrop-blur-sm p-4 sm:p-6 md:p-10 items-center justify-center">
         <div
             class="relative w-full max-w-4xl max-h-[92vh] bg-[#FBF9F4] rounded-xl shadow-2xl overflow-hidden flex flex-col">
             <!-- Modal Header -->
-            <div
-                class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#3C2300]/15 bg-[#F7F1E5]">
+            <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#3C2300]/15 bg-[#F7F1E5]">
                 <div class="min-w-0">
                     <h3 id="poster-lightbox-title"
                         class="font-headline-sm text-[20px] sm:text-[22px] font-semibold text-[#2A1700] truncate"></h3>
