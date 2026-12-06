@@ -13,10 +13,9 @@ import { fileURLToPath } from 'node:url';
 import { parseTimestamp, formatTime } from '../utils/time.js';
 import { SITE_CONFIG, resolveSiteHref } from '../../shared/site-config.js';
 import { LESSONS } from '../lessons/index.js';
+import * as ReflectionData from '../../reflections/reflections-data.js';
 import {
   CANVAS_BACKGROUNDS,
-  REFLECTION_THEMES,
-  REFLECTIONS,
   getDailyReflectionIndex,
   pickRandomBackground,
   pickRandomReflectionIndex,
@@ -99,10 +98,13 @@ check('SITE_CONFIG includes Meditate link',
   SITE_CONFIG.practiceItems.some((item) => item.path === 'meditation.html'));
 
 /* ---- Reflections data integrity ---- */
+const teachingsJson = fs.readFileSync(path.join(REPO_ROOT, 'reflections', 'teachings.json'), 'utf8');
+await ReflectionData.loadReflections('data:application/json,' + encodeURIComponent(teachingsJson));
+const { REFLECTIONS, REFLECTION_THEMES } = ReflectionData;
 const validThemes = new Set(REFLECTION_THEMES.map((t) => t.id));
 const uniqueIds = new Set(REFLECTIONS.map((r) => r.id));
 check('REFLECTIONS has unique ids for every entry', uniqueIds.size === REFLECTIONS.length && REFLECTIONS.length > 0);
-check('every reflection uses a registered theme', REFLECTIONS.every((r) => validThemes.has(r.theme)));
+check('every reflection uses a registered theme', REFLECTIONS.every((r) => r.themes.every((t) => validThemes.has(t))));
 check('every reflection lessonId points to a registered lesson',
   REFLECTIONS.every((r) => !r.lessonId || Object.prototype.hasOwnProperty.call(LESSONS, r.lessonId)));
 check('getDailyReflectionIndex is deterministic and stays in bounds', (() => {
@@ -145,10 +147,10 @@ check('pickRandomReflectionIndex respects selected category and handles empty ca
   const mindIdx = pickRandomReflectionIndex('nature-of-mind', -1, () => 0);
   const mindNext = pickRandomReflectionIndex('nature-of-mind', mindIdx, () => 0);
   const allNext = pickRandomReflectionIndex('all', 0, () => 0);
-  const emptyCategory = pickRandomReflectionIndex('refuge', 0, () => 0);
+  const emptyCategory = pickRandomReflectionIndex('no-such-theme', 0, () => 0);
   return (
-    REFLECTIONS[mindIdx]?.theme === 'nature-of-mind' &&
-    REFLECTIONS[mindNext]?.theme === 'nature-of-mind' &&
+    REFLECTIONS[mindIdx]?.themes.includes('nature-of-mind') &&
+    REFLECTIONS[mindNext]?.themes.includes('nature-of-mind') &&
     mindNext !== mindIdx &&
     allNext !== 0 &&
     emptyCategory === -1

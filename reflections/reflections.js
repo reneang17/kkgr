@@ -17,20 +17,20 @@ import '../shared/tailwind-config.js';
 import { initSiteChrome } from '../shared/site-chrome.js';
 import {
   DEFAULT_REFLECTION_AUTHOR,
-  REFLECTION_THEMES,
-  REFLECTIONS,
   getDailyReflectionIndex,
+  loadReflections,
   pickRandomBackground,
   pickRandomReflectionIndex,
 } from './reflections-data.js';
+import * as Data from './reflections-data.js';
 import { createQuoteCanvas } from './quote-canvas.js';
 import { renderQuoteCanvasBlob, copyQuoteWithCanvas } from './quote-export.js';
 
-const dailyIndex = getDailyReflectionIndex(new Date(), REFLECTIONS.length);
-const MAX_RANDOM_PICKS = 3;
-let activeIndex = dailyIndex;
+let REFLECTIONS = [];
+let REFLECTION_THEMES = [];
+let dailyIndex = 0;
+let activeIndex = 0;
 let activeBackdrop = null;
-let randomPicksUsed = 0;
 
 // Contemplation timer state (60 seconds)
 const CONTEMPLATION_SECONDS = 60;
@@ -253,11 +253,24 @@ function renderFeatured(index, { updateUrl = false } = {}) {
 
   if (promptEl) {
     promptEl.textContent = item.prompt || '';
+    const promptBox = promptEl.closest('.mt-5');
+    if (promptBox) promptBox.hidden = !item.prompt;
   }
 
   const cleanSource = String(item.sourceTitle || '').trim();
   if (sourceEl) {
-    sourceEl.textContent = cleanSource;
+    const url = /^https?:\/\//i.test(item.sourceUrl || '') ? item.sourceUrl : '';
+    if (url && cleanSource) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = cleanSource;
+      link.className = 'underline decoration-[#285E51]/40 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51]';
+      sourceEl.replaceChildren(link);
+    } else {
+      sourceEl.textContent = cleanSource;
+    }
   }
   if (sourceWrapEl) {
     sourceWrapEl.hidden = !cleanSource;
@@ -359,7 +372,7 @@ if (categorySelectEl) {
 
 if (randomBtn) {
   randomBtn.addEventListener('click', () => {
-    if (randomPicksUsed >= MAX_RANDOM_PICKS || REFLECTIONS.length <= 1) return;
+    if (REFLECTIONS.length <= 1) return;
 
     const selectedCategory = categorySelectEl?.value || 'all';
     const nextIndex = pickRandomReflectionIndex(selectedCategory, activeIndex);
@@ -371,22 +384,10 @@ if (randomBtn) {
     }
 
     showCategoryNote('');
-    randomPicksUsed += 1;
     stopContemplationTimer();
 
     renderFeatured(nextIndex, { updateUrl: true });
 
-    if (randomPicksUsed >= MAX_RANDOM_PICKS) {
-      randomBtn.disabled = true;
-      randomBtn.setAttribute('aria-disabled', 'true');
-      randomBtn.title = 'Take a moment to contemplate this reflection.';
-      if (randomLabelEl) {
-        randomLabelEl.textContent = 'Reflection Chosen';
-      }
-      if (categorySelectEl) {
-        categorySelectEl.disabled = true;
-      }
-    }
   });
 }
 
@@ -416,9 +417,16 @@ document.addEventListener('keydown', (e) => {
 
 // Boot page (Treasury of Reflections grid is intentionally skipped while hidden)
 initSiteChrome();
-populateCategoryDropdown();
-activeIndex = resolveInitialIndex();
-renderFeatured(activeIndex, { updateUrl: false });
+try {
+  await loadReflections();
+  ({ REFLECTIONS, REFLECTION_THEMES } = Data);
+  dailyIndex = getDailyReflectionIndex(new Date(), REFLECTIONS.length);
+  populateCategoryDropdown();
+  activeIndex = resolveInitialIndex();
+  renderFeatured(activeIndex, { updateUrl: false });
+} catch (err) {
+  console.error(err);
+}
 
 // Tell the CSS how far down the page the hero photo starts (site header + green
 // banner vary by screen size) so it fills exactly the rest of the first screen.
