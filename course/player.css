@@ -698,7 +698,8 @@
 
 /* D. Floating Top-Right Corner Chapters Menu Button */
 .kkgr-player-scope .top-corner-menu-btn {
-  display: none;
+  /* Shown on every device and browser, not only touch/narrow screens */
+  display: flex;
   position: absolute;
   /* Hug the right edge, clear of YouTube's settings gear */
   top: 4px;
