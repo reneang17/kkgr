@@ -992,12 +992,15 @@ function toggleChaptersDrawer() {
   }
 }
 
-/** Keeps the floating top-corner chapters button visible. */
+/** Keeps the floating top-corner chapters button visible (except over slides). */
 function updateTopCornerMenuVisibility() {
   if (!topCornerMenuBtn) return;
-  // Always available, on every device and throughout playback (slides included),
-  // so viewers can reach the chapters from inside the video at any moment.
-  topCornerMenuBtn.classList.add('is-visible');
+  // Always available, on every device and throughout playback, so viewers can
+  // reach the chapters from inside the video. The one exception is a keypoint
+  // slide: the video is paused, the slide has its own buttons, and the corner
+  // button would cover the lineage logo in the slide's top-right corner.
+  const drawerOpen = chaptersDrawerLayer && chaptersDrawerLayer.classList.contains('active');
+  topCornerMenuBtn.classList.toggle('is-visible', !activeStoppingSlide || drawerOpen);
 }
 
 /* Fullscreen Controller */
@@ -1065,6 +1068,9 @@ function exitPseudoFullscreen() {
   document.body.classList.remove('has-pseudo-fullscreen');
   updateFullscreenState();
   if (slideLayout) slideLayout.refresh();
+  // Return the viewer to the player, not the top of the page (the page can lose
+  // its scroll position while locked, e.g. after rotating the phone).
+  requestAnimationFrame(() => playerBox.scrollIntoView({ block: 'center' }));
 }
 
 function toggleFullscreen() {
