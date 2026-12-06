@@ -102,7 +102,7 @@ export function pickRandomBackground(previousId = null, randomFn = Math.random) 
 }
 
 /** Source of truth: reflections/teachings.json — a list of
- *  { teaching, source, source_url, date, tags[] }. Replace that file to update
+ *  { title, teaching, source, source_url, date, tags[], prompt? }. Replace that file to update
  *  the page; themes are derived from the tags automatically. */
 export const TEACHINGS_URL = new URL('./teachings.json', import.meta.url).href;
 
@@ -157,9 +157,9 @@ export function toReflection(raw, idx) {
     theme: slugify(themeLabel),
     themes: tags.map(slugify),
     themeLabel,
-    title: '',
+    title: String(raw.title || '').trim(),
     quote,
-    prompt: '',
+    prompt: String(raw.prompt || '').trim(),
     sourceTitle: String(raw.source || '').trim(),
     sourceUrl: raw.source_url || '',
     date: raw.date || '',
