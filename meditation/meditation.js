@@ -10,6 +10,7 @@ import '../shared/tailwind-config.js';
 import { initSiteChrome } from '../shared/site-chrome.js';
 import {
   MEDITATIONS,
+  PLAYLISTS,
   buildYouTubeEmbedUrl,
   buildYouTubeThumbnail,
   buildYouTubeWatchUrl,
@@ -23,11 +24,17 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function getInitialSelection() {
+/** The playlist named by ?p= on meditation-playlist.html (first one as fallback). */
+function getActivePlaylist() {
+  const id = new URLSearchParams(window.location.search).get('p');
+  return PLAYLISTS.find((p) => p.id === id) || PLAYLISTS[0];
+}
+
+function getInitialSelection(list) {
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('practice');
   const requestedTime = Number(params.get('t'));
-  const found = MEDITATIONS.find((m) => m.id === requestedId) || MEDITATIONS[0];
+  const found = list.find((m) => m.id === requestedId) || list[0];
   const startSeconds = Number.isFinite(requestedTime) && requestedTime > 0 ? Math.floor(requestedTime) : 0;
   return { meditation: found, startSeconds };
 }
@@ -71,7 +78,18 @@ function initMeditationPage() {
 
   if (!stageEl || !iframeEl || !libraryGrid) return;
 
-  let activeMeditation = MEDITATIONS[0];
+  // Fill the banner and picture from the playlist, and limit the videos to it.
+  const playlist = getActivePlaylist();
+  const list = playlist.items.map((id) => MEDITATIONS.find((m) => m.id === id)).filter(Boolean);
+  document.title = `${playlist.title} | Meditate | Khenchen Konchog Gyaltshen Rinpoche`;
+  const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  setText('pl-title', playlist.title);
+  setText('pl-crumb', playlist.title);
+  setText('pl-description', playlist.description);
+  const imgEl = document.getElementById('pl-image');
+  if (imgEl) imgEl.src = playlist.image;
+
+  let activeMeditation = list[0];
   let activeStartSeconds = 0;
   let copyResetTimer = null;
 
@@ -135,7 +153,7 @@ function initMeditationPage() {
   }
 
   function renderLibrary() {
-    libraryGrid.innerHTML = MEDITATIONS.map((item) => {
+    libraryGrid.innerHTML = list.map((item) => {
       const isActive = item.id === activeMeditation.id;
       const thumbUrl = buildYouTubeThumbnail(item.youtubeId);
       const markerHint =
@@ -186,9 +204,9 @@ function initMeditationPage() {
             <div class="pt-3 border-t border-[#ECE4D5] flex items-center justify-between text-[12px] font-label-md font-semibold uppercase tracking-[0.12em] ${
               isActive ? 'text-[#7C0F2E]' : 'text-[#5A3A0E]'
             }">
-              <span>${isActive ? 'Currently Selected' : 'Open Practice'}</span>
+              <span>${isActive ? 'Now in the Player' : 'Open in Player'}</span>
               <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">
-                ${isActive ? 'check_circle' : 'arrow_upward'}
+                ${isActive ? 'check_circle' : 'arrow_downward'}
               </span>
             </div>
           </div>
@@ -244,7 +262,7 @@ function initMeditationPage() {
   libraryGrid.addEventListener('click', (e) => {
     const card = e.target.closest('[data-select-meditation]');
     if (!card) return;
-    const chosen = MEDITATIONS.find((m) => m.id === card.dataset.selectMeditation);
+    const chosen = list.find((m) => m.id === card.dataset.selectMeditation);
     if (!chosen) return;
     selectMeditation(chosen, { startSeconds: 0, autoplay: false, scrollToPlayer: true, syncUrl: true });
   });
@@ -265,7 +283,7 @@ function initMeditationPage() {
     });
   }
 
-  const initial = getInitialSelection();
+  const initial = getInitialSelection(list);
   selectMeditation(initial.meditation, {
     startSeconds: initial.startSeconds,
     autoplay: false,
@@ -276,7 +294,28 @@ function initMeditationPage() {
 if (typeof document !== 'undefined') {
   initSiteChrome({ root: '.', currentPage: 'meditation.html' });
   initMeditationHeroStage();
+  renderPlaylistCards();
   initMeditationPage();
+}
+
+/** Meditate page: one card per playlist (picture, title, description). */
+function renderPlaylistCards() {
+  const wrap = document.getElementById('med-playlists');
+  if (!wrap) return;
+  wrap.innerHTML = PLAYLISTS.map((p) => `
+    <a href="meditation-playlist.html?p=${encodeURIComponent(p.id)}" class="med-playlist-card">
+      <div class="med-playlist-card-img">
+        <img src="${escapeHtml(p.image)}" alt="" loading="lazy" />
+      </div>
+      <div class="med-playlist-card-body">
+        <h3 class="med-playlist-card-title">${escapeHtml(p.title)}</h3>
+        <p class="med-playlist-card-text">${escapeHtml(p.description)}</p>
+        <span class="med-playlist-card-cta">
+          <span>${p.items.length} video${p.items.length === 1 ? '' : 's'} · Open playlist</span>
+          <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>
+        </span>
+      </div>
+    </a>`).join('');
 }
 
 function initMeditationHeroStage() {

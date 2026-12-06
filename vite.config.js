@@ -25,6 +25,13 @@ function copyCourseAssets() {
         }
       }
 
+      // Playlist pictures are referenced from JS data (meditation-data.js), so
+      // Vite cannot see them; copy the folder as-is.
+      const meditateSrc = resolve(__dirname, 'images', 'meditate');
+      if (existsSync(meditateSrc)) {
+        cpSync(meditateSrc, resolve(__dirname, 'dist', 'images', 'meditate'), { recursive: true });
+      }
+
       const teachingsMapSrc = resolve(__dirname, 'images', 'map of teachings');
       const teachingsMapDest = resolve(__dirname, 'dist', 'images', 'map of teachings');
       if (existsSync(teachingsMapSrc)) {
@@ -51,6 +58,7 @@ export default defineConfig({
         biography: resolve(__dirname, 'biography.html'),
         dailyReflection: resolve(__dirname, 'daily-reflection.html'),
         meditation: resolve(__dirname, 'meditation.html'),
+        meditationPlaylist: resolve(__dirname, 'meditation-playlist.html'),
         course: resolve(__dirname, 'course/index.html'),
         watch: resolve(__dirname, 'course/watch.html'),
       },
