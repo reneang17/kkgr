@@ -86,9 +86,11 @@ html[data-page-zoom="large"] {
 .reflection-hero-photo {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px);
-  height: calc(100svh - 80px);
-  min-height: 360px;
+  /* Fill from below the green banner (--hero-top, set by reflections.js) to
+     the bottom of the first screen; content below appears on scroll. */
+  height: calc(100vh - var(--hero-top, 320px));
+  height: calc(100svh - var(--hero-top, 320px));
+  min-height: 260px;
   overflow: hidden;
   background-color: #285e51;
 }
