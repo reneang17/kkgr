@@ -22,38 +22,17 @@
   background-color: #2a1700;
 }
 
-/* Bodh Gaya photo height: sized so the first screen shows the photo AND a peek
-   of the next section, instead of a photo that fills (or overflows) the screen.
-   - Width-based ratio keeps the crop natural: 4:3 on phones, 16:9 on tablets,
-     2.4:1 on wide desktops.
-   - The viewport cap (100svh minus where the hero starts, set by meditation.js as
-     --med-hero-top, minus a ~96px peek) keeps it
-     from pushing the next section below the fold on short screens.
-   - min/max keep it sensible on tiny phones and very large monitors.
-   (The 4-panel "Four Stages" view below has its own sizing and is unchanged.) */
+/* Bodh Gaya photo height: fills the rest of the first screen, from where the
+   hero starts (--med-hero-top, set by meditation.js) to the bottom of the
+   viewport. Scrolling then reveals the content below. */
 .med-hero-photo {
-  --med-photo-ratio-h: 75vw;
-  --med-hero-peek: 96px;
   position: relative;
   width: 100%;
-  height: min(var(--med-photo-ratio-h), calc(100vh - var(--med-hero-top, 320px) - var(--med-hero-peek)));
-  height: min(var(--med-photo-ratio-h), calc(100svh - var(--med-hero-top, 320px) - var(--med-hero-peek)));
-  min-height: 220px;
-  max-height: 620px;
+  height: calc(100vh - var(--med-hero-top, 320px));
+  height: calc(100svh - var(--med-hero-top, 320px));
+  min-height: 260px;
   overflow: hidden;
   background-color: #2a1700;
-}
-
-@media (min-width: 640px) {
-  .med-hero-photo {
-    --med-photo-ratio-h: 56.25vw;
-  }
-}
-
-@media (min-width: 1280px) {
-  .med-hero-photo {
-    --med-photo-ratio-h: 41.67vw;
-  }
 }
 
 .med-hero-photo-img {

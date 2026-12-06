@@ -289,8 +289,8 @@ function initMeditationHeroStage() {
   const toggleLabel = document.getElementById('med-hero-view-toggle-label');
 
   // Tell the CSS how far down the page the hero starts (site header + yellow
-  // banner, which vary by screen size) so the Bodh Gaya photo can leave a peek
-  // of the next section on the first screen. See .med-hero-photo in meditation.css.
+  // banner, which vary by screen size) so the Bodh Gaya photo can fill the rest
+  // of the first screen. See .med-hero-photo in meditation.css.
   const syncHeroTop = () => {
     const top = Math.round(stageEl.getBoundingClientRect().top + window.scrollY);
     stageEl.style.setProperty('--med-hero-top', `${top}px`);
