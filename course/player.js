@@ -992,38 +992,11 @@ function toggleChaptersDrawer() {
   }
 }
 
-/**
- * Updates floating top-corner menu button visibility on mobile/touch screens:
- * - Hidden during stopping slides (Takeaways, Coming up, Final) to prevent distraction.
- * - Always visible when chapters drawer is active.
- * - Otherwise, ONLY visible when the video is paused, before starting, or after ending.
- */
+/** Keeps the floating top-corner chapters button visible. */
 function updateTopCornerMenuVisibility() {
   if (!topCornerMenuBtn) return;
-
-  // 1. If stopping slide is active, ALWAYS hide (never distract during slides!)
-  if (activeStoppingSlide) {
-    topCornerMenuBtn.classList.remove('is-visible');
-    return;
-  }
-
-  // 2. If chapters drawer is active, keep button active/visible
-  if (chaptersDrawerLayer && chaptersDrawerLayer.classList.contains('active')) {
-    topCornerMenuBtn.classList.add('is-visible');
-    return;
-  }
-
-  // 3. In fullscreen the control bar beneath the player is not reachable, so the
-  //    corner button is the only route into the chapters drawer. Keep it visible
-  //    there even during playback. (Outside fullscreen the control bar is right
-  //    below the player, so the button stays out of the way while watching.)
-  if (isAnyFullscreen()) {
-    topCornerMenuBtn.classList.add('is-visible');
-    return;
-  }
-
-  // 4. Otherwise (mobile/touch, where CSS displays it): keep the translucent
-  //    button available during playback too, so chapters are always reachable.
+  // Always available, on every device and throughout playback (slides included),
+  // so viewers can reach the chapters from inside the video at any moment.
   topCornerMenuBtn.classList.add('is-visible');
 }
 
