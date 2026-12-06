@@ -23,14 +23,14 @@ export const SITE_CONFIG = {
   practiceItems: [
     {
       id: 'vajra-publication',
-      label: 'Vajra Publication',
+      label: 'Vajra Publications',
       path: 'index.html#pathways',
       dotColor: '#1A2744',
     },
     {
       id: 'listen',
       label: 'Listen',
-      path: 'index.html#pathways',
+      path: 'course/index.html',
       dotColor: '#FFFFFF',
       dotBorder: true,
     },
