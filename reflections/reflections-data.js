@@ -106,6 +106,27 @@ export function pickRandomBackground(previousId = null, randomFn = Math.random) 
  *  the page; themes are derived from the tags automatically. */
 export const TEACHINGS_URL = new URL('./teachings.json', import.meta.url).href;
 
+/** The category list (and its order) shown in the dropdown. */
+export const REFLECTION_TAGS = [
+  'Nature of Mind',
+  'Precious Human Life',
+  'Impermanence',
+  'Cause & Effect',
+  'Sufferings of Samsara',
+  'Four Immeasurables',
+  'Refuge',
+  'Bodhicitta',
+  'Generosity',
+  'Moral Ethics',
+  'Patience',
+  'Joyful Effort',
+  'Meditative Concentration',
+  'Wisdom',
+  'Dedication',
+  'Guru Devotion',
+  'Buddha Activities & Qualities',
+];
+
 export let REFLECTION_THEMES = [{ id: 'all', label: 'All Categories' }];
 export let REFLECTIONS = [];
 
@@ -151,11 +172,9 @@ export async function loadReflections(url = TEACHINGS_URL) {
   if (!res.ok) throw new Error(`Could not load teachings (${res.status})`);
   const data = await res.json();
   REFLECTIONS = data.map(toReflection).filter((r) => r.quote);
-  const counts = new Map();
-  for (const raw of data) for (const t of raw.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
   REFLECTION_THEMES = [
     { id: 'all', label: 'All Categories' },
-    ...[...counts.keys()].sort((x, y) => x.localeCompare(y)).map((label) => ({ id: slugify(label), label })),
+    ...REFLECTION_TAGS.map((label) => ({ id: slugify(label), label })),
   ];
   return REFLECTIONS;
 }
