@@ -27,8 +27,8 @@ export const MEDITATIONS = [
       'Use the section markers below the player to begin from the opening explanation or jump straight to the start of the Guru Yoga practice at 1:35.',
     ],
     markers: [
-      { label: 'Brief Explanation', timeLabel: '0:00', seconds: 0 },
-      { label: 'Begin Guru Yoga Practice', timeLabel: '1:35', seconds: 95 },
+      { label: 'Listen to the instructions first', timeLabel: '0:00', seconds: 0 },
+      { label: 'Go directly to the meditation', timeLabel: '1:35', seconds: 95 },
     ],
     resources: [],
     practiceText: null,
@@ -111,6 +111,38 @@ export const MEDITATIONS = [
       },
     ],
     practiceText: null,
+  },
+];
+
+/**
+ * Playlists shown as cards on meditation.html. Each opens
+ * meditation-playlist.html?p=<id>, which lists its `items` (MEDITATIONS ids).
+ * Titles, descriptions, images and items are placeholders to be replaced.
+ */
+export const PLAYLISTS = [
+  {
+    id: 'guided-meditations',
+    title: 'Guided Meditations',
+    image: 'images/meditate/siddharta-2.png',
+    description:
+      'Selected guided meditations led by Khenchen Rinpoche: settling the mind, cultivating kindness and compassion, and resting in the nature of mind.',
+    items: ['guided-vajradhara', 'guru-yoga-vajradhara'],
+  },
+  {
+    id: 'sadhanas',
+    title: 'Sadhanas & Daily Practices',
+    image: 'images/meditate/siddharta-3.png',
+    description:
+      'Recitations and deity-yoga sadhanas commonly practised on a daily basis, guided step by step by Khenchen Rinpoche.',
+    items: ['chenrezig-sadhana-en', 'chenrezig-sadhana-en-es'],
+  },
+  {
+    id: 'meditation-teachings',
+    title: 'Teachings on Meditation',
+    image: 'images/meditate/siddharta-4.png',
+    description:
+      'Instructions and supporting teachings on how to meditate, placed in the context of Khenchen Rinpoche’s wider teachings.',
+    items: ['guru-yoga-vajradhara', 'chenrezig-sadhana-en'],
   },
 ];
 
