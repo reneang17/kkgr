@@ -419,3 +419,17 @@ initSiteChrome();
 populateCategoryDropdown();
 activeIndex = resolveInitialIndex();
 renderFeatured(activeIndex, { updateUrl: false });
+
+// Tell the CSS how far down the page the hero photo starts (site header + green
+// banner vary by screen size) so it fills exactly the rest of the first screen.
+(() => {
+  const photo = document.querySelector('.reflection-hero-photo');
+  if (!photo) return;
+  const sync = () => {
+    const top = Math.round(photo.getBoundingClientRect().top + window.scrollY);
+    photo.style.setProperty('--hero-top', `${top}px`);
+  };
+  sync();
+  window.addEventListener('resize', sync, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+})();
