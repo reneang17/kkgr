@@ -32,6 +32,10 @@ let dailyIndex = 0;
 let activeIndex = 0;
 let activeBackdrop = null;
 
+// The "Example for today's contemplation" box is hidden for now because the
+// examples were AI-generated. Set to true to show them again.
+const SHOW_CONTEMPLATION_EXAMPLES = false;
+
 // Contemplation timer state (60 seconds)
 const CONTEMPLATION_SECONDS = 60;
 let timerInterval = null;
@@ -254,7 +258,11 @@ function renderFeatured(index, { updateUrl = false } = {}) {
   if (promptEl) {
     promptEl.textContent = item.prompt || '';
     const promptBox = promptEl.closest('.mt-5');
-    if (promptBox) promptBox.hidden = !item.prompt;
+    if (promptBox) {
+      const show = SHOW_CONTEMPLATION_EXAMPLES && Boolean(item.prompt);
+      promptBox.hidden = !show;
+      promptBox.classList.toggle('hidden', !show);
+    }
   }
 
   const cleanSource = String(item.sourceTitle || '').trim();
