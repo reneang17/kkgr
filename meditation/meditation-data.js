@@ -4,13 +4,104 @@
  *
  * Each meditation entry may define:
  *   - `markers`: optional timestamp jump buttons (in seconds) for skipping between
- *     introductory explanation and guided practice
+ *     introductory explanation and guided practice. A marker with `endSeconds`
+ *     (and `endLabel`) plays only that passage and stops there.
+ *   - `passageOnly`: optional; when true the video always opens on its first
+ *     marker's passage (for a guided meditation taken from a longer talk).
  *   - `resources`: optional external links (e.g., official Vajra Publications sadhana texts)
  *   - `practiceText`: optional structured prayer / sadhana text rendered in the
  *     collapsible Practice Text drawer below the player
  */
 
 export const MEDITATIONS = [
+  {
+    id: 'loving-kindness-four-vital-points',
+    youtubeId: 'idvhX_GtgO4',
+    title: 'Vital Points for the Cultivation of Loving-kindness',
+    subtitle: 'Instructions by Kyobpa Jikten Sumgön, with commentary by Khenchen Rinpoche',
+    category: 'Loving-kindness',
+    language: 'English',
+    duration: '2h 14m',
+    date: '',
+    summary:
+      'The cultivation of loving-kindness as taught by Kyobpa Jikten Sumgön, founder of the Drikung Kagyu lineage, with commentary by Khenchen Rinpoche.',
+    description: [
+      'This teaching introduces the cultivation of loving-kindness through a short text of instructions by Kyobpa Jikten Sumgön, founder of the Drikung Kagyu lineage.',
+      'Khenchen Rinpoche comments on the text and explains the way Jikten Sumgön taught loving-kindness to be developed in meditation and brought into daily life.',
+      'The root text and a transcript of Rinpoche’s commentary can be downloaded below.',
+    ],
+    markers: [],
+    resources: [
+      {
+        label: 'Transcript of the commentary by Khenchen Rinpoche',
+        url: 'meditation/downloads/loving-kindness-commentary-khenchen-rinpoche.pdf',
+        note: 'PDF',
+      },
+      {
+        label: 'Root text: Instructions on Loving-kindness by Drikung Kyobpa',
+        url: 'meditation/downloads/loving-kindness-root-text-drikung-kyobpa.pdf',
+        note: 'PDF',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'loving-kindness-jewel-ornament',
+    youtubeId: 'OeliE8y-bHA',
+    title: 'Loving-kindness in the Jewel Ornament of Liberation',
+    subtitle: 'Instruction with a guided meditation, by Khenchen Rinpoche',
+    category: 'Loving-kindness',
+    language: 'English',
+    duration: '2h 11m',
+    date: '',
+    summary:
+      'The cultivation of loving-kindness as presented in Gampopa’s Jewel Ornament of Liberation, explained by Khenchen Rinpoche, with a short guided meditation.',
+    description: [
+      'In this class from his series on the Essence of Gampopa’s Jewel Ornament of Liberation, Khenchen Rinpoche teaches the chapter on loving-kindness and compassion, explaining how Gampopa presents the cultivation of loving-kindness.',
+      'Within the instruction, Rinpoche leads a short guided meditation on the kindness of our mother, as the Jewel Ornament of Liberation describes it: “There are four: the kindness of giving you a body, the kindness of undergoing hardships for you, the kindness of giving you life, and the kindness of showing you the world.”',
+      'Use the buttons below the player to watch the whole class, or to play only the guided meditation.',
+    ],
+    markers: [
+      { label: 'Watch the whole instruction', timeLabel: '0:00', seconds: 0 },
+      {
+        label: 'Only the guided meditation',
+        timeLabel: '58:18',
+        seconds: 3498,
+        endLabel: '1:05:23',
+        endSeconds: 3923,
+      },
+    ],
+    resources: [],
+    practiceText: null,
+  },
+  {
+    id: 'loving-kindness-bodhicitta-meditation',
+    youtubeId: 'Bn1umNGNR9w',
+    title: 'Guided Meditation on Loving-kindness Towards All',
+    subtitle: 'From a teaching on the cultivation of bodhicitta by Jikten Sumgön',
+    category: 'Loving-kindness',
+    language: 'English',
+    duration: '11m',
+    date: '',
+    passageOnly: true,
+    summary:
+      'A guided meditation on recognizing that all beings seek peace and happiness, and on cultivating loving-kindness towards all of them.',
+    description: [
+      'In this guided meditation, Khenchen Rinpoche leads us to become aware that all beings, just like us, seek peace and happiness, and to cultivate loving-kindness towards all of them.',
+      'It was given as part of a teaching on the cultivation of bodhicitta according to Kyobpa Jikten Sumgön, and so it encourages us to develop this same mind even towards those individuals we find difficult.',
+    ],
+    markers: [
+      {
+        label: 'Play the guided meditation',
+        timeLabel: '35:54',
+        seconds: 2154,
+        endLabel: '47:10',
+        endSeconds: 2830,
+      },
+    ],
+    resources: [],
+    practiceText: null,
+  },
   {
     id: 'guru-yoga-vajradhara',
     youtubeId: 'L7jFjLNKc68',
@@ -121,6 +212,19 @@ export const MEDITATIONS = [
  */
 export const PLAYLISTS = [
   {
+    id: 'loving-kindness',
+    title: 'Loving-kindness, practices & instructions',
+    image: 'images/meditate/maitri-dog-and-cat.jpg',
+    // Playlist page only: its own picture below the yellow banner (the card
+    // above keeps `image`), shown whole rather than cropped to the banner's
+    // width, with a blurred copy filling any space left over.
+    bannerImage: 'images/meditate/loving-kindness-mother-and-child.jpg',
+    bannerAspect: 1672 / 941,
+    imageFit: 'contain',
+    description: '',
+    items: ['loving-kindness-four-vital-points', 'loving-kindness-jewel-ornament', 'loving-kindness-bodhicitta-meditation'],
+  },
+  {
     id: 'guided-meditations',
     title: 'Guided Meditations',
     image: 'images/meditate/siddharta-2.png',
@@ -162,17 +266,26 @@ export function buildYouTubeThumbnail(youtubeId) {
  * @param {string} youtubeId
  * @param {Object} [opts]
  * @param {number} [opts.startSeconds=0]
+ * @param {number} [opts.endSeconds=0] stop playback here (0 = play to the end)
  * @param {boolean} [opts.autoplay=false]
  * @returns {string}
  */
-export function buildYouTubeEmbedUrl(youtubeId, { startSeconds = 0, autoplay = false } = {}) {
+export function buildYouTubeEmbedUrl(youtubeId, { startSeconds = 0, endSeconds = 0, autoplay = false } = {}) {
   const params = new URLSearchParams({
     rel: '0',
     modestbranding: '1',
     playsinline: '1',
+    // Lets meditation.js control the player (keeping playback inside a passage).
+    enablejsapi: '1',
   });
+  if (typeof window !== 'undefined' && window.location && /^https?:$/.test(window.location.protocol)) {
+    params.set('origin', window.location.origin);
+  }
   const sec = Math.max(0, Math.floor(Number(startSeconds) || 0));
   if (sec > 0) params.set('start', String(sec));
+  // YouTube stops playback here, so a marker can play just one passage.
+  const end = Math.floor(Number(endSeconds) || 0);
+  if (end > sec) params.set('end', String(end));
   if (autoplay) params.set('autoplay', '1');
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?${params.toString()}`;
 }

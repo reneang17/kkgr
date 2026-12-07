@@ -71,114 +71,94 @@
             <img id="pl-image" src="images/meditate/siddharta-2.png" alt="" class="med-hero-photo-img" decoding="async" />
         </section>
 
-        <!-- Curated Guided Meditations Library -->
-        <section aria-labelledby="med-library-heading" class="py-10 sm:py-12 bg-[#FAF8F3]">
-            <div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin-desktop">
-                <header class="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                        <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C5300] mb-1.5">
-                            In This Playlist
-                        </p>
-                        <h2 id="med-library-heading"
-                            class="font-display-lg text-[28px] sm:text-[34px] leading-tight font-semibold text-[#2A1700]">
-                            Videos
-                        </h2>
-                    </div>
-                    <p class="font-body-md italic text-[18px] text-[#6B5A4C]">
-                        Choose a video; it opens in the player below.
-                    </p>
-                </header>
-
-                <div id="med-library-grid" class="med-playlist-list"></div>
-            </div>
-        </section>
-
-        <!-- Featured Active Meditation Sanctuary -->
-        <section id="meditation-stage" aria-label="Active guided meditation"
-            class="py-10 sm:py-14 bg-[#F3EFE6] border-b border-[#E1D8C6] scroll-mt-20">
-            <div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin-desktop">
-
-                <!-- Responsive 16:9 YouTube Sanctuary Player -->
-                <div class="med-player-shell">
-                    <div class="med-player-aspect">
-                        <iframe id="med-player-iframe" class="med-player-iframe"
-                            src="https://www.youtube-nocookie.com/embed/L7jFjLNKc68?rel=0&amp;modestbranding=1&amp;playsinline=1"
-                            title="Guru Yoga of Vajradhara — Khenchen Konchog Gyaltshen Rinpoche"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-
-                <!-- Details & Jump Markers Panel -->
-                <div class="mt-6 bg-white border border-[#E1D8C6] rounded-[6px] p-6 sm:p-8 shadow-sm space-y-6">
-                    <!-- Metadata & Title -->
-                    <div class="space-y-2">
-                        <div class="flex flex-wrap items-center gap-2 text-[12px] font-label-md uppercase tracking-[0.12em]">
-                            <span id="med-active-category"
-                                class="px-2.5 py-0.5 rounded-full bg-[#FAB75F]/30 text-[#5A3400] font-semibold">Guru Yoga</span>
-                            <span id="med-active-language"
-                                class="px-2.5 py-0.5 rounded-full bg-[#F3EFE6] text-[#4E4239] font-medium">English</span>
-                            <span id="med-active-duration"
-                                class="px-2.5 py-0.5 rounded-full bg-[#F3EFE6] text-[#4E4239] font-medium tabular-nums">2h 22m</span>
-                            <span id="med-active-date"
-                                class="px-2.5 py-0.5 rounded-full bg-[#F3EFE6] text-[#6B5A4C] font-normal">April 17, 2021</span>
+        <!-- Watch area: the player and the chosen video's details on the left,
+             the numbered list of the playlist's videos on the right -->
+        <section id="meditation-stage" aria-label="Watch the videos in this playlist"
+            class="py-10 sm:py-12 bg-[#F3EFE6] border-b border-[#E1D8C6] scroll-mt-20">
+            <div class="max-w-[1240px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="med-watch-layout">
+                    <!-- Responsive 16:9 YouTube player -->
+                    <div class="med-watch-player">
+                        <div class="med-player-shell">
+                            <div class="med-player-aspect">
+                                <iframe id="med-player-iframe" class="med-player-iframe"
+                                    src="about:blank"
+                                    title="Video player"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
                         </div>
-
-                        <h2 id="med-active-title"
-                            class="font-display-lg text-[28px] sm:text-[34px] leading-[1.18] font-semibold text-[#2A1700] pt-1">
-                            Guru Yoga of Vajradhara
-                        </h2>
-                        <p id="med-active-subtitle"
-                            class="font-body-lg italic text-[19px] text-[#6B5A4C] leading-snug">
-                            Brief explanation followed by guided Guru Yoga practice
-                        </p>
                     </div>
 
-                    <!-- Section / Timestamp Jump Bar (shown when meditation has markers) -->
-                    <div id="med-markers-wrap" class="pt-1">
-                        <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7C0F2E] mb-2.5">
-                            Start from
-                        </p>
-                        <div id="med-markers-list" class="flex flex-wrap items-center gap-2.5" role="group"
-                            aria-label="Practice section timestamps"></div>
+                    <!-- Details of the video in the player -->
+                    <div class="med-watch-details">
+                        <div class="bg-white border border-[#E1D8C6] rounded-[6px] p-6 sm:p-8 shadow-sm space-y-6">
+                            <!-- Ways to watch (shown when the video has markers): first in the
+                                 card so they are easy to spot -->
+                            <div id="med-markers-wrap" hidden class="pb-5 border-b border-[#ECE4D5]">
+                                <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7C0F2E] mb-2.5">
+                                    Choose how to watch
+                                </p>
+                                <div id="med-markers-list" class="flex flex-wrap items-center gap-2.5" role="group"
+                                    aria-label="Choose how to watch"></div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5300]">
+                                    <span id="med-active-position">Now playing</span>
+                                </p>
+                                <h2 id="med-active-title"
+                                    class="font-display-lg text-[28px] sm:text-[34px] leading-[1.18] font-semibold text-[#2A1700]">
+                                </h2>
+                                <p id="med-active-subtitle"
+                                    class="font-body-lg italic text-[19px] text-[#6B5A4C] leading-snug"></p>
+                            </div>
+
+                            <div id="med-active-description" class="med-prose"></div>
+
+                            <!-- Downloads and texts -->
+                            <div id="med-resources-wrap" hidden class="pt-4 border-t border-[#ECE4D5]">
+                                <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5300] mb-2.5">
+                                    Texts &amp; downloads
+                                </p>
+                                <ul id="med-resources-list" class="space-y-2 font-body-md text-[17px]"></ul>
+                            </div>
+
+                            <!-- Collapsible practice text (shown when a video has practiceText) -->
+                            <details id="med-practice-text-wrap" hidden class="med-text-panel">
+                                <summary
+                                    class="cursor-pointer list-none flex items-center justify-between gap-4 font-headline-sm text-[18px] font-medium text-[#2A1700]">
+                                    <span id="med-practice-text-title">Practice Text</span>
+                                    <span class="material-symbols-outlined text-[20px] text-[#7C0F2E]" aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div id="med-practice-text-body" class="med-text-body mt-4 pt-4 border-t border-[#E1D8C6]"></div>
+                            </details>
+
+                            <div class="pt-4 border-t border-[#ECE4D5] flex flex-wrap items-center justify-between gap-4">
+                                <a id="med-youtube-link" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 font-label-md text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7C0F2E] hover:opacity-80 transition-opacity">
+                                    <span>Watch on YouTube</span>
+                                    <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">open_in_new</span>
+                                </a>
+
+                                <button type="button" id="med-copy-link"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#E1D8C6] bg-[#FBF8F1] hover:border-[#7C0F2E]/50 text-[#3C2300] hover:text-[#7C0F2E] font-label-md text-[12px] font-medium uppercase tracking-[0.12em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C0F2E]">
+                                    <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">link</span>
+                                    <span id="med-copy-link-label">Share this video</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Practice Overview -->
-                    <div id="med-active-description" class="med-prose"></div>
-
-                    <!-- Optional Sadhana / External Text Resources -->
-                    <div id="med-resources-wrap" hidden class="pt-4 border-t border-[#ECE4D5]">
-                        <p class="font-label-md text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5300] mb-2.5">
-                            Companion Practice Texts
-                        </p>
-                        <ul id="med-resources-list" class="space-y-2 font-body-md text-[17px]"></ul>
-                    </div>
-
-                    <!-- Collapsible Practice Text Drawer (displayed whenever a meditation includes practiceText) -->
-                    <details id="med-practice-text-wrap" hidden class="med-text-panel">
-                        <summary
-                            class="cursor-pointer list-none flex items-center justify-between gap-4 font-headline-sm text-[18px] font-medium text-[#2A1700]">
-                            <span id="med-practice-text-title">Practice Text</span>
-                            <span class="material-symbols-outlined text-[20px] text-[#7C0F2E]" aria-hidden="true">expand_more</span>
-                        </summary>
-                        <div id="med-practice-text-body" class="med-text-body mt-4 pt-4 border-t border-[#E1D8C6]"></div>
-                    </details>
-
-                    <!-- Quiet Utility Row -->
-                    <div class="pt-4 border-t border-[#ECE4D5] flex flex-wrap items-center justify-between gap-4">
-                        <a id="med-youtube-link" href="https://www.youtube.com/watch?v=L7jFjLNKc68" target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 font-label-md text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7C0F2E] hover:opacity-80 transition-opacity">
-                            <span>Watch on YouTube</span>
-                            <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">open_in_new</span>
-                        </a>
-
-                        <button type="button" id="med-copy-link"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#E1D8C6] bg-[#FBF8F1] hover:border-[#7C0F2E]/50 text-[#3C2300] hover:text-[#7C0F2E] font-label-md text-[12px] font-medium uppercase tracking-[0.12em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C0F2E]">
-                            <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">link</span>
-                            <span id="med-copy-link-label">Share Practice</span>
-                        </button>
-                    </div>
+                    <!-- The playlist's videos, numbered in order (beside the player on
+                         wide screens, between the player and the details on phones) -->
+                    <aside class="med-queue" aria-labelledby="med-queue-heading">
+                        <div class="med-queue-head">
+                            <h2 id="med-queue-heading" class="med-queue-heading">Videos in this playlist</h2>
+                            <p id="med-queue-count" class="med-queue-count"></p>
+                        </div>
+                        <ol id="med-library-grid" class="med-queue-list"></ol>
+                    </aside>
                 </div>
             </div>
         </section>
