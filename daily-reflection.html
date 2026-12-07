@@ -70,22 +70,18 @@
         <section aria-label="Featured Daily Reflection"
             class="py-10 sm:py-12 md:py-16 bg-[#ECE9E1] border-b border-[#DDD7C8]">
             <div class="max-w-[660px] mx-auto px-0 sm:px-6">
-                <!-- Centered Section Introduction Above Today's Reflection -->
-                <p
-                    class="px-margin-mobile sm:px-2 mb-3 text-center font-body-lg text-[19px] sm:text-[21px] leading-relaxed text-[#3E433F] max-w-[580px] mx-auto">
-                    Short reflections from Most Venerable Khenchen Konchog Gyaltshen Rinpoche — take a quiet breath,
-                    contemplate a single point, and carry it gently into your practice.
-                </p>
-                <p
-                    class="px-margin-mobile sm:px-2 mb-8 sm:mb-10 text-center font-poppins text-[14px] sm:text-[15px] leading-relaxed text-[#6B645C] max-w-[580px] mx-auto">
-                    To stay in touch with the latest quotes and find information about upcoming events, please
-                    visit our
-                    <a href="https://www.facebook.com/KhenchenKonchogGyaltshen/" target="_blank" rel="noopener noreferrer"
-                        class="text-[#285E51] font-medium underline decoration-[#285E51]/40 underline-offset-2 hover:decoration-[#285E51]">Facebook page</a>.
-                </p>
+                <!-- Short Introduction: who the words are from and how to use them -->
+                <header class="px-margin-mobile sm:px-2 mb-7 sm:mb-9 text-center max-w-[540px] mx-auto">
+                    <p class="font-body-lg text-[18px] sm:text-[20px] leading-relaxed text-[#3E433F]">
+                        Short reflections from Most Venerable Khenchen Konchog Gyaltshen Rinpoche.
+                    </p>
+                    <p class="mt-2 font-poppins text-[14px] sm:text-[15px] leading-relaxed text-[#6B645C]">
+                        Read slowly, rest with one point, and carry it into your day.
+                    </p>
+                </header>
 
                 <!-- Pure 4:5 Portrait Page Canvas (Full-bleed width on narrow screens) -->
-                <article id="featured-card-stage" class="quote-page-frame" aria-label="Reflection quote page">
+                <article id="featured-card-stage" class="quote-page-frame" style="scroll-margin-top: 96px;" aria-label="Reflection quote page">
                     <div id="quote-page-canvas" class="quote-page-canvas">
                         <div id="quote-page-body" class="quote-page-body">
                             <h2 id="featured-title" class="quote-page-title">Digesting the Teachings</h2>
@@ -142,19 +138,19 @@
                             class="underline decoration-[#6B645C]/50 underline-offset-2 hover:text-[#285E51] hover:decoration-[#285E51] transition-colors">Unsplash</a>
                     </p>
 
-                    <!-- Row 1: Primary Actions for This Reflection (Balanced 2-up Hero Button Grid) -->
+                    <!-- Actions for this reflection -->
                     <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" id="contemplation-toggle" aria-pressed="false"
                             class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] bg-[#285E51] hover:bg-[#1F4B40] text-white font-headline-sm text-[18px] font-medium shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] focus-visible:ring-offset-2">
                             <span id="contemplation-icon" class="material-symbols-outlined text-[19px]"
                                 aria-hidden="true">self_improvement</span>
-                            <span id="contemplation-label">Pause &amp; Reflect (1 min)</span>
+                            <span id="contemplation-label">Reflect for 1 minute</span>
                         </button>
 
                         <button type="button" id="reflection-copy"
                             class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#285E51]/55 bg-white hover:bg-[#F5F3EE] text-[#285E51] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51]">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
-                            <span id="reflection-copy-label">Copy Quote</span>
+                            <span id="reflection-copy-label">Copy to share</span>
                         </button>
                     </div>
 
@@ -171,39 +167,57 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Secondary Action — Draw Another Reflection by Category (random on every press) -->
-                    <div class="mt-4 pt-4 border-t border-[#DDD7C8] grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button type="button" id="reflection-random"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#D4CBB8] bg-[#F7F1E5] hover:bg-[#EFE7D6] hover:border-[#285E51]/50 text-[#1A2744] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#F7F1E5] disabled:hover:border-[#D4CBB8]">
-                            <span class="material-symbols-outlined text-[19px] text-[#285E51]"
-                                aria-hidden="true">shuffle</span>
-                            <span id="reflection-random-label">Choose Another</span>
-                        </button>
-
-                        <div class="relative w-full">
-                            <label for="reflection-category" class="sr-only">Choose reflection category</label>
-                            <select id="reflection-category"
-                                class="w-full appearance-none rounded-[10px] border border-[#D4CBB8] bg-white hover:border-[#285E51]/60 text-[#1A2744] font-headline-sm text-[18px] pl-4 pr-10 py-3 shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed">
-                                <option value="all">All Categories</option>
-                                <option value="nature-of-mind">Nature of Mind</option>
-                                <option value="precious-human-life">Precious Human Life</option>
-                                <option value="impermanence">Impermanence</option>
-                                <option value="cause-and-effect">Cause &amp; Effect</option>
-                                <option value="sufferings-of-samsara">Sufferings of Samsara</option>
-                                <option value="four-immeasurables">Four Immeasurables</option>
-                                <option value="refuge">Refuge</option>
-                                <option value="bodhicitta">Bodhicitta</option>
-                                <option value="paramitas">Paramitas</option>
-                                <option value="guru-devotion">Guru Devotion</option>
-                                <option value="buddha-qualities">Buddha Qualities</option>
-                            </select>
-                            <span
-                                class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#285E51]"
-                                aria-hidden="true">expand_more</span>
+                    <!-- Read another reflection: pick a topic (shows one at once) or draw another -->
+                    <section aria-labelledby="another-heading"
+                        class="mt-8 p-5 sm:p-6 rounded-[12px] bg-[#F7F4EC] border border-[#DDD7C8]">
+                        <h2 id="another-heading"
+                            class="font-headline-sm text-[20px] sm:text-[22px] text-[#1A2744] leading-snug">
+                            Read another reflection
+                        </h2>
+                        <p class="mt-1 font-poppins text-[13px] sm:text-[14px] text-[#6B645C]">
+                            Choose a topic, or let one come to you.
+                        </p>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
+                            <div>
+                                <label for="reflection-category"
+                                    class="block mb-1.5 font-poppins text-[12px] font-semibold tracking-wider uppercase text-[#285E51]">Topic</label>
+                                <div class="relative w-full">
+                                    <select id="reflection-category"
+                                        class="w-full appearance-none rounded-[10px] border border-[#D4CBB8] bg-white hover:border-[#285E51]/60 text-[#1A2744] font-headline-sm text-[18px] pl-4 pr-10 py-3 shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <option value="all">Any topic</option>
+                                        <option value="nature-of-mind">Nature of Mind</option>
+                                        <option value="precious-human-life">Precious Human Life</option>
+                                        <option value="impermanence">Impermanence</option>
+                                        <option value="cause-and-effect">Cause &amp; Effect</option>
+                                        <option value="sufferings-of-samsara">Sufferings of Samsara</option>
+                                        <option value="four-immeasurables">Four Immeasurables</option>
+                                        <option value="refuge">Refuge</option>
+                                        <option value="bodhicitta">Bodhicitta</option>
+                                        <option value="paramitas">Paramitas</option>
+                                        <option value="guru-devotion">Guru Devotion</option>
+                                        <option value="buddha-qualities">Buddha Qualities</option>
+                                    </select>
+                                    <span
+                                        class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#285E51]"
+                                        aria-hidden="true">expand_more</span>
+                                </div>
+                            </div>
+                            <button type="button" id="reflection-random"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#285E51]/55 bg-white hover:bg-[#F5F3EE] text-[#285E51] font-headline-sm text-[18px] font-normal shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#285E51] disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shuffle</span>
+                                <span id="reflection-random-label">Show another</span>
+                            </button>
                         </div>
-                    </div>
-                    <p id="reflection-category-note" role="status" hidden
-                        class="hidden mt-2.5 px-1 font-poppins text-[13px] text-[#574143]"></p>
+                        <p id="reflection-category-note" role="status" hidden
+                            class="hidden mt-3 font-poppins text-[13px] text-[#574143]"></p>
+                    </section>
+
+                    <!-- Stay in touch (quiet footer note) -->
+                    <p class="mt-6 px-1 text-center font-poppins text-[13px] sm:text-[14px] leading-relaxed text-[#6B645C]">
+                        For new quotes and upcoming events, follow Rinpoche on
+                        <a href="https://www.facebook.com/KhenchenKonchogGyaltshen/" target="_blank" rel="noopener noreferrer"
+                            class="text-[#285E51] font-medium underline decoration-[#285E51]/40 underline-offset-2 hover:decoration-[#285E51]">Facebook</a>.
+                    </p>
 
                     <!-- Companion Contemplation Note: hidden for now (the examples were AI-generated).
                          To show it again, set SHOW_CONTEMPLATION_EXAMPLES to true in reflections/reflections.js. -->

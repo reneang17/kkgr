@@ -5,11 +5,11 @@
  *   - Displays Today's Reflection on a pure 4:5 portrait canvas with a randomly
  *     selected artwork backdrop and calm title-then-phrase reveal
  *   - Displays photo attribution whenever an Unsplash backdrop is active
- *   - Provides a "Choose Another" button paired with a category
- *     selector so visitors can draw up to 3 themed reflections without over-consuming
+ *   - Provides a "Show another" button paired with a topic selector; choosing a
+ *     topic shows a reflection from it at once
  *   - Automatically reveals a page-switching menu ONLY when a quote spans 2+ pages
  *   - Copies the quote together with its rendered 4:5 canvas image
- *   - Provides a 1-minute Pause & Reflect contemplation timer
+ *   - Provides a 1-minute "Reflect for 1 minute" contemplation timer
  *   - Treasury of Reflections grid is intentionally disabled/hidden for now
  */
 
@@ -92,7 +92,7 @@ function populateCategoryDropdown() {
   const options = REFLECTION_THEMES.map((theme) => {
     const opt = document.createElement('option');
     opt.value = theme.id;
-    opt.textContent = theme.id === 'all' ? 'All Categories' : theme.label;
+    opt.textContent = theme.id === 'all' ? 'Any topic' : theme.label;
     return opt;
   });
   categorySelectEl.replaceChildren(...options);
@@ -158,7 +158,7 @@ function stopContemplationTimer() {
   }
   timerRemaining = CONTEMPLATION_SECONDS;
   if (timerIconEl) timerIconEl.textContent = 'self_improvement';
-  if (timerLabelEl) timerLabelEl.textContent = 'Pause & Reflect (1 min)';
+  if (timerLabelEl) timerLabelEl.textContent = 'Reflect for 1 minute';
   if (timerBtn) timerBtn.setAttribute('aria-pressed', 'false');
   if (timerBarWrapEl) timerBarWrapEl.classList.add('hidden');
   if (timerBarEl) timerBarEl.style.width = '0%';
@@ -352,7 +352,7 @@ async function copyActiveReflection() {
   } finally {
     copyBtn.disabled = false;
     window.setTimeout(() => {
-      if (copyLabelEl) copyLabelEl.textContent = 'Copy Quote';
+      if (copyLabelEl) copyLabelEl.textContent = 'Copy to share';
     }, 2400);
   }
 }
@@ -375,19 +375,22 @@ function showCategoryNote(message) {
 
 // Wire "Choose Randomly" button (usable up to 3 times) paired with the category selector
 if (categorySelectEl) {
-  categorySelectEl.addEventListener('change', () => showCategoryNote(''));
+  // Choosing a topic shows a reflection from it right away
+  categorySelectEl.addEventListener('change', () => {
+    showCategoryNote('');
+    if (categorySelectEl.value !== 'all') showAnotherReflection();
+  });
 }
 
-if (randomBtn) {
-  randomBtn.addEventListener('click', () => {
+function showAnotherReflection() {
     if (REFLECTIONS.length <= 1) return;
 
     const selectedCategory = categorySelectEl?.value || 'all';
     const nextIndex = pickRandomReflectionIndex(selectedCategory, activeIndex);
     if (nextIndex < 0) {
       const theme = REFLECTION_THEMES.find((t) => t.id === selectedCategory);
-      const label = theme ? theme.label : 'this category';
-      showCategoryNote(`Reflections for ${label} are coming soon — please choose another category.`);
+      const label = theme ? theme.label : 'this topic';
+      showCategoryNote(`Reflections on ${label} are coming soon. Please choose another topic.`);
       return;
     }
 
@@ -396,7 +399,16 @@ if (randomBtn) {
 
     renderFeatured(nextIndex, { updateUrl: true });
 
-  });
+    // Bring the new reflection into view if its top has scrolled off screen
+    const stage = document.getElementById('featured-card-stage');
+    if (stage && stage.getBoundingClientRect().top < 0) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+}
+
+if (randomBtn) {
+  randomBtn.addEventListener('click', showAnotherReflection);
 }
 
 if (copyBtn) {
