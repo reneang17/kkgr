@@ -53,8 +53,8 @@ export const CANVAS_BACKGROUNDS = [
   {
     id: 'monastery-sky',
     label: 'Mountain Monastery',
-    style: 'monastery',
-    hasFrame: false,
+    style: 'framed-light',
+    hasFrame: true,
     image: 'images/reflections/reflection-canvas-monastery.png',
     credit: null,
   },

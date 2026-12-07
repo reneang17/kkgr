@@ -10,7 +10,7 @@
  *   - Adaptive translucent warm stone-gray card tinted to the painting's sky
  *     tone (#A19E9C swatch), with pure white typography:
  *       - Title: Bitter, uppercase, centered
- *       - Body:  Raleway Regular (400), justified, vertically centered
+ *       - Body:  Literata Regular (400), left-aligned, vertically centered
  */
 
 /* ==========================================================================
@@ -19,12 +19,13 @@
 :root {
   --quote-card-rgb: 98, 96, 94;
   /* Stone-gray tint (matches #A19E9C swatch over clouds) */
-  --quote-card-opacity: 0.60;
+  --quote-card-opacity: 0.72;
   /* Fill translucency: 0.0 (clear) -> 1.0 (solid) */
   --quote-card-blur: 1px;
   /* Glass frost blur: 0px (sharp) -> 12px (heavy mist) */
-  --quote-card-brightness: 0.94;
-  /* Backdrop dimming behind white text: 0.85 -> 1.0 */
+  --quote-card-brightness: 0.80;
+  /* Backdrop dimming behind white text: 0.75 -> 1.0 (0.80 keeps white text
+     at 4.5:1 contrast or more on the default Misty Peaks backdrop) */
   --quote-card-border-opacity: 0.22;
   /* Hairline border visibility: 0.0 -> 0.5 */
   --quote-margin-x: 68px;
@@ -33,13 +34,17 @@
   /* Inner horizontal breathing room inside the translucent card */
   --quote-line-height: 1.50;
   /* Vertical spacing between quote lines: 1.35 (tight) -> 1.75 (airy) */
-  --quote-title-size: 23px;
+  /* Sizes are logical px on the 800x1000 canvas; readers see them scaled by
+     the frame (about x0.69-0.76 on laptops, x0.47-0.52 on phones). They are
+     chosen so body text reads at 18px or more on laptops and about 17px or
+     more on phones. Longer quotes simply flow onto more pages. */
+  --quote-title-size: 24px;
   /* Heading font size inside the 800x1000 logical canvas */
-  --quote-font-size: 29px;
+  --quote-font-size: 31px;
   /* Body font size for single-paragraph quotes */
-  --quote-font-size-multi: 23.5px;
+  --quote-font-size-multi: 26px;
   /* Body font size for multi-paragraph quotes */
-  --quote-author-size: 19.5px;
+  --quote-author-size: 21px;
   /* Author attribution font size inside the canvas */
 }
 
@@ -47,34 +52,34 @@
    Enlarges typography inside the fixed 800x1000 logical canvas while
    quote-canvas.js automatically re-paginates if a longer quote needs 2 pages. */
 html[data-page-zoom="large"] {
-  --quote-title-size: 26px;
-  --quote-font-size: 33px;
-  --quote-font-size-multi: 27px;
-  --quote-author-size: 21.5px;
-  --quote-line-height: 1.46;
+  --quote-title-size: 27px;
+  --quote-font-size: 35px;
+  --quote-font-size-multi: 30px;
+  --quote-author-size: 23px;
+  --quote-line-height: 1.5;
 }
 
 /* Small devices (< 640px):
    The translucent inner frame goes full side-to-side (--quote-margin-x: 0px)
-   with generous left/right inner margins (--quote-pad-x: 64px -> 672px text width)
+   with generous left/right inner margins (--quote-pad-x: 56px -> 688px text width)
    and larger mobile-friendly typography. */
 @media (max-width: 639px) {
   :root {
     --quote-margin-x: 0px;
-    --quote-pad-x: 64px;
-    --quote-title-size: 25px;
-    --quote-font-size: 32px;
-    --quote-font-size-multi: 26px;
-    --quote-author-size: 21px;
-    --quote-line-height: 1.48;
+    --quote-pad-x: 56px;
+    --quote-title-size: 30px;
+    --quote-font-size: 40px;
+    --quote-font-size-multi: 36px;
+    --quote-author-size: 26px;
+    --quote-line-height: 1.5;
   }
 
   html[data-page-zoom="large"] {
-    --quote-title-size: 28px;
-    --quote-font-size: 38px;
-    --quote-font-size-multi: 31px;
-    --quote-author-size: 23px;
-    --quote-line-height: 1.44;
+    --quote-title-size: 33px;
+    --quote-font-size: 46px;
+    --quote-font-size-multi: 42px;
+    --quote-author-size: 29px;
+    --quote-line-height: 1.5;
   }
 }
 
@@ -203,14 +208,20 @@ html[data-page-zoom="large"] {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  font-family: 'Raleway', sans-serif;
-  font-weight: 500;
+  /* Literata: a serif designed for reading on screens. The canvas is drawn
+     at 800x1000 and scaled down, so the optical size is pinned to a text
+     size (16) rather than taken from the large logical font size. */
+  font-family: 'Literata', Georgia, serif;
+  font-weight: 400;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 16;
   font-size: var(--quote-font-size);
   line-height: var(--quote-line-height);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--quote-body-color);
-  text-align: justify;
-  text-align-last: left;
+  /* Left-aligned (not justified): keeps word spacing even, which is easier
+     to read, especially on narrow phone lines */
+  text-align: left;
   overflow-wrap: break-word;
 }
 
@@ -220,7 +231,7 @@ html[data-page-zoom="large"] {
 
 .quote-page-paragraph {
   margin: 0;
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Literata', Georgia, serif;
   font-weight: 400;
   color: var(--quote-body-color);
 }
@@ -262,8 +273,8 @@ html[data-page-zoom="large"] {
      - cave-sky                  — Himalayan cerulean sky (#3B7EB2) overlay, white typography
      - teal-peaks                — Warm ivory sky (#F4ECE1) overlay, dark ink typography
      - golden-peaks              — Warm champagne sky (#F4E6D4) overlay, dark ink typography
+     - monastery-sky             — Cream sky (#FAF2EC) overlay above monastery peaks, dark ink typography
    Frameless presets:
-     - monastery-sky             — Open cream sky above monastery peaks, frameless dark ink
      - contemplative-niranjan    — Dark frameless preset (Unsplash: Niranjan _ Photographs)
      - contemplative-wasis-riyan — Dark frameless preset (Unsplash: Wasis Riyan)
    ========================================================================== */
@@ -283,10 +294,10 @@ html[data-page-zoom="large"] {
 
 .quote-page-frame[data-backdrop="cave-sky"] {
   --quote-bg-fallback: #3b7eb2;
-  --quote-card-rgb: 52, 116, 168;
-  --quote-card-opacity: 0.60;
+  --quote-card-rgb: 36, 90, 136;
+  --quote-card-opacity: 0.68;
   --quote-card-blur: 2px;
-  --quote-card-brightness: 0.94;
+  --quote-card-brightness: 0.78;
   --quote-card-border-opacity: 0.24;
   border-color: #6c9ec4;
 }
@@ -367,12 +378,19 @@ html[data-page-zoom="large"] {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   text-shadow:
-    0 2px 14px rgba(5, 10, 14, 0.78),
-    0 1px 4px rgba(5, 10, 14, 0.62);
+    0 0 2px rgba(5, 10, 14, 0.85),
+    0 1px 4px rgba(5, 10, 14, 0.7),
+    0 2px 14px rgba(5, 10, 14, 0.78);
 }
 
 .quote-page-frame[data-backdrop="monastery-sky"] {
   --quote-bg-fallback: #faf2ec;
+  --quote-card-rgb: 250, 242, 236;
+  --quote-card-opacity: 0.72;
+  --quote-card-blur: 2px;
+  --quote-card-brightness: 1.02;
+  --quote-card-border-rgb: 120, 104, 88;
+  --quote-card-border-opacity: 0.22;
   --quote-title-color: #285e51;
   --quote-body-color: #1f2421;
   --quote-author-color: #285e51;
@@ -380,20 +398,8 @@ html[data-page-zoom="large"] {
 }
 
 .quote-page-frame[data-backdrop="monastery-sky"] .quote-page-canvas {
-  padding: 156px calc(var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px)) 244px calc(var(--quote-margin-x, 68px) + var(--quote-pad-x, 40px));
   background-image: url('../images/reflections/reflection-canvas-monastery.png');
   background-position: center bottom;
-}
-
-.quote-page-frame[data-backdrop="monastery-sky"] .quote-page-body {
-  padding: 0;
-  max-height: 600px;
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  text-shadow: none;
 }
 
 /* ==========================================================================

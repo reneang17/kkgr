@@ -9,7 +9,7 @@
  *     topic shows a reflection from it at once
  *   - Automatically reveals a page-switching menu ONLY when a quote spans 2+ pages
  *   - Copies the quote together with its rendered 4:5 canvas image
- *   - Provides a 1-minute "Reflect for 1 minute" contemplation timer
+ *   - Provides a 1-minute Pause & Reflect contemplation timer
  *   - Treasury of Reflections grid is intentionally disabled/hidden for now
  */
 
@@ -158,7 +158,7 @@ function stopContemplationTimer() {
   }
   timerRemaining = CONTEMPLATION_SECONDS;
   if (timerIconEl) timerIconEl.textContent = 'self_improvement';
-  if (timerLabelEl) timerLabelEl.textContent = 'Reflect for 1 minute';
+  if (timerLabelEl) timerLabelEl.textContent = 'Pause & Reflect (1 min)';
   if (timerBtn) timerBtn.setAttribute('aria-pressed', 'false');
   if (timerBarWrapEl) timerBarWrapEl.classList.add('hidden');
   if (timerBarEl) timerBarEl.style.width = '0%';
