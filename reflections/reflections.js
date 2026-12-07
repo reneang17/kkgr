@@ -129,8 +129,8 @@ function updateQuotePageMenu({ pageIndex, pageCount }) {
       btn.setAttribute('aria-label', `Go to page ${idx + 1} of ${pageCount}`);
       btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
       btn.className = isCurrent
-        ? 'w-7 h-7 rounded-full bg-[#285E51] text-white font-poppins text-xs font-medium transition-colors'
-        : 'w-7 h-7 rounded-full bg-[#F5F3EE] hover:bg-[#E5DEC9] text-[#1A2744] font-poppins text-xs font-normal transition-colors';
+        ? 'w-9 h-9 rounded-full bg-[#285E51] text-white font-poppins text-[15px] font-medium transition-colors'
+        : 'w-9 h-9 rounded-full bg-[#F5F3EE] hover:bg-[#E5DEC9] text-[#1A2744] font-poppins text-[15px] font-normal transition-colors';
       btn.addEventListener('click', () => quoteCanvas?.goToPage(idx));
       return btn;
     });
