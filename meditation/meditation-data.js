@@ -59,7 +59,8 @@ export const MEDITATIONS = [
     description: [
       'In this class from his series on the Essence of Gampopa’s Jewel Ornament of Liberation, Khenchen Rinpoche teaches the chapter on loving-kindness and compassion, explaining how Gampopa presents the cultivation of loving-kindness.',
       'Within the instruction, Rinpoche leads a short guided meditation on the kindness of our mother, as the Jewel Ornament of Liberation describes it: “There are four: the kindness of giving you a body, the kindness of undergoing hardships for you, the kindness of giving you life, and the kindness of showing you the world.”',
-      'Use the buttons below the player to watch the whole class, or to play only the guided meditation.',
+      'You can find more details on this meditation in chapter seven, on loving-kindness and compassion, of the book itself, Gampopa’s Jewel Ornament of Liberation, in the English translation by Khenchen Rinpoche.',
+      'Use the buttons at the top of this panel to watch the whole class, or to play only the guided meditation.',
     ],
     markers: [
       { label: 'Watch the whole instruction', timeLabel: '0:00', seconds: 0 },
