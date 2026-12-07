@@ -7,7 +7,7 @@
  * collection — daily rotation, theme filters and ?r=<id> links follow.
  */
 
-export const DEFAULT_REFLECTION_AUTHOR = 'Khenchen Konchog Gyaltshen Rinpoché';
+export const DEFAULT_REFLECTION_AUTHOR = 'Khenchen Konchog Gyaltshen Rinpoche';
 
 export const CANVAS_BACKGROUNDS = [
   {
