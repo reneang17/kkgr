@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
     archiveName: 'Khenchen Archive',
     tagline: 'A digital sanctum for the preservation of Drikung Kagyu Buddhist heritage.',
     logoAlt: 'Khenchen Rinpoche Logo',
-    copyright: '© 2024 Khenchen Konchog Gyaltshen Rinpoche Archive. All rights reserved.',
+    copyright: '© 2026 Khenchen Konchog Gyaltshen Rinpoche Archive. All rights reserved.',
   },
 
   practiceItems: [
