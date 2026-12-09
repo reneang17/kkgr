@@ -328,6 +328,22 @@
   display: block;
 }
 
+/* Several pictures taking turns on a card (bannerImages): stacked, crossfading */
+.med-playlist-card-img.is-carousel {
+  position: relative;
+}
+
+.med-playlist-card-img.is-carousel img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.med-playlist-card-img.is-carousel img.is-active {
+  opacity: 1;
+}
+
 .med-playlist-card-body {
   padding: 22px 24px 24px;
   display: flex;
@@ -366,11 +382,27 @@
   .med-playlist-card {
     grid-template-columns: 240px 1fr;
   }
+  /* The picture fills the card's full height, so a taller text column never
+     leaves white space under it (at least a 240px square). */
   .med-playlist-card-img {
-    aspect-ratio: 1 / 1;
+    position: relative;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+  .med-playlist-card-img img {
+    position: absolute;
+    inset: 0;
   }
   .med-playlist-card-body {
     padding: 28px 32px;
+  }
+  /* Long descriptions end in an ellipsis instead of making the card taller */
+  .med-playlist-card-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
   }
   .med-playlist-card-title {
     font-size: 32px;
@@ -405,6 +437,30 @@
 .med-playlist-photo.is-contain .med-hero-photo-img {
   position: relative;
   object-fit: contain;
+}
+
+/* Several pictures taking turns (bannerImages): stacked, crossfading */
+.med-playlist-photo.is-carousel::before {
+  transition: background-image 900ms ease;
+}
+
+.med-playlist-photo.is-carousel .med-pl-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.med-playlist-photo.is-carousel .med-pl-slide.is-active {
+  opacity: 1;
+}
+
+.med-playlist-photo.is-carousel .med-pl-dots {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-playlist-photo.is-carousel .med-pl-slide { transition: none; }
 }
 
 /* ==========================================================================

@@ -145,22 +145,73 @@ export const MEDITATIONS = [
   },
   {
     id: 'chenrezig-sadhana-en',
-    youtubeId: 'AAZj1wXQdT4',
-    title: 'OM AH HUNG Sadhana of Chenrezig',
+    youtubeId: '4dHxH1lsXdE',
+    title: 'Om Ah Hum Sadhana of Chenrezig',
     subtitle: 'Step-by-step guided practice composed by Khenchen Rinpoche',
     category: 'Chenrezig Sadhana',
     language: 'English',
-    duration: '31m',
+    duration: '33m',
     date: '',
     summary:
       'A simple, step-by-step purification and accumulation practice featuring Chenrezig visualization and a Completion Stage resting in Mahamudra.',
     description: [
+      'You can follow this video as a guided meditation. It is also a transmission of the practice from Rinpoche.',
       'Composed by Khenchen Konchog Gyaltshen Rinpoche, this simple, step-by-step practice functions both as a method of purification and as a means for accomplishing the twofold accumulation of merit and wisdom.',
-      'The visualization of Chenrezig—interchangeable with any yidam deity one may already practice—and the recitation of OM AH HUNG purify negative karma and obscurations of body, speech, and mind through the inseparability of meditative concentration and emptiness. Its Completion Stage nurtures Mahamudra, which Rinpoche describes simply as “the mind as such.”',
+      'The visualization of Chenrezig—interchangeable with any yidam deity one may already practice—and the recitation of Om Ah Hum purify negative karma and obscurations of body, speech, and mind through the inseparability of meditative concentration and emptiness. Its Completion Stage nurtures Mahamudra, which Rinpoche describes simply as “the mind as such.”',
       'Inspired by a blessed vision of the name of Khunga Rinpoche—the great Mahasiddha who served as Rinpoche’s retreat master during his three-year solitary retreat in Ladakh—this sadhana carries the combined blessings of both masters.',
     ],
     markers: [],
     resources: [
+      {
+        label: 'Teaching session in which this practice was transmitted',
+        url: 'https://www.youtube.com/watch?v=AZMfVL6gZrQ&list=PLl4FHE4hEovOqqAMiTJFikjVicF0BweQV&index=4',
+        note: 'YouTube',
+      },
+      {
+        label: 'Playlist of the complete teachings in which this practice was transmitted',
+        url: 'https://www.youtube.com/playlist?list=PLl4FHE4hEovOqqAMiTJFikjVicF0BweQV',
+        note: 'YouTube playlist',
+      },
+      {
+        label: 'Sadhana Text (English) — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/om-ah-hung-sadhana-of-chenrezig/',
+        note: 'Free digital & print edition',
+      },
+      {
+        label: 'Sadhana Text (Chinese) — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/om-ah-hung-sadhana-of-chenrezig-chinese/',
+        note: 'Free digital & print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'tara-sadhana-en',
+    youtubeId: 'LxCKvWX6A_M',
+    title: 'Om Ah Hum Sadhana with Tara',
+    subtitle: 'The same practice, performed with White Tara or Green Tara',
+    category: 'Chenrezig Sadhana',
+    language: 'English',
+    duration: '33m',
+    date: '',
+    summary:
+      'Khenchen Rinpoche’s Om Ah Hum Sadhana, practised with the visualization of Tara.',
+    description: [
+      'You can follow this video as a guided meditation. It is also a transmission of the practice from Rinpoche.',
+      'This same practice may also be performed as White Tara, Green Tara or Chenrezig. In this recording, the image on screen helps you visualize the deity as Tara.',
+    ],
+    markers: [],
+    resources: [
+      {
+        label: 'Teaching session in which this practice was transmitted',
+        url: 'https://www.youtube.com/watch?v=AZMfVL6gZrQ&list=PLl4FHE4hEovOqqAMiTJFikjVicF0BweQV&index=4',
+        note: 'YouTube',
+      },
+      {
+        label: 'Playlist of the complete teachings in which this practice was transmitted',
+        url: 'https://www.youtube.com/playlist?list=PLl4FHE4hEovOqqAMiTJFikjVicF0BweQV',
+        note: 'YouTube playlist',
+      },
       {
         label: 'Sadhana Text (English) — Vajra Publications',
         url: 'https://www.vajrapub.com/product/om-ah-hung-sadhana-of-chenrezig/',
@@ -177,17 +228,19 @@ export const MEDITATIONS = [
   {
     id: 'chenrezig-sadhana-en-es',
     youtubeId: 'vJvBVJAwCMk',
-    title: 'OM AH HUNG Sadhana of Chenrezig (English & Spanish)',
-    subtitle: 'Práctica guiada bilingüe · Bilingual guided practice',
+    title: 'Om Ah Hum Sadhana of Chenrezig (English & Spanish)',
+    subtitle: 'The same sadhana in English, followed by the Spanish translation',
     category: 'Chenrezig Sadhana',
     language: 'English & Español',
     duration: '31m',
     date: '',
     summary:
-      'Bilingual English and Spanish guided session of Khenchen Rinpoche’s OM AH HUNG Sadhana of Chenrezig.',
+      'Bilingual English and Spanish guided session of Khenchen Rinpoche’s Om Ah Hum Sadhana of Chenrezig.',
     description: [
-      'Esta práctica sencilla y paso a paso, OM AH HUNG Sadhana de Chenrezig, compuesta por Khenchen Konchog Gyaltshen Rinpoche, funciona tanto como método de purificación como medio para lograr la doble acumulación de mérito y sabiduría.',
-      'La visualización de Chenrezig—intercambiable con cualquier deidad yidam que ya se esté practicando—y la recitación de OM AH HUNG purifican el karma negativo y los oscurecimientos del cuerpo, la palabra y la mente. Su etapa de culminación nutre el estado del Mahamudra: «la mente tal y como es».',
+      'You can follow this video as a guided meditation. It is also a transmission of the practice from Rinpoche.',
+      'Taught as part of the teachings The Letter of Drakpa Dorje — Stages of Mahamudra, organized by the Garchen Sangha MX at the Stupa of Loma Bonita.',
+      'Esta práctica sencilla y paso a paso, Om Ah Hum Sadhana de Chenrezig, compuesta por Khenchen Konchog Gyaltshen Rinpoche, funciona tanto como método de purificación como medio para lograr la doble acumulación de mérito y sabiduría.',
+      'La visualización de Chenrezig—intercambiable con cualquier deidad yidam que ya se esté practicando—y la recitación de Om Ah Hum purifican el karma negativo y los oscurecimientos del cuerpo, la palabra y la mente. Su etapa de culminación nutre el estado del Mahamudra: «la mente tal y como es».',
     ],
     markers: [],
     resources: [
@@ -226,20 +279,35 @@ export const PLAYLISTS = [
     items: ['loving-kindness-four-vital-points', 'loving-kindness-jewel-ornament', 'loving-kindness-bodhicitta-meditation'],
   },
   {
+    id: 'sadhanas',
+    title: 'Om Ah Hum Sadhana with Chenrezig & Tara',
+    image: 'images/meditate/siddharta-3.png',
+    // Playlist page only: pictures below the yellow banner, shown whole and
+    // taking turns (a carousel) instead of the single `image`.
+    bannerImages: [
+      { src: 'images/meditate/chenrezig-om-ah-hum.webp', alt: 'Chenrezig with the syllables Om, Ah and Hum at forehead, throat and heart' },
+      { src: 'images/meditate/tara-om-ah-hum.webp', alt: 'Green Tara with the syllables Om, Ah and Hum at forehead, throat and heart' },
+    ],
+    bannerAspect: 16 / 9,
+    description:
+      'A simple yet profound sadhana composed by Khenchen Rinpoche, rooted in loving-kindness and compassion. Practised with Chenrezig or Tara, it gently cultivates bodhicitta, meditative concentration and the wisdom of emptiness.',
+    // Playlist page only: a "Brief Introduction" shown above the player.
+    intro: {
+      heading: 'Brief Introduction',
+      paragraphs: [
+        'This simple yet profound practice was composed and taught by His Eminence Khensur Konchog Gyaltsen Rinpoche during his teachings on The Letter of Drakpa Dorje — Stages of Mahamudra at Drikung Kyobpa Choling and shared on Zoom on 9 November 2025.',
+        'Rooted in loving-kindness and compassion, this sadhana offers a guided method for cultivating bodhicitta, meditative concentration, and the wisdom of emptiness. It provides an accessible entry for beginners and a refreshing renewal for experienced practitioners, helping to overcome mental laxity and distraction.',
+      ],
+    },
+    items: ['chenrezig-sadhana-en', 'tara-sadhana-en', 'chenrezig-sadhana-en-es'],
+  },
+  {
     id: 'guided-meditations',
     title: 'Guided Meditations',
     image: 'images/meditate/siddharta-2.png',
     description:
       'Selected guided meditations led by Khenchen Rinpoche: settling the mind, cultivating kindness and compassion, and resting in the nature of mind.',
     items: ['guided-vajradhara', 'guru-yoga-vajradhara'],
-  },
-  {
-    id: 'sadhanas',
-    title: 'Sadhanas & Daily Practices',
-    image: 'images/meditate/siddharta-3.png',
-    description:
-      'Recitations and deity-yoga sadhanas commonly practised on a daily basis, guided step by step by Khenchen Rinpoche.',
-    items: ['chenrezig-sadhana-en', 'chenrezig-sadhana-en-es'],
   },
   {
     id: 'meditation-teachings',

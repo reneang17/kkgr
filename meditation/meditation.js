@@ -66,6 +66,8 @@ function initMeditationPage() {
   const descEl = document.getElementById('med-active-description');
   const resourcesWrap = document.getElementById('med-resources-wrap');
   const resourcesList = document.getElementById('med-resources-list');
+  const videosWrap = document.getElementById('med-videos-wrap');
+  const videosList = document.getElementById('med-videos-list');
   const textWrap = document.getElementById('med-practice-text-wrap');
   const textTitleEl = document.getElementById('med-practice-text-title');
   const textBodyEl = document.getElementById('med-practice-text-body');
@@ -86,8 +88,17 @@ function initMeditationPage() {
   setText('pl-description', playlist.description);
   const plDescEl = document.getElementById('pl-description');
   if (plDescEl) plDescEl.hidden = !playlist.description;
+  const introEl = document.getElementById('pl-intro');
+  if (introEl && playlist.intro && playlist.intro.paragraphs?.length) {
+    setText('pl-intro-heading', playlist.intro.heading || 'Brief Introduction');
+    document.getElementById('pl-intro-body').innerHTML = playlist.intro.paragraphs
+      .map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+    introEl.hidden = false;
+  }
   const imgEl = document.getElementById('pl-image');
-  if (imgEl) {
+  if (imgEl && playlist.bannerImages?.length > 1) {
+    initBannerCarousel(imgEl.closest('.med-playlist-photo'), playlist);
+  } else if (imgEl) {
     const bannerSrc = playlist.bannerImage || playlist.image;
     imgEl.src = bannerSrc;
     const photoEl = imgEl.closest('.med-playlist-photo');
@@ -205,15 +216,18 @@ function initMeditationPage() {
       .join('');
   }
 
+  /** Links on YouTube go under "Related teachings on YouTube"; the rest under "Texts & downloads". */
   function renderResources(meditation) {
-    if (!meditation.resources || !meditation.resources.length) {
-      resourcesWrap.hidden = true;
-      resourcesList.innerHTML = '';
-      return;
-    }
+    const all = meditation.resources || [];
+    const isYouTube = (url) => /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url);
+    fillLinks(videosWrap, videosList, all.filter((r) => isYouTube(r.url)), { showNote: false });
+    fillLinks(resourcesWrap, resourcesList, all.filter((r) => !isYouTube(r.url)), { showNote: true });
+  }
 
-    resourcesWrap.hidden = false;
-    resourcesList.innerHTML = meditation.resources
+  function fillLinks(wrap, listEl, links, { showNote }) {
+    if (!wrap || !listEl) return;
+    wrap.hidden = links.length === 0;
+    listEl.innerHTML = links
       .map(
         (res) => `
           <li>
@@ -222,7 +236,7 @@ function initMeditationPage() {
               <span>${escapeHtml(res.label)}</span>
               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">open_in_new</span>
             </a>
-            ${res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
+            ${showNote && res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
           </li>`
       )
       .join('');
@@ -388,8 +402,10 @@ function renderPlaylistCards() {
       : '<span>Coming soon</span>';
     return `
     <${tag}${href} class="med-playlist-card${ready ? '' : ' is-upcoming'}">
-      <div class="med-playlist-card-img">
-        <img src="${escapeHtml(p.image)}" alt="" loading="lazy" />
+      <div class="med-playlist-card-img${p.bannerImages?.length > 1 ? ' is-carousel' : ''}">
+        ${p.bannerImages?.length > 1
+          ? p.bannerImages.map((img, i) => `<img src="${escapeHtml(img.src)}" alt="" loading="lazy"${i === 0 ? ' class="is-active"' : ''} />`).join('')
+          : `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" />`}
       </div>
       <div class="med-playlist-card-body">
         <h3 class="med-playlist-card-title">${escapeHtml(p.title)}</h3>
@@ -398,6 +414,21 @@ function renderPlaylistCards() {
       </div>
     </${tag}>`;
   }).join('');
+  startCardCarousels(wrap);
+}
+
+/** Cards with several pictures fade from one to the next (no controls: the card is a link). */
+function startCardCarousels(wrap) {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.querySelectorAll('.med-playlist-card-img.is-carousel').forEach((box) => {
+    const imgs = [...box.querySelectorAll('img')];
+    let current = 0;
+    window.setInterval(() => {
+      imgs[current].classList.remove('is-active');
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add('is-active');
+    }, 6000);
+  });
 }
 
 function initMeditationHeroStage() {
@@ -540,4 +571,67 @@ function initMeditationHeroStage() {
       setHeroView(next);
     });
   }
+}
+
+/**
+ * Playlist page: the pictures in `bannerImages` take turns below the banner,
+ * each shown whole over a blurred copy of itself, with dots to choose one.
+ */
+function initBannerCarousel(photoEl, playlist) {
+  if (!photoEl) return;
+  const images = playlist.bannerImages;
+  const abs = (src) => new URL(src, document.baseURI).href;
+  photoEl.classList.add('is-contain', 'is-carousel');
+  photoEl.setAttribute('aria-roledescription', 'carousel');
+  if (playlist.bannerAspect) photoEl.style.setProperty('--pl-aspect', String(playlist.bannerAspect));
+  photoEl.innerHTML = `
+    ${images.map((img, i) => `
+      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || '')}"
+        class="med-hero-photo-img med-pl-slide${i === 0 ? ' is-active' : ''}"
+        decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />`).join('')}
+    <div role="group" aria-label="Choose a picture" class="med-hero-dots med-pl-dots">
+      ${images.map((_, i) => `
+        <button type="button" class="med-hero-dot${i === 0 ? ' is-active' : ''}" data-pl-dot="${i}"
+          aria-label="Show picture ${i + 1} of ${images.length}" aria-current="${i === 0}"></button>`).join('')}
+    </div>`;
+
+  const slides = [...photoEl.querySelectorAll('.med-pl-slide')];
+  const dots = [...photoEl.querySelectorAll('[data-pl-dot]')];
+  let current = 0;
+  let timer = null;
+
+  function show(index) {
+    current = (index + images.length) % images.length;
+    slides.forEach((el, i) => el.classList.toggle('is-active', i === current));
+    dots.forEach((el, i) => {
+      el.classList.toggle('is-active', i === current);
+      el.setAttribute('aria-current', String(i === current));
+    });
+    photoEl.style.setProperty('--pl-photo', `url("${abs(images[current].src)}")`);
+  }
+
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function start() {
+    if (reduceMotion || timer) return;
+    timer = window.setInterval(() => show(current + 1), 6000);
+  }
+  function stop() {
+    window.clearInterval(timer);
+    timer = null;
+  }
+
+  photoEl.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-pl-dot]');
+    if (!dot) return;
+    stop();
+    show(Number(dot.dataset.plDot));
+    start();
+  });
+  photoEl.addEventListener('mouseenter', stop);
+  photoEl.addEventListener('mouseleave', start);
+  photoEl.addEventListener('focusin', stop);
+  photoEl.addEventListener('focusout', start);
+
+  show(0);
+  start();
 }
