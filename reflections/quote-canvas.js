@@ -409,6 +409,7 @@ export function createQuoteCanvas({
     getPageCount: () => pages.length,
     getPageIndex: () => pageIndex,
     getCurrentPageParagraphs: () => pages[pageIndex] || [''],
+    getAllPageParagraphs: () => pages.map((page) => page || ['']),
     isMultiParagraph: () => hasMultipleParagraphs(currentText),
     refresh: applyScale,
   };

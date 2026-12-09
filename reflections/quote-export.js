@@ -412,6 +412,40 @@ export async function renderQuoteCanvasBlob({
 }
 
 /**
+ * Joins page images (PNG Blobs of equal width) one below the other into a
+ * single PNG, with a thin white gap between pages, so a quote that spans
+ * several pages can be copied to the clipboard as one picture.
+ *
+ * @param {Blob[]} blobs
+ * @returns {Promise<Blob>}
+ */
+export async function stackPageBlobs(blobs) {
+  if (blobs.length === 1) return blobs[0];
+  const images = await Promise.all(blobs.map((b) => createImageBitmap(b)));
+  const gap = Math.round(24 * EXPORT_SCALE);
+  const width = Math.max(...images.map((img) => img.width));
+  const height = images.reduce((sum, img) => sum + img.height, 0) + gap * (images.length - 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+  let y = 0;
+  images.forEach((img) => {
+    ctx.drawImage(img, 0, y);
+    y += img.height + gap;
+    if (typeof img.close === 'function') img.close();
+  });
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Could not join the quote pages'));
+    }, 'image/png');
+  });
+}
+
+/**
  * Copies the rendered reflection canvas image (and plain text when supported)
  * to the clipboard. Falls back to saving the PNG + copying plain text if the
  * browser restricts image clipboard writes.

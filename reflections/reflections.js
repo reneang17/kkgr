@@ -24,7 +24,7 @@ import {
 } from './reflections-data.js';
 import * as Data from './reflections-data.js';
 import { createQuoteCanvas } from './quote-canvas.js';
-import { renderQuoteCanvasBlob, copyQuoteWithCanvas } from './quote-export.js';
+import { renderQuoteCanvasBlob, copyQuoteWithCanvas, stackPageBlobs } from './quote-export.js';
 
 let REFLECTIONS = [];
 let REFLECTION_THEMES = [];
@@ -312,19 +312,25 @@ async function copyActiveReflection() {
   if (copyLabelEl) copyLabelEl.textContent = 'Preparing…';
 
   try {
-    const paragraphs = quoteCanvas ? quoteCanvas.getCurrentPageParagraphs() : [item.quote];
+    // Every page of the quote (one for a short quote), drawn as it looks on
+    // screen and joined top to bottom into one picture.
+    const pages = quoteCanvas ? quoteCanvas.getAllPageParagraphs() : [[item.quote]];
     const isMultiParagraph = quoteCanvas ? quoteCanvas.isMultiParagraph() : false;
 
-    const imageBlob = await renderQuoteCanvasBlob({
-      canvasEl: quoteCanvasEl,
-      backdropId: activeBackdrop?.id || 'mist-mountains',
-      backdropStyle: activeBackdrop?.style || 'framed',
-      hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
-      title: item.title || '',
-      author: authorLine,
-      paragraphs,
-      isMultiParagraph,
-    });
+    const pageBlobs = [];
+    for (const paragraphs of pages) {
+      pageBlobs.push(await renderQuoteCanvasBlob({
+        canvasEl: quoteCanvasEl,
+        backdropId: activeBackdrop?.id || 'mist-mountains',
+        backdropStyle: activeBackdrop?.style || 'framed',
+        hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
+        title: item.title || '',
+        author: authorLine,
+        paragraphs,
+        isMultiParagraph,
+      }));
+    }
+    const imageBlob = await stackPageBlobs(pageBlobs);
 
     const outcome = await copyQuoteWithCanvas({
       imageBlob,
@@ -335,9 +341,9 @@ async function copyActiveReflection() {
     if (copyLabelEl) {
       copyLabelEl.textContent =
         outcome === 'image'
-          ? 'Copied with Canvas'
+          ? (pages.length > 1 ? `Copied all ${pages.length} pages` : 'Copied with Canvas')
           : outcome === 'download'
-            ? 'Saved Canvas Image'
+            ? (pages.length > 1 ? `Saved all ${pages.length} pages` : 'Saved Canvas Image')
             : 'Copied Text';
     }
   } catch {
