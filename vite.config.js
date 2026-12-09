@@ -32,6 +32,12 @@ function copyCourseAssets() {
         cpSync(meditateSrc, resolve(__dirname, 'dist', 'images', 'meditate'), { recursive: true });
       }
 
+      // Downloadable PDFs (transcripts, root texts) linked from meditation-data.js.
+      const meditationDownloadsSrc = resolve(__dirname, 'meditation', 'downloads');
+      if (existsSync(meditationDownloadsSrc)) {
+        cpSync(meditationDownloadsSrc, resolve(__dirname, 'dist', 'meditation', 'downloads'), { recursive: true });
+      }
+
       const teachingsMapSrc = resolve(__dirname, 'images', 'map of teachings');
       const teachingsMapDest = resolve(__dirname, 'dist', 'images', 'map of teachings');
       if (existsSync(teachingsMapSrc)) {

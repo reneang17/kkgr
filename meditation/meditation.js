@@ -57,10 +57,8 @@ function updateQueryString(meditationId, startSeconds = 0) {
 function initMeditationPage() {
   const stageEl = document.getElementById('meditation-stage');
   const iframeEl = document.getElementById('med-player-iframe');
-  const categoryEl = document.getElementById('med-active-category');
-  const languageEl = document.getElementById('med-active-language');
-  const durationEl = document.getElementById('med-active-duration');
-  const dateEl = document.getElementById('med-active-date');
+  const positionEl = document.getElementById('med-active-position');
+  const queueCountEl = document.getElementById('med-queue-count');
   const titleEl = document.getElementById('med-active-title');
   const subtitleEl = document.getElementById('med-active-subtitle');
   const markersWrap = document.getElementById('med-markers-wrap');
@@ -68,6 +66,8 @@ function initMeditationPage() {
   const descEl = document.getElementById('med-active-description');
   const resourcesWrap = document.getElementById('med-resources-wrap');
   const resourcesList = document.getElementById('med-resources-list');
+  const videosWrap = document.getElementById('med-videos-wrap');
+  const videosList = document.getElementById('med-videos-list');
   const textWrap = document.getElementById('med-practice-text-wrap');
   const textTitleEl = document.getElementById('med-practice-text-title');
   const textBodyEl = document.getElementById('med-practice-text-body');
@@ -86,8 +86,108 @@ function initMeditationPage() {
   setText('pl-title', playlist.title);
   setText('pl-crumb', playlist.title);
   setText('pl-description', playlist.description);
+  const plDescEl = document.getElementById('pl-description');
+  if (plDescEl) plDescEl.hidden = !playlist.description;
+  const introEl = document.getElementById('pl-intro');
+  if (introEl && playlist.intro && playlist.intro.paragraphs?.length) {
+    setText('pl-intro-heading', playlist.intro.heading || 'Brief Introduction');
+    document.getElementById('pl-intro-body').innerHTML = playlist.intro.paragraphs
+      .map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+    introEl.hidden = false;
+  }
   const imgEl = document.getElementById('pl-image');
-  if (imgEl) imgEl.src = playlist.image;
+  if (imgEl && playlist.bannerImages?.length > 1) {
+    initBannerCarousel(imgEl.closest('.med-playlist-photo'), playlist);
+  } else if (imgEl) {
+    const bannerSrc = playlist.bannerImage || playlist.image;
+    imgEl.src = bannerSrc;
+    const photoEl = imgEl.closest('.med-playlist-photo');
+    if (playlist.imageFit === 'contain' && photoEl) {
+      photoEl.classList.add('is-contain');
+      // Absolute URL: a relative url() in a custom property resolves against the stylesheet.
+      photoEl.style.setProperty('--pl-photo', `url("${new URL(bannerSrc, document.baseURI).href}")`);
+      if (playlist.bannerAspect) photoEl.style.setProperty('--pl-aspect', String(playlist.bannerAspect));
+    }
+  }
+
+  /*
+   * Player control. Once the YouTube IFrame API is ready, videos are loaded
+   * through it. While a passage (a marker with an end time) is selected, the
+   * first press of play, on the video itself or on a button, starts at the
+   * passage, and playback pauses when it reaches the passage's end. After that
+   * first play people may seek anywhere they like.
+   */
+  let ytPlayer = null;
+  let ytReady = false;
+  // { videoId, start, end, started, stopped, last } while a passage is selected
+  let passage = null;
+  let passageTimer = null;
+
+  function watchPassageEnd() {
+    if (!ytReady || !passage) return;
+    const t = ytPlayer.getCurrentTime();
+    // Pause once when playback runs from inside the passage up to its end;
+    // jumping past the end by seeking is left alone.
+    if (!passage.stopped && passage.last >= passage.start - 1 && passage.last < passage.end && t >= passage.end) {
+      passage.stopped = true;
+      ytPlayer.pauseVideo();
+    }
+    passage.last = t;
+  }
+
+  function playInPlayer(videoId, { startSeconds = 0, endSeconds = 0, autoplay = false } = {}) {
+    passage = endSeconds > startSeconds
+      ? { videoId, start: startSeconds, end: endSeconds, started: false, stopped: false, last: startSeconds }
+      : null;
+    if (ytReady) {
+      // No endSeconds here: the end is handled by watchPassageEnd so that
+      // people can still seek past it after the first play.
+      const opts = { videoId, startSeconds };
+      if (autoplay) ytPlayer.loadVideoById(opts);
+      else ytPlayer.cueVideoById(opts);
+      return;
+    }
+    iframeEl.src = buildYouTubeEmbedUrl(videoId, { startSeconds, endSeconds, autoplay });
+  }
+
+  function initPlayerControl() {
+    const create = () => {
+      ytPlayer = new window.YT.Player(iframeEl, {
+        events: {
+          onReady: () => {
+            ytReady = true;
+            // The page first loaded the video with an end time in its address;
+            // cue it again without one (unless it is already playing).
+            const state = ytPlayer.getPlayerState();
+            if (passage && state !== window.YT.PlayerState.PLAYING && state !== window.YT.PlayerState.BUFFERING) {
+              ytPlayer.cueVideoById({ videoId: passage.videoId, startSeconds: passage.start });
+            }
+          },
+          onStateChange: (e) => {
+            window.clearInterval(passageTimer);
+            passageTimer = null;
+            if (!passage || e.data !== window.YT.PlayerState.PLAYING) return;
+            if (!passage.started) {
+              passage.started = true;
+              const t = ytPlayer.getCurrentTime();
+              if (t < passage.start - 1.5 || t > passage.end) ytPlayer.seekTo(passage.start, true);
+              passage.last = passage.start;
+            }
+            passageTimer = window.setInterval(watchPassageEnd, 400);
+          },
+        },
+      });
+    };
+    if (window.YT && window.YT.Player) { create(); return; }
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previous === 'function') previous();
+      create();
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
 
   let activeMeditation = list[0];
   let activeStartSeconds = 0;
@@ -110,21 +210,24 @@ function initMeditationPage() {
             class="med-marker-btn${isActive ? ' is-active' : ''}">
             <span class="material-symbols-outlined text-[17px] leading-none" aria-hidden="true">play_arrow</span>
             <span>${escapeHtml(marker.label)}</span>
-            <span class="med-marker-time">${escapeHtml(marker.timeLabel)}</span>
+            <span class="med-marker-time">${escapeHtml(marker.endLabel ? `${marker.timeLabel}–${marker.endLabel}` : marker.timeLabel)}</span>
           </button>`;
       })
       .join('');
   }
 
+  /** Links on YouTube go under "Related teachings on YouTube"; the rest under "Texts & downloads". */
   function renderResources(meditation) {
-    if (!meditation.resources || !meditation.resources.length) {
-      resourcesWrap.hidden = true;
-      resourcesList.innerHTML = '';
-      return;
-    }
+    const all = meditation.resources || [];
+    const isYouTube = (url) => /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url);
+    fillLinks(videosWrap, videosList, all.filter((r) => isYouTube(r.url)), { showNote: false });
+    fillLinks(resourcesWrap, resourcesList, all.filter((r) => !isYouTube(r.url)), { showNote: true });
+  }
 
-    resourcesWrap.hidden = false;
-    resourcesList.innerHTML = meditation.resources
+  function fillLinks(wrap, listEl, links, { showNote }) {
+    if (!wrap || !listEl) return;
+    wrap.hidden = links.length === 0;
+    listEl.innerHTML = links
       .map(
         (res) => `
           <li>
@@ -133,7 +236,7 @@ function initMeditationPage() {
               <span>${escapeHtml(res.label)}</span>
               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">open_in_new</span>
             </a>
-            ${res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
+            ${showNote && res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
           </li>`
       )
       .join('');
@@ -152,84 +255,64 @@ function initMeditationPage() {
     textBodyEl.textContent = meditation.practiceText.body || '';
   }
 
+  /** Numbered list of the playlist's videos; the one in the player is marked. */
   function renderLibrary() {
-    libraryGrid.innerHTML = list.map((item) => {
+    libraryGrid.innerHTML = list.map((item, i) => {
       const isActive = item.id === activeMeditation.id;
-      const thumbUrl = buildYouTubeThumbnail(item.youtubeId);
-      const markerHint =
-        item.markers && item.markers.length
-          ? `<span class="inline-flex items-center gap-1 text-[12px] font-medium text-[#7C0F2E] mt-2">
-               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">schedule</span>
-               <span>Guided practice begins at ${escapeHtml(item.markers[item.markers.length - 1].timeLabel)}</span>
+      const hasGuidedPart = !item.passageOnly && (item.markers || []).length > 1;
+      const note = isActive
+        ? `<span class="med-queue-note is-playing">
+             <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">graphic_eq</span>
+             <span>In the player</span>
+           </span>`
+        : item.passageOnly
+          ? `<span class="med-queue-note">
+               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">self_improvement</span>
+               <span>Guided meditation</span>
+             </span>`
+        : hasGuidedPart
+          ? `<span class="med-queue-note">
+               <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">self_improvement</span>
+               <span>Includes a guided meditation</span>
              </span>`
           : '';
-
       return `
-        <button type="button" data-select-meditation="${escapeHtml(item.id)}"
-          aria-pressed="${String(isActive)}"
-          class="med-card${isActive ? ' is-active' : ''}">
-          <div class="med-card-thumb">
-            <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <div class="med-card-play" aria-hidden="true">
-              <span class="med-card-play-badge">
-                <span class="material-symbols-outlined text-[24px] leading-none">
-                  ${isActive ? 'graphic_eq' : 'play_arrow'}
-                </span>
-              </span>
-            </div>
-            ${isActive ? '<span class="med-card-status">Selected</span>' : ''}
-            <span class="med-card-duration">${escapeHtml(item.duration)}</span>
-          </div>
-
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="font-label-md text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8C5300]">
-                  ${escapeHtml(item.category)}
-                </span>
-                <span aria-hidden="true" class="text-[#C8B99F]">&middot;</span>
-                <span class="font-label-md text-[11px] font-medium tracking-[0.06em] uppercase text-[#6B5A4C]">
-                  ${escapeHtml(item.language)}
-                </span>
-              </div>
-              <h3 class="font-headline-sm text-[20px] sm:text-[21px] font-semibold text-[#2A1700] leading-snug mb-2">
-                ${escapeHtml(item.title)}
-              </h3>
-              <p class="font-body-md text-[16px] text-[#4E4239] leading-relaxed">
-                ${escapeHtml(item.summary)}
-              </p>
-              ${markerHint}
-            </div>
-
-            <div class="pt-3 border-t border-[#ECE4D5] flex items-center justify-between text-[12px] font-label-md font-semibold uppercase tracking-[0.12em] ${
-              isActive ? 'text-[#7C0F2E]' : 'text-[#5A3A0E]'
-            }">
-              <span>${isActive ? 'Now in the Player' : 'Open in Player'}</span>
-              <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">
-                ${isActive ? 'check_circle' : 'arrow_downward'}
-              </span>
-            </div>
-          </div>
-        </button>`;
+        <li>
+          <button type="button" data-select-meditation="${escapeHtml(item.id)}"
+            ${isActive ? 'aria-current="true"' : ''}
+            class="med-queue-item${isActive ? ' is-active' : ''}">
+            <span class="med-queue-num" aria-hidden="true">${i + 1}</span>
+            <span class="med-queue-thumb">
+              <img src="${escapeHtml(buildYouTubeThumbnail(item.youtubeId))}" alt="" loading="lazy" />
+              <span class="med-queue-dur">${escapeHtml(item.duration)}</span>
+            </span>
+            <span class="med-queue-text">
+              <span class="med-queue-title">${escapeHtml(item.title)}</span>
+              ${note}
+            </span>
+          </button>
+        </li>`;
     }).join('');
   }
 
   function selectMeditation(meditation, { startSeconds = 0, autoplay = false, scrollToPlayer = false, syncUrl = true } = {}) {
+    // A video marked `passageOnly` always opens on its (first) marked passage.
+    if (meditation.passageOnly && meditation.markers && meditation.markers.length && !startSeconds) {
+      startSeconds = meditation.markers[0].seconds;
+    }
     activeMeditation = meditation;
     activeStartSeconds = startSeconds;
 
-    iframeEl.src = buildYouTubeEmbedUrl(meditation.youtubeId, { startSeconds, autoplay });
+    // A marker with an end time plays only its passage (also when opened from a shared ?t= link).
+    const marker = (meditation.markers || []).find((m) => m.seconds === startSeconds);
+    const endSeconds = marker && marker.endSeconds ? marker.endSeconds : 0;
+    playInPlayer(meditation.youtubeId, { startSeconds, endSeconds, autoplay });
     iframeEl.title = `${meditation.title} — Khenchen Konchog Gyaltshen Rinpoche`;
 
-    categoryEl.textContent = meditation.category;
-    languageEl.textContent = meditation.language;
-    durationEl.textContent = meditation.duration;
-    if (meditation.date) {
-      dateEl.hidden = false;
-      dateEl.textContent = meditation.date;
-    } else {
-      dateEl.hidden = true;
-      dateEl.textContent = '';
+    if (positionEl) {
+      positionEl.textContent = list.length > 1
+        ? `Video ${list.indexOf(meditation) + 1} of ${list.length}`
+        : 'Now playing';
     }
 
     titleEl.textContent = meditation.title;
@@ -247,8 +330,12 @@ function initMeditationPage() {
       updateQueryString(meditation.id, startSeconds);
     }
 
+    // Bring the player into view only when it is not already on screen.
     if (scrollToPlayer) {
-      stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const top = iframeEl.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) {
+        stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   }
 
@@ -278,10 +365,12 @@ function initMeditationPage() {
       }
       if (copyResetTimer) window.clearTimeout(copyResetTimer);
       copyResetTimer = window.setTimeout(() => {
-        copyLabelEl.textContent = 'Share Practice';
+        copyLabelEl.textContent = 'Share this video';
       }, 2200);
     });
   }
+
+  if (queueCountEl) queueCountEl.textContent = `${list.length} video${list.length === 1 ? '' : 's'} · choose one to play it`;
 
   const initial = getInitialSelection(list);
   selectMeditation(initial.meditation, {
@@ -289,6 +378,7 @@ function initMeditationPage() {
     autoplay: false,
     syncUrl: false,
   });
+  initPlayerControl();
 }
 
 if (typeof document !== 'undefined') {
@@ -302,20 +392,43 @@ if (typeof document !== 'undefined') {
 function renderPlaylistCards() {
   const wrap = document.getElementById('med-playlists');
   if (!wrap) return;
-  wrap.innerHTML = PLAYLISTS.map((p) => `
-    <a href="meditation-playlist.html?p=${encodeURIComponent(p.id)}" class="med-playlist-card">
-      <div class="med-playlist-card-img">
-        <img src="${escapeHtml(p.image)}" alt="" loading="lazy" />
+  wrap.innerHTML = PLAYLISTS.map((p) => {
+    const ready = p.items.length > 0;
+    const tag = ready ? 'a' : 'div';
+    const href = ready ? ` href="meditation-playlist.html?p=${encodeURIComponent(p.id)}"` : '';
+    const cta = ready
+      ? `<span>${p.items.length} video${p.items.length === 1 ? '' : 's'} · Open playlist</span>
+          <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>`
+      : '<span>Coming soon</span>';
+    return `
+    <${tag}${href} class="med-playlist-card${ready ? '' : ' is-upcoming'}">
+      <div class="med-playlist-card-img${p.bannerImages?.length > 1 ? ' is-carousel' : ''}">
+        ${p.bannerImages?.length > 1
+          ? p.bannerImages.map((img, i) => `<img src="${escapeHtml(img.src)}" alt="" loading="lazy"${i === 0 ? ' class="is-active"' : ''} />`).join('')
+          : `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" />`}
       </div>
       <div class="med-playlist-card-body">
         <h3 class="med-playlist-card-title">${escapeHtml(p.title)}</h3>
-        <p class="med-playlist-card-text">${escapeHtml(p.description)}</p>
-        <span class="med-playlist-card-cta">
-          <span>${p.items.length} video${p.items.length === 1 ? '' : 's'} · Open playlist</span>
-          <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>
-        </span>
+        ${p.description ? `<p class="med-playlist-card-text">${escapeHtml(p.description)}</p>` : ''}
+        <span class="med-playlist-card-cta">${cta}</span>
       </div>
-    </a>`).join('');
+    </${tag}>`;
+  }).join('');
+  startCardCarousels(wrap);
+}
+
+/** Cards with several pictures fade from one to the next (no controls: the card is a link). */
+function startCardCarousels(wrap) {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.querySelectorAll('.med-playlist-card-img.is-carousel').forEach((box) => {
+    const imgs = [...box.querySelectorAll('img')];
+    let current = 0;
+    window.setInterval(() => {
+      imgs[current].classList.remove('is-active');
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add('is-active');
+    }, 6000);
+  });
 }
 
 function initMeditationHeroStage() {
@@ -458,4 +571,67 @@ function initMeditationHeroStage() {
       setHeroView(next);
     });
   }
+}
+
+/**
+ * Playlist page: the pictures in `bannerImages` take turns below the banner,
+ * each shown whole over a blurred copy of itself, with dots to choose one.
+ */
+function initBannerCarousel(photoEl, playlist) {
+  if (!photoEl) return;
+  const images = playlist.bannerImages;
+  const abs = (src) => new URL(src, document.baseURI).href;
+  photoEl.classList.add('is-contain', 'is-carousel');
+  photoEl.setAttribute('aria-roledescription', 'carousel');
+  if (playlist.bannerAspect) photoEl.style.setProperty('--pl-aspect', String(playlist.bannerAspect));
+  photoEl.innerHTML = `
+    ${images.map((img, i) => `
+      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || '')}"
+        class="med-hero-photo-img med-pl-slide${i === 0 ? ' is-active' : ''}"
+        decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />`).join('')}
+    <div role="group" aria-label="Choose a picture" class="med-hero-dots med-pl-dots">
+      ${images.map((_, i) => `
+        <button type="button" class="med-hero-dot${i === 0 ? ' is-active' : ''}" data-pl-dot="${i}"
+          aria-label="Show picture ${i + 1} of ${images.length}" aria-current="${i === 0}"></button>`).join('')}
+    </div>`;
+
+  const slides = [...photoEl.querySelectorAll('.med-pl-slide')];
+  const dots = [...photoEl.querySelectorAll('[data-pl-dot]')];
+  let current = 0;
+  let timer = null;
+
+  function show(index) {
+    current = (index + images.length) % images.length;
+    slides.forEach((el, i) => el.classList.toggle('is-active', i === current));
+    dots.forEach((el, i) => {
+      el.classList.toggle('is-active', i === current);
+      el.setAttribute('aria-current', String(i === current));
+    });
+    photoEl.style.setProperty('--pl-photo', `url("${abs(images[current].src)}")`);
+  }
+
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function start() {
+    if (reduceMotion || timer) return;
+    timer = window.setInterval(() => show(current + 1), 6000);
+  }
+  function stop() {
+    window.clearInterval(timer);
+    timer = null;
+  }
+
+  photoEl.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-pl-dot]');
+    if (!dot) return;
+    stop();
+    show(Number(dot.dataset.plDot));
+    start();
+  });
+  photoEl.addEventListener('mouseenter', stop);
+  photoEl.addEventListener('mouseleave', start);
+  photoEl.addEventListener('focusin', stop);
+  photoEl.addEventListener('focusout', start);
+
+  show(0);
+  start();
 }

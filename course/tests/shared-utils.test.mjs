@@ -233,15 +233,20 @@ check('every local photo in images/map of teachings/ is referenced once and reso
 })());
 
 /* ---- Guided Meditations catalog ---- */
-check('MEDITATIONS defines 4 unique practices with valid 11-char YouTube IDs', (() => {
+check('MEDITATIONS defines unique practices with valid 11-char YouTube IDs', (() => {
   const ids = new Set(MEDITATIONS.map((m) => m.id));
   const ytIds = new Set(MEDITATIONS.map((m) => m.youtubeId));
   return (
-    MEDITATIONS.length === 4 &&
-    ids.size === 4 &&
-    ytIds.size === 4 &&
+    MEDITATIONS.length >= 4 &&
+    ids.size === MEDITATIONS.length &&
+    ytIds.size === MEDITATIONS.length &&
     MEDITATIONS.every((m) => /^[A-Za-z0-9_-]{11}$/.test(m.youtubeId))
   );
+})());
+check('YouTube meditation embed URL stops at a passage end only when it is after the start', (() => {
+  const passage = buildYouTubeEmbedUrl('OeliE8y-bHA', { startSeconds: 3498, endSeconds: 3923 });
+  const bad = buildYouTubeEmbedUrl('OeliE8y-bHA', { startSeconds: 3498, endSeconds: 100 });
+  return passage.includes('start=3498') && passage.includes('end=3923') && !bad.includes('end=');
 })());
 check('YouTube meditation embed, watch, and thumbnail URLs format start times cleanly', (() => {
   const embed = buildYouTubeEmbedUrl('L7jFjLNKc68', { startSeconds: 95, autoplay: true });

@@ -1,7 +1,7 @@
 /**
  * reflections/quote-export.js
  * Renders the currently visible 4:5 Daily Reflection portrait canvas (background artwork,
- * optional translucent frame, uppercase Bitter title, and justified Raleway quote)
+ * optional translucent frame, uppercase Bitter title, and left-aligned Literata quote)
  * to a crisp high-resolution PNG Blob and copies it to the clipboard (with plain-text
  * and download fallbacks when clipboard image APIs are unavailable).
  */
@@ -9,6 +9,7 @@
 import { REFLECTION_PAGE } from './quote-canvas.js';
 
 const EXPORT_SCALE = 1.5; // 800x1000 * 1.5 = 1200 x 1500 px crisp 4:5 PNG
+const JUSTIFY_QUOTE_TEXT = false; // left-aligned quote text, matching the page
 
 /**
  * Extracts a clean URL from a CSS `background-image` computed value.
@@ -239,10 +240,10 @@ export async function renderQuoteCanvasBlob({
   }
 
   const bodyLineH = bodyFontSize * lineHeightRatio;
-  const bodyLetterSpacing = bodyFontSize * 0.01;
+  const bodyLetterSpacing = 0;
   const paragraphGap = 16;
 
-  ctx.font = `400 ${bodyFontSize}px "Raleway", sans-serif`;
+  ctx.font = `400 ${bodyFontSize}px "Literata", Georgia, serif`;
   const wrappedParagraphs = paragraphs
     .map((p) => wrapWords(ctx, p, innerWidth, bodyLetterSpacing))
     .filter((lines) => lines.length > 0);
@@ -264,7 +265,7 @@ export async function renderQuoteCanvasBlob({
   // Vertical centering zone matches CSS padding
   const textX = marginX + panelPadX;
   const zoneTop = REFLECTION_PAGE.marginTop; // 156
-  const zoneBottom = isMonastery ? height - 244 : height - REFLECTION_PAGE.marginBottom;
+  const zoneBottom = height - REFLECTION_PAGE.marginBottom;
   const zoneH = zoneBottom - zoneTop;
 
   // 3. Draw optional translucent sky-tinted frame (floating rounded card on >= 640px, full-width band on < 640px)
@@ -291,7 +292,7 @@ export async function renderQuoteCanvasBlob({
     ctx.clip();
     if (bgImg) {
       ctx.filter = `blur(${cardBlur}px) brightness(${cardBrightness})`;
-      drawCoverImage(ctx, bgImg, width, height, 'center');
+      drawCoverImage(ctx, bgImg, width, height, isMonastery ? 'bottom' : 'center');
       ctx.filter = 'none';
     }
     ctx.fillStyle = `rgba(${cardRgb}, ${cardOpacity})`;
@@ -316,7 +317,7 @@ export async function renderQuoteCanvasBlob({
     ctx.restore();
   }
 
-  // 4. Render title, justified quote paragraphs & author signature
+  // 4. Render title, left-aligned quote paragraphs & author signature
   let cursorY = zoneTop + (zoneH - totalContentH) / 2;
   ctx.textBaseline = 'middle';
 
@@ -355,7 +356,7 @@ export async function renderQuoteCanvasBlob({
 
   if (wrappedParagraphs.length) {
     ctx.save();
-    ctx.font = `400 ${bodyFontSize}px "Raleway", sans-serif`;
+    ctx.font = `400 ${bodyFontSize}px "Literata", Georgia, serif`;
     ctx.fillStyle = bodyColor;
     applyTextShadow();
 
@@ -368,7 +369,8 @@ export async function renderQuoteCanvasBlob({
         const isLastLine = lIdx === lines.length - 1;
         const centerY = cursorY + bodyLineH / 2;
 
-        if (isLastLine || words.length <= 1) {
+        // Left-aligned to match the page; set JUSTIFY_QUOTE_TEXT to true to justify
+        if (!JUSTIFY_QUOTE_TEXT || isLastLine || words.length <= 1) {
           drawTrackedText(ctx, words.join(' '), textX, centerY, bodyLetterSpacing);
         } else {
           const wordWidths = words.map((w) => measureTrackedWidth(ctx, w, bodyLetterSpacing));
@@ -405,6 +407,40 @@ export async function renderQuoteCanvasBlob({
     canvas.toBlob((blob) => {
       if (blob) resolve(blob);
       else reject(new Error('Could not export quote canvas image'));
+    }, 'image/png');
+  });
+}
+
+/**
+ * Joins page images (PNG Blobs of equal width) one below the other into a
+ * single PNG, with a thin white gap between pages, so a quote that spans
+ * several pages can be copied to the clipboard as one picture.
+ *
+ * @param {Blob[]} blobs
+ * @returns {Promise<Blob>}
+ */
+export async function stackPageBlobs(blobs) {
+  if (blobs.length === 1) return blobs[0];
+  const images = await Promise.all(blobs.map((b) => createImageBitmap(b)));
+  const gap = Math.round(24 * EXPORT_SCALE);
+  const width = Math.max(...images.map((img) => img.width));
+  const height = images.reduce((sum, img) => sum + img.height, 0) + gap * (images.length - 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+  let y = 0;
+  images.forEach((img) => {
+    ctx.drawImage(img, 0, y);
+    y += img.height + gap;
+    if (typeof img.close === 'function') img.close();
+  });
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Could not join the quote pages'));
     }, 'image/png');
   });
 }

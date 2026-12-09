@@ -240,6 +240,18 @@
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* Phones: one full-width button per line, time at the right */
+@media (max-width: 639px) {
+  .med-marker-btn {
+    width: 100%;
+    text-align: left;
+  }
+  .med-marker-btn .med-marker-time {
+    margin-left: auto;
+  }
 }
 
 /* Practice prose */
@@ -252,121 +264,6 @@
 
 .med-prose p + p {
   margin-top: 1em;
-}
-
-/* Library cards */
-.med-card {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  width: 100%;
-  background-color: var(--med-surface-card);
-  border: 1px solid var(--med-border);
-  border-radius: 6px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.med-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(42, 23, 0, 0.09);
-  border-color: #cfa96b;
-}
-
-.med-card:focus-visible {
-  outline: 2px solid var(--med-burgundy);
-  outline-offset: 2px;
-}
-
-.med-card.is-active {
-  border-color: var(--med-burgundy);
-  box-shadow: 0 0 0 1px var(--med-burgundy), 0 14px 32px rgba(124, 15, 46, 0.1);
-}
-
-.med-card-thumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #1e1916;
-  overflow: hidden;
-}
-
-.med-card-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 360ms ease;
-}
-
-.med-card:hover .med-card-thumb img {
-  transform: scale(1.03);
-}
-
-.med-card-play {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, rgba(22, 16, 12, 0.08) 0%, rgba(22, 16, 12, 0.42) 100%);
-  transition: background 220ms ease;
-}
-
-.med-card:hover .med-card-play {
-  background: linear-gradient(180deg, rgba(22, 16, 12, 0.14) 0%, rgba(22, 16, 12, 0.5) 100%);
-}
-
-.med-card-play-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(250, 183, 95, 0.94);
-  color: #2a1700;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
-}
-
-.med-card.is-active .med-card-play-badge {
-  background-color: var(--med-burgundy);
-  color: #ffffff;
-}
-
-.med-card:hover .med-card-play-badge {
-  transform: scale(1.06);
-}
-
-.med-card-duration {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background-color: rgba(22, 16, 12, 0.82);
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.med-card-status {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background-color: var(--med-burgundy);
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 /* Collapsible practice text panel (ready for Vajradhara Guru Yoga text or other sadhanas) */
@@ -385,13 +282,6 @@
   white-space: pre-line;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .med-card,
-  .med-card-thumb img,
-  .med-card-play-badge {
-    transition: none;
-  }
-}
 
 /* ==========================================================================
    Playlist cards (meditation.html)
@@ -418,6 +308,13 @@
   outline: none;
 }
 
+/* A playlist with no videos yet: not a link, so no hover lift */
+.med-playlist-card.is-upcoming:hover {
+  border-color: #e1d8c6;
+  box-shadow: 0 1px 2px rgba(42, 23, 0, 0.05);
+  transform: none;
+}
+
 .med-playlist-card-img {
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -429,6 +326,22 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Several pictures taking turns on a card (bannerImages): stacked, crossfading */
+.med-playlist-card-img.is-carousel {
+  position: relative;
+}
+
+.med-playlist-card-img.is-carousel img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.med-playlist-card-img.is-carousel img.is-active {
+  opacity: 1;
 }
 
 .med-playlist-card-body {
@@ -469,11 +382,27 @@
   .med-playlist-card {
     grid-template-columns: 240px 1fr;
   }
+  /* The picture fills the card's full height, so a taller text column never
+     leaves white space under it (at least a 240px square). */
   .med-playlist-card-img {
-    aspect-ratio: 1 / 1;
+    position: relative;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+  .med-playlist-card-img img {
+    position: absolute;
+    inset: 0;
   }
   .med-playlist-card-body {
     padding: 28px 32px;
+  }
+  /* Long descriptions end in an ellipsis instead of making the card taller */
+  .med-playlist-card-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
   }
   .med-playlist-card-title {
     font-size: 32px;
@@ -488,56 +417,211 @@
   background-color: #2a1700;
 }
 
-/* Playlist page: compact video rows (thumbnail beside text) so the player
-   stays close below the list */
-.med-playlist-list {
+/* Whole photo shown (not cropped to the banner width), over a blurred copy */
+.med-playlist-photo.is-contain {
+  position: relative;
+  /* Taller than the cropped banners so the whole picture reads large; on
+     phones no taller than the picture is at full width (--pl-aspect =
+     width / height, 1 for a square), so it fills the screen's width. */
+  height: min(max(340px, 72vh), 720px, calc(100vw / var(--pl-aspect, 1)));
+}
+
+.med-playlist-photo.is-contain::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: var(--pl-photo) center / cover no-repeat;
+  filter: blur(28px) brightness(0.55);
+}
+
+.med-playlist-photo.is-contain .med-hero-photo-img {
+  position: relative;
+  object-fit: contain;
+}
+
+/* Several pictures taking turns (bannerImages): stacked, crossfading */
+.med-playlist-photo.is-carousel::before {
+  transition: background-image 900ms ease;
+}
+
+.med-playlist-photo.is-carousel .med-pl-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.med-playlist-photo.is-carousel .med-pl-slide.is-active {
+  opacity: 1;
+}
+
+.med-playlist-photo.is-carousel .med-pl-dots {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-playlist-photo.is-carousel .med-pl-slide { transition: none; }
+}
+
+/* ==========================================================================
+   Playlist page watch area: player + details, with the numbered video list
+   beside it (desktop) or below it (phones and tablets)
+   ========================================================================== */
+.med-watch-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-areas:
+    'player'
+    'queue'
+    'details';
+}
+
+.med-watch-player { grid-area: player; min-width: 0; }
+.med-watch-details { grid-area: details; min-width: 0; }
+.med-queue { grid-area: queue; }
+
+@media (min-width: 1024px) {
+  .med-watch-layout {
+    column-gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'player queue'
+      'details queue';
+    align-items: start;
+  }
+  .med-queue {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.med-queue {
+  background: #fff;
+  border: 1px solid #e1d8c6;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(42, 23, 0, 0.05);
+  overflow: hidden;
+}
+
+.med-queue-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #ece4d5;
+}
+
+.med-queue-heading {
+  font-family: 'EB Garamond', serif;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #2a1700;
+}
+
+.med-queue-count {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #6b5a4c;
+}
+
+.med-queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+}
+
+.med-queue-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.med-queue-item:hover {
+  background: #faf6ee;
+}
+
+.med-queue-item:focus-visible {
+  outline: 2px solid #7c0f2e;
+  outline-offset: 1px;
+}
+
+.med-queue-item.is-active {
+  background: #fbf1e3;
+  border-color: rgba(124, 15, 46, 0.35);
+}
+
+.med-queue-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #8c5300;
+  text-align: center;
+}
+
+.med-queue-item.is-active .med-queue-num {
+  color: #7c0f2e;
+}
+
+.med-queue-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #2a1700;
+}
+
+.med-queue-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.med-queue-dur {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.med-queue-text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 5px;
+  min-width: 0;
 }
 
-.med-playlist-list .med-card {
-  flex-direction: row;
-  align-items: stretch;
+.med-queue-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #2a1700;
 }
 
-.med-playlist-list .med-card-thumb {
-  width: 38%;
-  max-width: 260px;
-  flex: none;
-  aspect-ratio: 16 / 9;
+.med-queue-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b5a4c;
 }
 
-.med-playlist-list .med-card > div:last-child {
-  padding: 12px 16px;
-  gap: 6px;
-}
-
-.med-playlist-list .med-card p {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 15px;
-}
-
-.med-playlist-list .med-card h3 {
-  font-size: 18px;
-  margin-bottom: 4px;
-}
-
-.med-playlist-list .med-card-play-badge {
-  width: 36px;
-  height: 36px;
-}
-
-.med-playlist-list .med-card-status {
-  display: none;
-}
-
-@media (max-width: 639px) {
-  .med-playlist-list .med-card p,
-  .med-playlist-list .med-card [class*="border-t"] {
-    display: none;
-  }
+.med-queue-note.is-playing {
+  color: #7c0f2e;
+  font-weight: 600;
 }
