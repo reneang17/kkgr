@@ -336,6 +336,15 @@
   display: block;
 }
 
+/* A picture shown whole on its card (cardImageFit: 'contain'), on black */
+.med-playlist-card-img.is-contain {
+  background: #000;
+}
+
+.med-playlist-card-img.is-contain img {
+  object-fit: contain;
+}
+
 /* Several pictures taking turns on a card (bannerImages): stacked, crossfading */
 .med-playlist-card-img.is-carousel {
   position: relative;
@@ -365,6 +374,15 @@
   line-height: 1.15;
   font-weight: 600;
   color: #7c0f2e;
+}
+
+.med-playlist-card-subtitle {
+  margin-top: -4px;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #5a3400;
 }
 
 .med-playlist-card-text {
@@ -633,3 +651,4 @@
   color: #7c0f2e;
   font-weight: 600;
 }
+

@@ -13,6 +13,23 @@
  *     collapsible Practice Text drawer below the player
  */
 
+/**
+ * Buttons shared by the videos of A Guru Yoga that Brings the Dharmakaya onto
+ * the Path: listen to the instructions from the start of Part 1, or go directly
+ * to the practice in Part 2. `video` names the video a button opens.
+ */
+const DHARMAKAYA_GURU_YOGA_MARKERS = [
+  { label: 'Listen to the instructions first', timeLabel: 'Part 1 · 0:00', seconds: 0, video: 'dharmakaya-guru-yoga-commentary-1' },
+  {
+    label: 'Go directly to the practice',
+    timeLabel: 'Part 2 · 1:07:38',
+    seconds: 4058,
+    endLabel: '1:16:02',
+    endSeconds: 4562,
+    video: 'dharmakaya-guru-yoga-practice',
+  },
+];
+
 export const MEDITATIONS = [
   {
     id: 'loving-kindness-four-vital-points',
@@ -113,16 +130,22 @@ export const MEDITATIONS = [
     duration: '2h 22m',
     date: 'April 17, 2021',
     summary:
-      'Khenchen Rinpoche opens with a brief explanation of Vajradhara Guru Yoga before guiding the meditation practice beginning at 1:35.',
+      'Khenchen Rinpoche opens with a brief explanation of Vajradhara Guru Yoga before guiding the meditation practice beginning at 1:35:35.',
     description: [
       'Recorded on April 17, 2021, this session begins with a brief introductory explanation of Vajradhara Guru Yoga before moving directly into the guided practice.',
-      'Use the section markers below the player to begin from the opening explanation or jump straight to the start of the Guru Yoga practice at 1:35.',
+      'Use the section markers below the player to begin from the opening explanation or jump straight to the start of the Guru Yoga practice at 1:35:35.',
     ],
     markers: [
       { label: 'Listen to the instructions first', timeLabel: '0:00', seconds: 0 },
-      { label: 'Go directly to the meditation', timeLabel: '1:35', seconds: 95 },
+      { label: 'Go directly to the meditation', timeLabel: '1:35:35', seconds: 5735 },
     ],
-    resources: [],
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
     practiceText: null,
   },
   {
@@ -270,7 +293,107 @@ export const MEDITATIONS = [
     ],
     practiceText: null,
   },
+  // The Treasury of All Blessings: videos for the guru yoga practice pages.
+  // Descriptions are brief placeholders, to be replaced.
+  {
+    id: 'dharmakaya-guru-yoga-commentary-1',
+    youtubeId: 'OqpJdroX9uE',
+    title: 'Commentary on A Guru Yoga that Brings the Dharmakaya onto the Path — Part 1',
+    subtitle: 'Commentary by Khenchen Rinpoche',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '1h 30m',
+    date: '',
+    summary: 'Part 1 of Khenchen Rinpoche’s commentary on the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    description: [
+      'Part 1 of Khenchen Rinpoche’s commentary on the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    ],
+    markers: DHARMAKAYA_GURU_YOGA_MARKERS,
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'dharmakaya-guru-yoga-commentary-2',
+    youtubeId: 'Ef5CGTmwDHY',
+    title: 'Commentary on A Guru Yoga that Brings the Dharmakaya onto the Path — Part 2',
+    subtitle: 'Commentary by Khenchen Rinpoche',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '1h 43m',
+    date: '',
+    summary: 'Part 2 of Khenchen Rinpoche’s commentary on the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    description: [
+      'Part 2 of Khenchen Rinpoche’s commentary on the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    ],
+    markers: DHARMAKAYA_GURU_YOGA_MARKERS,
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'dharmakaya-guru-yoga-practice',
+    youtubeId: 'Ef5CGTmwDHY',
+    title: 'A Guru Yoga that Brings the Dharmakaya onto the Path — The Practice',
+    subtitle: 'From Part 2 of the commentary, guided by Khenchen Rinpoche',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '8m',
+    date: '',
+    // Plays only the practice (1:07:38 to 1:16:02 in Part 2).
+    passageOnly: true,
+    summary: 'Khenchen Rinpoche guides the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    description: [
+      'Khenchen Rinpoche guides the practice A Guru Yoga that Brings the Dharmakaya onto the Path, from 1:07:38 to 1:16:02 in Part 2 of his commentary.',
+      'Use the buttons at the top of this panel to listen to the instructions from the beginning of Part 1, or to go directly to the practice.',
+    ],
+    markers: DHARMAKAYA_GURU_YOGA_MARKERS,
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'milarepa-guru-yoga',
+    youtubeId: 'A9pwaPKrYSE',
+    title: 'Milarepa Guru Yoga, Innermost Devotion',
+    subtitle: 'Guru yoga practice with Khenchen Rinpoche',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '29m',
+    date: '',
+    summary: 'The Milarepa Guru Yoga, Innermost Devotion.',
+    description: [
+      'The Milarepa Guru Yoga, Innermost Devotion, from The Treasury of All Blessings.',
+    ],
+    markers: [],
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
 ];
+
+/** Placeholder picture for playlists and practices that have no picture yet. */
+const PLACEHOLDER_IMAGE = 'images/meditate/placeholder-practice.svg';
 
 /**
  * Playlists shown as cards on meditation.html. Each opens
@@ -316,20 +439,102 @@ export const PLAYLISTS = [
     items: ['chenrezig-sadhana-en', 'tara-sadhana-en', 'chenrezig-sadhana-en-es'],
   },
   {
-    id: 'guided-meditations',
-    title: 'Guided Meditations',
-    image: 'images/meditate/siddharta-2.png',
+    id: 'treasury-of-all-blessings',
+    title: 'The Treasury of All Blessings',
+    image: 'images/meditate/vajradhara.jpg',
+    // Playlist page only: the lineage picture below the yellow banner, shown
+    // whole (1452 × 885) with a blurred copy filling any space left over.
+    bannerImage: 'images/meditate/drikung-lineage.jpg',
+    imageAlt: 'The Drikung Kagyu lineage',
+    imageFit: 'contain',
+    bannerAspect: 1452 / 885,
+    // Covers both pictures (card and banner): shown under the banner picture
+    // and in the Meditate page's image attributions.
+    imageCredit: {
+      text:
+        'Courtesy of Jason Gan. This image is part of a refuge thangka of the Drikung Kagyu lineage, modelled on the refuge tree used at Drikung Thil for training in the practice of refuge. Khenchen Rinpoche recommended training with this image.',
+    },
+    /*
+     * Kept for later use with images/meditate/Milarepa-Object-062_Fig-08b.jpg.
+     * A playlist with an `imageCredit` shows it under its picture and in the
+     * Meditate page's image attributions; card option `cardImageFit: 'contain'`
+     * shows a picture whole on its card.
+     *
+     * imageCredit: {
+     *   text: 'The Hundred Thousand Songs of Milarepa (1540). Image courtesy Wellcome Institute, Tibetan 6.',
+     *   note: 'Imagen adaptada.',
+     *   noteLang: 'es',
+     *   licenseLabel: 'CC BY 4.0',
+     *   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+     *   sourceLabel: 'Project Himalayan Art, Rubin Museum',
+     *   sourceUrl:
+     *     'https://rubinmuseum.org/projecthimalayanart/related/first-folio-from-the-hundred-thousand-songs-of-milarepa-and-detail-with-milarepa/',
+     * },
+     */
     description:
-      'Selected guided meditations led by Khenchen Rinpoche: settling the mind, cultivating kindness and compassion, and resting in the nature of mind.',
-    items: ['guided-vajradhara', 'guru-yoga-vajradhara'],
+      'Short guru yogas composed by Khenchen Rinpoche for daily practice, connecting us with the great Tibetan Kagyu masters so that their qualities may emerge within ourselves.',
+    intro: {
+      heading: 'About the Practices',
+      paragraphs: [
+        'The Treasury of All Blessings is a collection of short guru yogas connecting us with the great Tibetan Kagyu masters and thus enabling their qualities to emerge within ourselves.',
+        'Khenchen Konchog Gyaltshen Rinpoche composed these texts for daily practice in the years between 2008 and 2021. Under his guidance, the practices were rendered into English, and Chinese and German translations were also created.',
+        'Although they are kept very concise in order to fit into the busy daily lives of today’s practitioners, the guru yogas are very profound and inspiring. This impression is further confirmed by listening to Rinpoche’s explanations on them.',
+      ],
+    },
+    // Playlist page only: cards for the individual guru yoga practices
+    // (ids of the playlists below marked `parent: 'treasury-of-all-blessings'`).
+    practices: ['vajradhara-guru-yoga', 'jikten-sumgon-guru-yoga', 'milarepa-guru-yoga'],
+    // Playlist page only: links shown under the introduction.
+    links: [
+      {
+        label: 'Printed version: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    items: [],
+  },
+  /*
+   * The Treasury of All Blessings: one page per guru yoga practice. They are
+   * playlists not listed on the Meditate page (`listed: false`), shown as
+   * cards on their parent's page instead. Pictures and descriptions are
+   * placeholders, to be replaced.
+   */
+  {
+    id: 'vajradhara-guru-yoga',
+    parent: 'treasury-of-all-blessings',
+    listed: false,
+    title: 'Vajradhara Guru Yoga',
+    subtitle: 'Resting the Mind in its Natural State',
+    image: PLACEHOLDER_IMAGE,
+    imageFit: 'contain',
+    bannerAspect: 16 / 9,
+    description: 'Instructions & Practice',
+    items: ['guru-yoga-vajradhara'],
   },
   {
-    id: 'meditation-teachings',
-    title: 'Teachings on Meditation',
-    image: 'images/meditate/siddharta-4.png',
-    description:
-      'Instructions and supporting teachings on how to meditate, placed in the context of Khenchen Rinpoche’s wider teachings.',
-    items: ['guru-yoga-vajradhara', 'chenrezig-sadhana-en'],
+    id: 'jikten-sumgon-guru-yoga',
+    parent: 'treasury-of-all-blessings',
+    listed: false,
+    title: 'Jikten Sumgön Guru Yoga',
+    subtitle: 'A Guru Yoga that Brings the Dharmakaya onto the Path',
+    image: PLACEHOLDER_IMAGE,
+    imageFit: 'contain',
+    bannerAspect: 16 / 9,
+    description: 'Instructions & Practice',
+    items: ['dharmakaya-guru-yoga-commentary-1', 'dharmakaya-guru-yoga-commentary-2', 'dharmakaya-guru-yoga-practice'],
+  },
+  {
+    id: 'milarepa-guru-yoga',
+    parent: 'treasury-of-all-blessings',
+    listed: false,
+    title: 'Milarepa Guru Yoga',
+    subtitle: 'Innermost Devotion',
+    image: PLACEHOLDER_IMAGE,
+    imageFit: 'contain',
+    bannerAspect: 16 / 9,
+    description: 'Instructions & Practice',
+    items: ['milarepa-guru-yoga'],
   },
 ];
 

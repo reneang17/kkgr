@@ -24,10 +24,25 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-/** The playlist named by ?p= on meditation-playlist.html (first one as fallback). */
+const CREDIT_LINK_CLASS =
+  'underline decoration-[#6B5A4C]/45 underline-offset-2 hover:text-[#7C0F2E] hover:decoration-[#7C0F2E] transition-colors';
+
+/** A playlist picture's attribution (`imageCredit`) as HTML: text, then the optional licence link, note and source link. */
+function imageCreditHtml(credit) {
+  const link = (url, label) =>
+    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="${CREDIT_LINK_CLASS}">${escapeHtml(label)}</a>`;
+  const note = credit.note
+    ? ` <span${credit.noteLang ? ` lang="${escapeHtml(credit.noteLang)}"` : ''}>${escapeHtml(credit.note)}</span>`
+    : '';
+  const license = credit.licenseUrl ? ` ${link(credit.licenseUrl, credit.licenseLabel)}.` : '';
+  const source = credit.sourceUrl ? ` Source: ${link(credit.sourceUrl, credit.sourceLabel)}.` : '';
+  return `${escapeHtml(credit.text)}${license}${note}${source}`;
+}
+
+/** The playlist named by ?p= on meditation-playlist.html, or null if there is none. */
 function getActivePlaylist() {
   const id = new URLSearchParams(window.location.search).get('p');
-  return PLAYLISTS.find((p) => p.id === id) || PLAYLISTS[0];
+  return PLAYLISTS.find((p) => p.id === id) || null;
 }
 
 function getInitialSelection(list) {
@@ -80,11 +95,29 @@ function initMeditationPage() {
 
   // Fill the banner and picture from the playlist, and limit the videos to it.
   const playlist = getActivePlaylist();
+  // A missing or unknown playlist (e.g. an old link to one that was removed):
+  // back to the Meditate page rather than showing some other playlist.
+  if (!playlist) {
+    window.location.replace('meditation.html');
+    return;
+  }
   const list = playlist.items.map((id) => MEDITATIONS.find((m) => m.id === id)).filter(Boolean);
   document.title = `${playlist.title} | Meditate | Khenchen Konchog Gyaltshen Rinpoche`;
   const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
   setText('pl-title', playlist.title);
   setText('pl-crumb', playlist.title);
+  setText('pl-subtitle', playlist.subtitle || '');
+  const plSubtitleEl = document.getElementById('pl-subtitle');
+  if (plSubtitleEl) plSubtitleEl.hidden = !playlist.subtitle;
+  // A practice inside another playlist: its parent goes in the breadcrumb.
+  const parent = playlist.parent && PLAYLISTS.find((p) => p.id === playlist.parent);
+  const parentCrumbEl = document.getElementById('pl-parent-crumb');
+  if (parent && parentCrumbEl) {
+    parentCrumbEl.href = `meditation-playlist.html?p=${encodeURIComponent(parent.id)}`;
+    parentCrumbEl.textContent = parent.title;
+    parentCrumbEl.hidden = false;
+    document.getElementById('pl-parent-crumb-sep').hidden = false;
+  }
   setText('pl-description', playlist.description);
   const plDescEl = document.getElementById('pl-description');
   if (plDescEl) plDescEl.hidden = !playlist.description;
@@ -95,7 +128,35 @@ function initMeditationPage() {
       .map((p) => `<p>${escapeHtml(p)}</p>`).join('');
     introEl.hidden = false;
   }
+  const plLinksEl = document.getElementById('pl-links');
+  if (plLinksEl && playlist.links?.length) {
+    plLinksEl.innerHTML = playlist.links.map((res) => `
+      <li>
+        <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer"
+          class="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#7C0F2E] hover:text-[#5B0820] underline underline-offset-4 decoration-[#7C0F2E]/40 hover:decoration-[#7C0F2E] font-medium transition-colors">
+          <span>${escapeHtml(res.label)}</span>
+          <span class="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">open_in_new</span>
+        </a>
+        ${res.note ? `<span class="text-[#6B5A4C] text-[14px] ml-1.5">(${escapeHtml(res.note)})</span>` : ''}
+      </li>`).join('');
+    plLinksEl.hidden = false;
+  }
+  const practicesEl = document.getElementById('pl-practices');
+  if (practicesEl && playlist.practices?.length) {
+    const listEl = document.getElementById('pl-practices-list');
+    listEl.innerHTML = playlist.practices
+      .map((id) => PLAYLISTS.find((p) => p.id === id)).filter(Boolean)
+      .map(playlistCardHtml).join('');
+    startCardCarousels(listEl);
+    practicesEl.hidden = false;
+  }
   const imgEl = document.getElementById('pl-image');
+  if (imgEl && playlist.imageAlt) imgEl.alt = playlist.imageAlt;
+  const creditEl = document.getElementById('pl-image-credit');
+  if (creditEl && playlist.imageCredit) {
+    creditEl.querySelector('p').innerHTML = imageCreditHtml(playlist.imageCredit);
+    creditEl.hidden = false;
+  }
   if (imgEl && playlist.bannerImages?.length > 1) {
     initBannerCarousel(imgEl.closest('.med-playlist-photo'), playlist);
   } else if (imgEl) {
@@ -108,6 +169,12 @@ function initMeditationPage() {
       photoEl.style.setProperty('--pl-photo', `url("${new URL(bannerSrc, document.baseURI).href}")`);
       if (playlist.bannerAspect) photoEl.style.setProperty('--pl-aspect', String(playlist.bannerAspect));
     }
+  }
+
+  // A playlist without videos yet (opened by its address): no player to show.
+  if (!list.length) {
+    stageEl.hidden = true;
+    return;
   }
 
   /*
@@ -203,9 +270,9 @@ function initMeditationPage() {
     markersWrap.hidden = false;
     markersList.innerHTML = meditation.markers
       .map((marker) => {
-        const isActive = marker.seconds === currentStart;
+        const isActive = (marker.video || meditation.id) === meditation.id && marker.seconds === currentStart;
         return `
-          <button type="button" data-marker-seconds="${marker.seconds}"
+          <button type="button" data-marker-seconds="${marker.seconds}"${marker.video ? ` data-marker-video="${escapeHtml(marker.video)}"` : ''}
             aria-pressed="${String(isActive)}"
             class="med-marker-btn${isActive ? ' is-active' : ''}">
             <span class="material-symbols-outlined text-[17px] leading-none" aria-hidden="true">play_arrow</span>
@@ -296,15 +363,17 @@ function initMeditationPage() {
   }
 
   function selectMeditation(meditation, { startSeconds = 0, autoplay = false, scrollToPlayer = false, syncUrl = true } = {}) {
+    // Markers that play this video (a marker with `video` may open another one).
+    const ownMarkers = (meditation.markers || []).filter((m) => !m.video || m.video === meditation.id);
     // A video marked `passageOnly` always opens on its (first) marked passage.
-    if (meditation.passageOnly && meditation.markers && meditation.markers.length && !startSeconds) {
-      startSeconds = meditation.markers[0].seconds;
+    if (meditation.passageOnly && ownMarkers.length && !startSeconds) {
+      startSeconds = ownMarkers[0].seconds;
     }
     activeMeditation = meditation;
     activeStartSeconds = startSeconds;
 
     // A marker with an end time plays only its passage (also when opened from a shared ?t= link).
-    const marker = (meditation.markers || []).find((m) => m.seconds === startSeconds);
+    const marker = ownMarkers.find((m) => m.seconds === startSeconds);
     const endSeconds = marker && marker.endSeconds ? marker.endSeconds : 0;
     playInPlayer(meditation.youtubeId, { startSeconds, endSeconds, autoplay });
     iframeEl.title = `${meditation.title} — Khenchen Konchog Gyaltshen Rinpoche`;
@@ -346,7 +415,9 @@ function initMeditationPage() {
     const btn = e.target.closest('[data-marker-seconds]');
     if (!btn) return;
     const seconds = Number(btn.dataset.markerSeconds) || 0;
-    selectMeditation(activeMeditation, { startSeconds: seconds, autoplay: true, syncUrl: true });
+    // A marker may open another video of the playlist (`video` in the data).
+    const target = (btn.dataset.markerVideo && list.find((m) => m.id === btn.dataset.markerVideo)) || activeMeditation;
+    selectMeditation(target, { startSeconds: seconds, autoplay: true, syncUrl: true });
   });
 
   libraryGrid.addEventListener('click', (e) => {
@@ -385,7 +456,10 @@ function initMeditationPage() {
 }
 
 if (typeof document !== 'undefined') {
-  initSiteChrome({ root: '.', currentPage: 'meditation.html' });
+  // Playlist and practice pages are not meditation.html itself, so the header's
+  // Meditate link must lead back to it (on meditation.html it stays '#').
+  const onPlaylistPage = document.body.hasAttribute('data-playlist-page');
+  initSiteChrome({ root: '.', currentPage: onPlaylistPage ? 'meditation-playlist.html' : 'meditation.html' });
   initMeditationHeroStage();
   renderPlaylistCards();
   initMeditationPage();
@@ -395,29 +469,48 @@ if (typeof document !== 'undefined') {
 function renderPlaylistCards() {
   const wrap = document.getElementById('med-playlists');
   if (!wrap) return;
-  wrap.innerHTML = PLAYLISTS.map((p) => {
-    const ready = p.items.length > 0;
-    const tag = ready ? 'a' : 'div';
-    const href = ready ? ` href="meditation-playlist.html?p=${encodeURIComponent(p.id)}"` : '';
-    const cta = ready
-      ? `<span>${p.items.length} video${p.items.length === 1 ? '' : 's'} · Open playlist</span>
-          <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>`
-      : '<span>Coming soon</span>';
-    return `
-    <${tag}${href} class="med-playlist-card${ready ? '' : ' is-upcoming'}">
-      <div class="med-playlist-card-img${p.bannerImages?.length > 1 ? ' is-carousel' : ''}">
-        ${p.bannerImages?.length > 1
-          ? p.bannerImages.map((img, i) => `<img src="${escapeHtml(img.src)}" alt="" loading="lazy"${i === 0 ? ' class="is-active"' : ''} />`).join('')
-          : `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" />`}
-      </div>
-      <div class="med-playlist-card-body">
-        <h3 class="med-playlist-card-title">${escapeHtml(p.title)}</h3>
-        ${p.description ? `<p class="med-playlist-card-text">${escapeHtml(p.description)}</p>` : ''}
-        <span class="med-playlist-card-cta">${cta}</span>
-      </div>
-    </${tag}>`;
-  }).join('');
+  // Practices inside another playlist (`listed: false`) appear on its page instead.
+  wrap.innerHTML = PLAYLISTS.filter((p) => p.listed !== false).map(playlistCardHtml).join('');
   startCardCarousels(wrap);
+
+  // Attributions for playlist pictures that need one, under the page's other image credits.
+  const creditsEl = document.getElementById('med-image-credits');
+  if (creditsEl) {
+    creditsEl.insertAdjacentHTML('beforeend', PLAYLISTS.filter((p) => p.imageCredit).map((p) => `
+      <p class="mt-2 font-body-md text-[13px] sm:text-[14px] leading-relaxed text-[#6B5A4C]">
+        ${escapeHtml(p.title)} picture: ${imageCreditHtml(p.imageCredit)}
+      </p>`).join(''));
+  }
+}
+
+/** One playlist (or practice) card: picture, title, optional subtitle, description, link. */
+function playlistCardHtml(p) {
+  const ready = p.items.length > 0;
+  // A playlist with an introduction opens even before it has videos.
+  const opens = ready || Boolean(p.intro?.paragraphs?.length || p.practices?.length);
+  const tag = opens ? 'a' : 'div';
+  const href = opens ? ` href="meditation-playlist.html?p=${encodeURIComponent(p.id)}"` : '';
+  const arrow = '<span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>';
+  const practiceCount = p.practices?.length || 0;
+  const cta = ready
+    ? `<span>${p.items.length} video${p.items.length === 1 ? '' : 's'} · Open ${p.parent ? 'practice' : 'playlist'}</span>${arrow}`
+    : practiceCount
+      ? `<span>${practiceCount} practice${practiceCount === 1 ? '' : 's'} · Open</span>${arrow}`
+      : opens ? `<span>Videos coming soon · Read more</span>${arrow}` : '<span>Coming soon</span>';
+  return `
+  <${tag}${href} class="med-playlist-card${opens ? '' : ' is-upcoming'}">
+    <div class="med-playlist-card-img${p.bannerImages?.length > 1 ? ' is-carousel' : ''}${p.cardImageFit === 'contain' ? ' is-contain' : ''}">
+      ${p.bannerImages?.length > 1
+        ? p.bannerImages.map((img, i) => `<img src="${escapeHtml(img.src)}" alt="" loading="lazy"${i === 0 ? ' class="is-active"' : ''} />`).join('')
+        : `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" />`}
+    </div>
+    <div class="med-playlist-card-body">
+      <h3 class="med-playlist-card-title">${escapeHtml(p.title)}</h3>
+      ${p.subtitle ? `<p class="med-playlist-card-subtitle">${escapeHtml(p.subtitle)}</p>` : ''}
+      ${p.description ? `<p class="med-playlist-card-text">${escapeHtml(p.description)}</p>` : ''}
+      <span class="med-playlist-card-cta">${cta}</span>
+    </div>
+  </${tag}>`;
 }
 
 /** Cards with several pictures fade from one to the next (no controls: the card is a link). */

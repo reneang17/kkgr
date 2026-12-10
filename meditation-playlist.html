@@ -22,7 +22,7 @@
 
 <body data-playlist-page class="bg-surface text-on-surface min-h-screen flex flex-col">
     <!-- Shared Header (rendered by shared/site-chrome.js) -->
-    <header id="site-header" data-root="." data-page="meditation.html" data-active="practice"
+    <header id="site-header" data-root="." data-page="meditation-playlist.html" data-active="practice"
         data-active-practice="meditate"
         class="bg-[#F7F1E5] border-b border-[#E5DEC9] top-0 z-50 sticky transition-shadow min-h-[80px]"></header>
 
@@ -46,6 +46,9 @@
                     <span aria-hidden="true">/</span>
                     <a href="meditation.html" class="hover:text-[#7C0F2E] transition-colors">Meditate</a>
                     <span aria-hidden="true">/</span>
+                    <!-- Parent playlist of a practice page (shown by meditation.js) -->
+                    <a id="pl-parent-crumb" hidden href="meditation.html" class="hover:text-[#7C0F2E] transition-colors"></a>
+                    <span id="pl-parent-crumb-sep" hidden aria-hidden="true">/</span>
                     <span aria-current="page" id="pl-crumb" class="text-[#7C0F2E] font-semibold">Playlist</span>
                 </nav>
 
@@ -61,6 +64,8 @@
                         class="font-display-lg text-[36px] sm:text-[44px] md:text-[52px] leading-[1.1] font-semibold tracking-[-0.01em] text-[#2A1700]">
                         <span id="pl-title">Playlist</span>
                     </h1>
+                    <p id="pl-subtitle" hidden
+                        class="mt-2 font-display-lg italic text-[22px] sm:text-[26px] leading-snug text-[#5A3400]"></p>
                     <p id="pl-description" class="mt-4 font-body-lg text-[18px] sm:text-[20px] leading-relaxed text-[#3C2300]/90 max-w-[640px]"></p>
                 </div>
             </div>
@@ -69,6 +74,14 @@
         <!-- Playlist picture (below the yellow banner) -->
         <section aria-label="Playlist picture" class="med-playlist-photo">
             <img id="pl-image" src="images/meditate/siddharta-2.png" alt="" class="med-hero-photo-img" decoding="async" />
+        </section>
+
+        <!-- Picture attribution (shown when the playlist has an `imageCredit`) -->
+        <section id="pl-image-credit" hidden aria-label="Image attribution"
+            class="bg-[#F3EFE6] border-b border-[#E1D8C6]/70 py-3">
+            <div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <p class="font-body-md text-[13px] leading-relaxed text-[#6B5A4C]"></p>
+            </div>
         </section>
 
         <!-- Playlist introduction (shown when the playlist has an `intro`) -->
@@ -81,6 +94,20 @@
                 </h2>
                 <div id="pl-intro-body"
                     class="space-y-4 font-body-lg text-[17px] sm:text-[18px] leading-relaxed text-[#3C2300]/90"></div>
+                <!-- Links under the introduction (shown when the playlist has `links`) -->
+                <ul id="pl-links" hidden class="mt-6 space-y-2 font-body-md text-[16px]"></ul>
+            </div>
+        </section>
+
+        <!-- Links to individual practices (shown when the playlist has `practices`) -->
+        <section id="pl-practices" hidden aria-labelledby="pl-practices-heading"
+            class="py-10 sm:py-12 bg-[#F3EFE6]">
+            <div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <h2 id="pl-practices-heading"
+                    class="mb-8 font-display-lg text-[28px] sm:text-[34px] leading-tight font-semibold text-[#2A1700]">
+                    Guru Yoga Practices
+                </h2>
+                <div id="pl-practices-list" class="space-y-6"></div>
             </div>
         </section>
 
