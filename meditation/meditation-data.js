@@ -156,6 +156,13 @@ export const MEDITATIONS = [
       'A simple, step-by-step purification and accumulation practice featuring Chenrezig visualization and a Completion Stage resting in Mahamudra.',
     description: [
       'You can follow this video as a guided meditation. It is also a transmission of the practice from Rinpoche.',
+      'This same practice may also be performed as Chenrezig, White Tara or Green Tara.',
+      'Start by taking refuge and generating bodhicitta:',
+      'In the presence of all the Buddhas and Bodhisattvas of the ten directions,\nI take refuge in the Three Jewels — Buddha, Dharma, and Sangha —\nuntil I attain full enlightenment.',
+      'Through the merit of this practice,\nmay I accomplish the supreme realization of Chenrezig,\nand lead all sentient beings to that same state.',
+      'And at the end, dedicate with:',
+      'The Generation Stage practice is the cause to attain the two Rupakayas,\nand the Dissolution Stage practice is the cause to attain the Dharmakaya.\nThus, by this practice of Generation and Dissolution Stages,\nmay I and all sentient beings swiftly attain perfect enlightenment.',
+      'May the light of loving-kindness, compassion, and bodhicitta\npervade the ten directions,\ntransforming all worlds into pure lands\nand all sentient beings into Chenrezig.',
       'Composed by Khenchen Konchog Gyaltshen Rinpoche, this simple, step-by-step practice functions both as a method of purification and as a means for accomplishing the twofold accumulation of merit and wisdom.',
       'The visualization of Chenrezig—interchangeable with any yidam deity one may already practice—and the recitation of Om Ah Hum purify negative karma and obscurations of body, speech, and mind through the inseparability of meditative concentration and emptiness. Its Completion Stage nurtures Mahamudra, which Rinpoche describes simply as “the mind as such.”',
       'Inspired by a blessed vision of the name of Khunga Rinpoche—the great Mahasiddha who served as Rinpoche’s retreat master during his three-year solitary retreat in Ladakh—this sadhana carries the combined blessings of both masters.',
@@ -198,7 +205,13 @@ export const MEDITATIONS = [
       'Khenchen Rinpoche’s Om Ah Hum Sadhana, practised with the visualization of Tara.',
     description: [
       'You can follow this video as a guided meditation. It is also a transmission of the practice from Rinpoche.',
-      'This same practice may also be performed as White Tara, Green Tara or Chenrezig. In this recording, the image on screen helps you visualize the deity as Tara.',
+      'This same practice may also be performed as Chenrezig, White Tara or Green Tara. In this recording, the image on screen helps you visualize the deity as Tara.',
+      'Start by taking refuge and generating bodhicitta:',
+      'In the presence of all the Buddhas and Bodhisattvas of the ten directions,\nI take refuge in the Three Jewels — Buddha, Dharma, and Sangha —\nuntil I attain full enlightenment.',
+      'Through the merit of this practice,\nmay I accomplish the supreme realization of Chenrezig,\nand lead all sentient beings to that same state.',
+      'And at the end, dedicate with:',
+      'The Generation Stage practice is the cause to attain the two Rupakayas,\nand the Dissolution Stage practice is the cause to attain the Dharmakaya.\nThus, by this practice of Generation and Dissolution Stages,\nmay I and all sentient beings swiftly attain perfect enlightenment.',
+      'May the light of loving-kindness, compassion, and bodhicitta\npervade the ten directions,\ntransforming all worlds into pure lands\nand all sentient beings into Chenrezig.',
     ],
     markers: [],
     resources: [

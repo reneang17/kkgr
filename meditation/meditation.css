@@ -266,6 +266,14 @@
   margin-top: 1em;
 }
 
+/* Prayers in a description: lines kept, set in from the left */
+.med-prose .med-verse {
+  white-space: pre-line;
+  font-style: italic;
+  padding-left: 1em;
+  border-left: 2px solid rgba(140, 83, 0, 0.3);
+}
+
 /* Collapsible practice text panel (ready for Vajradhara Guru Yoga text or other sadhanas) */
 .med-text-panel {
   border-radius: 6px;
