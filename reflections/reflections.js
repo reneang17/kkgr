@@ -8,7 +8,8 @@
  *   - Provides a "Show another" button paired with a topic selector; choosing a
  *     topic shows a reflection from it at once
  *   - Automatically reveals a page-switching menu ONLY when a quote spans 2+ pages
- *   - Copies the quote together with its rendered 4:5 canvas image
+ *   - Copies the quote together with its rendered 4:5 canvas image; a multi-page
+ *     quote is shared as one image per page (share sheet, or page-by-page copy)
  *   - Provides a 1-minute Pause & Reflect contemplation timer
  *   - Treasury of Reflections grid is intentionally disabled/hidden for now
  */
@@ -24,7 +25,13 @@ import {
 } from './reflections-data.js';
 import * as Data from './reflections-data.js';
 import { createQuoteCanvas } from './quote-canvas.js';
-import { renderQuoteCanvasBlob, copyQuoteWithCanvas, stackPageBlobs } from './quote-export.js';
+import {
+  renderQuoteCanvasBlob,
+  copyQuoteWithCanvas,
+  canShareImageFiles,
+  copyImageToClipboard,
+  downloadBlobs,
+} from './quote-export.js';
 
 let REFLECTIONS = [];
 let REFLECTION_THEMES = [];
@@ -71,6 +78,7 @@ const categoryNoteEl = document.getElementById('reflection-category-note');
 // Below-canvas actions
 const copyBtn = document.getElementById('reflection-copy');
 const copyLabelEl = document.getElementById('reflection-copy-label');
+const copyHintEl = document.getElementById('reflection-copy-hint');
 const timerBtn = document.getElementById('contemplation-toggle');
 const timerIconEl = document.getElementById('contemplation-icon');
 const timerLabelEl = document.getElementById('contemplation-label');
@@ -211,6 +219,9 @@ function renderFeatured(index, { updateUrl = false } = {}) {
 
   const isToday = activeIndex === dailyIndex;
 
+  // A different reflection: drop any half-finished page-by-page copy
+  if (pageShare) resetPageShare();
+
   // Randomly pick a canvas backdrop from the stack (avoiding immediate repeats)
   activeBackdrop = pickRandomBackground(activeBackdrop?.id || null);
   if (cardStageEl) {
@@ -296,57 +307,193 @@ function renderFeatured(index, { updateUrl = false } = {}) {
   }
 }
 
-async function copyActiveReflection() {
-  const item = REFLECTIONS[activeIndex];
-  if (!item || !copyBtn) return;
+const COPY_LABEL = 'Copy to share';
+const PAGE_SHARE_IDLE_MS = 3 * 60 * 1000;
+let copyLabelTimer = null;
 
-  const authorName = item.author === '' ? '' : (item.author || DEFAULT_REFLECTION_AUTHOR);
-  const authorLine = authorName ? `— ${authorName}` : '';
+// A multi-page reflection whose page images are ready to hand out:
+// { key, blobs, files, nextPage, shareRetried, idleTimer }
+let pageShare = null;
+
+function setCopyLabel(text, { thenText = null } = {}) {
+  window.clearTimeout(copyLabelTimer);
+  if (copyLabelEl) copyLabelEl.textContent = text;
+  if (thenText !== null) {
+    copyLabelTimer = window.setTimeout(() => {
+      if (copyLabelEl) copyLabelEl.textContent = thenText;
+    }, 2400);
+  }
+}
+
+function setCopyHint(text) {
+  if (!copyHintEl) return;
+  copyHintEl.textContent = text || '';
+  copyHintEl.hidden = !text;
+  copyHintEl.classList.toggle('hidden', !text);
+}
+
+/** Forgets any half-finished page-by-page share and restores the button. */
+function resetPageShare({ keepLabel = false } = {}) {
+  if (pageShare) window.clearTimeout(pageShare.idleTimer);
+  pageShare = null;
+  setCopyHint('');
+  if (!keepLabel) setCopyLabel(COPY_LABEL);
+}
+
+function finishPageShare(doneLabel, hint = '') {
+  if (pageShare) window.clearTimeout(pageShare.idleTimer);
+  pageShare = null;
+  setCopyHint(hint);
+  setCopyLabel(doneLabel, { thenText: COPY_LABEL });
+  if (hint) {
+    window.setTimeout(() => {
+      if (!pageShare) setCopyHint('');
+    }, 8000);
+  }
+}
+
+function buildPlainText(item, authorLine) {
   const cleanSource = String(item.sourceTitle || '').trim();
   const plainTextParts = [item.quote];
   if (authorLine) plainTextParts.push(authorLine);
   if (cleanSource) plainTextParts.push(`Source: ${cleanSource}`);
-  const plainText = plainTextParts.join('\n\n');
+  return plainTextParts.join('\n\n');
+}
+
+function renderPageBlob(item, authorLine, paragraphs, isMultiParagraph) {
+  return renderQuoteCanvasBlob({
+    canvasEl: quoteCanvasEl,
+    backdropId: activeBackdrop?.id || 'mist-mountains',
+    backdropStyle: activeBackdrop?.style || 'framed',
+    hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
+    title: item.title || '',
+    author: authorLine,
+    paragraphs,
+    isMultiParagraph,
+  });
+}
+
+/** A short reflection: one image, copied to the clipboard as before. */
+async function copySinglePage(item, authorLine, plainText, paragraphs, isMultiParagraph) {
+  const imageBlob = await renderPageBlob(item, authorLine, paragraphs, isMultiParagraph);
+  const outcome = await copyQuoteWithCanvas({
+    imageBlob,
+    plainText,
+    filename: `reflection-${item.id}.png`,
+  });
+  setCopyLabel(
+    outcome === 'image' ? 'Copied with Canvas' : outcome === 'download' ? 'Saved Canvas Image' : 'Copied Text',
+    { thenText: COPY_LABEL },
+  );
+}
+
+/**
+ * A reflection spanning several pages: every page is its own image. Where the
+ * browser has a share sheet that takes files (phones), all pages go out in one
+ * share. Otherwise the clipboard can hold only one picture at a time, so each
+ * press copies the next page; if images cannot be copied at all, the pages are
+ * saved as separate files.
+ */
+async function sharePages(item, authorLine, pages, isMultiParagraph) {
+  const count = pages.length;
+  const key = JSON.stringify([item.id, activeBackdrop?.id || '', pages]);
+
+  if (!pageShare || pageShare.key !== key) {
+    resetPageShare({ keepLabel: true });
+    setCopyLabel('Preparing…');
+    const blobs = [];
+    for (const paragraphs of pages) {
+      blobs.push(await renderPageBlob(item, authorLine, paragraphs, isMultiParagraph));
+    }
+    const files = blobs.map(
+      (blob, i) =>
+        new File([blob], `reflection-${item.id}-page-${i + 1}-of-${count}.png`, { type: 'image/png' }),
+    );
+    pageShare = { key, blobs, files, nextPage: 0, shareRetried: false, idleTimer: null };
+  }
+
+  const state = pageShare;
+  window.clearTimeout(state.idleTimer);
+  state.idleTimer = window.setTimeout(() => {
+    if (pageShare === state) resetPageShare();
+  }, PAGE_SHARE_IDLE_MS);
+
+  // 1. Share sheet: all pages as separate pictures in one go.
+  if (state.nextPage === 0 && canShareImageFiles(state.files)) {
+    try {
+      await navigator.share({ files: state.files });
+      finishPageShare(`Shared ${count} pages`);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        // The share sheet was closed without sending.
+        resetPageShare();
+        return;
+      }
+      if (err && err.name === 'NotAllowedError' && !state.shareRetried) {
+        // Preparing the pictures took too long for the browser to still count
+        // this as the tap that asked to share; the next tap shares at once.
+        state.shareRetried = true;
+        setCopyLabel(`Tap to share ${count} pages`);
+        setCopyHint(`The ${count} pages are ready as separate pictures. Tap the button again to share them.`);
+        return;
+      }
+      // Any other failure: fall back to copying page by page.
+    }
+  }
+
+  // 2. Clipboard: one page per press.
+  const i = state.nextPage;
+  const copied = await copyImageToClipboard(state.blobs[i]);
+  if (!copied) {
+    // 3. No image clipboard: save the remaining pages as separate files.
+    const remaining = count - i;
+    await downloadBlobs(
+      state.blobs.slice(i),
+      state.files.slice(i).map((f) => f.name),
+    );
+    finishPageShare(
+      remaining === count ? `Saved ${count} pages` : `Saved pages ${i + 1}–${count}`,
+      `This browser cannot copy pictures, so the pages were saved to your downloads as ${remaining === 1 ? 'a picture' : 'separate pictures'}. Attach them to your message from there.`,
+    );
+    return;
+  }
+
+  state.nextPage = i + 1;
+  if (state.nextPage >= count) {
+    finishPageShare(`Page ${count} of ${count} copied`, `All ${count} pages have been copied. Paste the last one into your message.`);
+    return;
+  }
+  setCopyLabel(`Page ${i + 1} of ${count} copied`, { thenText: `Copy page ${i + 2} of ${count}` });
+  setCopyHint(
+    `This reflection has ${count} pages, and a browser can copy only one picture at a time. ` +
+      `Paste page ${i + 1} into your message, then press the button again for page ${i + 2}.`,
+  );
+}
+
+async function copyActiveReflection() {
+  const item = REFLECTIONS[activeIndex];
+  if (!item || !copyBtn || copyBtn.disabled) return;
+
+  const authorName = item.author === '' ? '' : (item.author || DEFAULT_REFLECTION_AUTHOR);
+  const authorLine = authorName ? `— ${authorName}` : '';
+  const plainText = buildPlainText(item, authorLine);
 
   copyBtn.disabled = true;
-  if (copyLabelEl) copyLabelEl.textContent = 'Preparing…';
 
   try {
-    // Every page of the quote (one for a short quote), drawn as it looks on
-    // screen and joined top to bottom into one picture.
+    // Every page of the quote (one for a short quote), drawn as it looks on screen.
     const pages = quoteCanvas ? quoteCanvas.getAllPageParagraphs() : [[item.quote]];
     const isMultiParagraph = quoteCanvas ? quoteCanvas.isMultiParagraph() : false;
 
-    const pageBlobs = [];
-    for (const paragraphs of pages) {
-      pageBlobs.push(await renderQuoteCanvasBlob({
-        canvasEl: quoteCanvasEl,
-        backdropId: activeBackdrop?.id || 'mist-mountains',
-        backdropStyle: activeBackdrop?.style || 'framed',
-        hasFrame: activeBackdrop ? activeBackdrop.hasFrame : true,
-        title: item.title || '',
-        author: authorLine,
-        paragraphs,
-        isMultiParagraph,
-      }));
-    }
-    const imageBlob = await stackPageBlobs(pageBlobs);
-
-    const outcome = await copyQuoteWithCanvas({
-      imageBlob,
-      plainText,
-      filename: `reflection-${item.id}.png`,
-    });
-
-    if (copyLabelEl) {
-      copyLabelEl.textContent =
-        outcome === 'image'
-          ? (pages.length > 1 ? `Copied all ${pages.length} pages` : 'Copied with Canvas')
-          : outcome === 'download'
-            ? (pages.length > 1 ? `Saved all ${pages.length} pages` : 'Saved Canvas Image')
-            : 'Copied Text';
+    if (pages.length > 1) {
+      await sharePages(item, authorLine, pages, isMultiParagraph);
+    } else {
+      setCopyLabel('Preparing…');
+      await copySinglePage(item, authorLine, plainText, pages[0], isMultiParagraph);
     }
   } catch {
+    resetPageShare({ keepLabel: true });
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       try {
         await navigator.clipboard.writeText(plainText);
@@ -354,12 +501,9 @@ async function copyActiveReflection() {
         // Ignore fallback failure
       }
     }
-    if (copyLabelEl) copyLabelEl.textContent = 'Copied Text';
+    setCopyLabel('Copied Text', { thenText: COPY_LABEL });
   } finally {
     copyBtn.disabled = false;
-    window.setTimeout(() => {
-      if (copyLabelEl) copyLabelEl.textContent = 'Copy to share';
-    }, 2400);
   }
 }
 

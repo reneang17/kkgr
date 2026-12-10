@@ -3,7 +3,9 @@
  * Renders the currently visible 4:5 Daily Reflection portrait canvas (background artwork,
  * optional translucent frame, uppercase Bitter title, and left-aligned Literata quote)
  * to a crisp high-resolution PNG Blob and copies it to the clipboard (with plain-text
- * and download fallbacks when clipboard image APIs are unavailable).
+ * and download fallbacks when clipboard image APIs are unavailable). Pages of a
+ * multi-page reflection stay separate images: shared together through the system
+ * share sheet where possible, otherwise copied or saved one by one.
  */
 
 import { REFLECTION_PAGE } from './quote-canvas.js';
@@ -412,37 +414,64 @@ export async function renderQuoteCanvasBlob({
 }
 
 /**
- * Joins page images (PNG Blobs of equal width) one below the other into a
- * single PNG, with a thin white gap between pages, so a quote that spans
- * several pages can be copied to the clipboard as one picture.
+ * Whether this browser can hand these image files to the system share sheet
+ * (Web Share API with files: phones, and some desktop browsers).
+ *
+ * @param {File[]} files
+ * @returns {boolean}
+ */
+export function canShareImageFiles(files) {
+  try {
+    return (
+      typeof navigator.share === 'function' &&
+      typeof navigator.canShare === 'function' &&
+      navigator.canShare({ files })
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Copies one PNG image to the clipboard. Browsers' clipboards hold only one
+ * image at a time, so several pages must be copied (and pasted) one by one.
+ *
+ * @param {Blob} imageBlob
+ * @returns {Promise<boolean>} whether the image was copied
+ */
+export async function copyImageToClipboard(imageBlob) {
+  const canWriteImage =
+    typeof ClipboardItem === 'function' &&
+    navigator.clipboard &&
+    typeof navigator.clipboard.write === 'function';
+  if (!canWriteImage || !imageBlob) return false;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': imageBlob })]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Saves each Blob as its own file download, a moment apart so the browser
+ * does not drop any of them.
  *
  * @param {Blob[]} blobs
- * @returns {Promise<Blob>}
+ * @param {string[]} filenames
  */
-export async function stackPageBlobs(blobs) {
-  if (blobs.length === 1) return blobs[0];
-  const images = await Promise.all(blobs.map((b) => createImageBitmap(b)));
-  const gap = Math.round(24 * EXPORT_SCALE);
-  const width = Math.max(...images.map((img) => img.width));
-  const height = images.reduce((sum, img) => sum + img.height, 0) + gap * (images.length - 1);
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, width, height);
-  let y = 0;
-  images.forEach((img) => {
-    ctx.drawImage(img, 0, y);
-    y += img.height + gap;
-    if (typeof img.close === 'function') img.close();
-  });
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error('Could not join the quote pages'));
-    }, 'image/png');
-  });
+export async function downloadBlobs(blobs, filenames) {
+  for (let i = 0; i < blobs.length; i++) {
+    const url = URL.createObjectURL(blobs[i]);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filenames[i];
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (i < blobs.length - 1) await new Promise((r) => window.setTimeout(r, 350));
+  }
 }
 
 /**
