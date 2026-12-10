@@ -149,6 +149,31 @@ export const MEDITATIONS = [
     practiceText: null,
   },
   {
+    id: 'guru-yoga-vajradhara-tibetan-english',
+    youtubeId: 'Uvh-HWmz7Bk',
+    title: 'Guru Yoga of Vajradhara (Tibetan & English)',
+    subtitle: 'The same practice, chanted in Tibetan and English',
+    category: 'Guru Yoga',
+    language: 'Tibetan & English',
+    duration: '57m',
+    date: 'June 2024',
+    summary:
+      'The same Vajradhara Guru Yoga as the first video, chanted in Tibetan as well as English. Recorded by Ratnashri Meditation Center, Sweden.',
+    description: [
+      'This is the same practice as in the first video of this playlist. In this recording, it is chanted not only in English but also in Tibetan, so you can follow the practice in both languages.',
+      'Recorded by Ratnashri Meditation Center, Sweden, in June 2024.',
+    ],
+    markers: [],
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
     id: 'guided-vajradhara',
     youtubeId: 'mobaB2em2-8',
     title: 'Guided Meditation on Guru Vajradhara',
@@ -510,7 +535,7 @@ export const PLAYLISTS = [
     imageFit: 'contain',
     bannerAspect: 16 / 9,
     description: 'Instructions & Practice',
-    items: ['guru-yoga-vajradhara'],
+    items: ['guru-yoga-vajradhara', 'guru-yoga-vajradhara-tibetan-english'],
   },
   {
     id: 'jikten-sumgon-guru-yoga',
