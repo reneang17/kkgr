@@ -318,7 +318,10 @@ function initMeditationPage() {
     titleEl.textContent = meditation.title;
     subtitleEl.textContent = meditation.subtitle;
 
-    descEl.innerHTML = meditation.description.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+    // A paragraph with line breaks is a verse (a prayer): its lines are kept.
+    descEl.innerHTML = meditation.description
+      .map((p) => `<p${p.includes('\n') ? ' class="med-verse"' : ''}>${escapeHtml(p)}</p>`)
+      .join('');
     youtubeLinkEl.href = buildYouTubeWatchUrl(meditation.youtubeId, startSeconds);
 
     renderMarkers(meditation, startSeconds);
