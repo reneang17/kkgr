@@ -288,7 +288,8 @@ export const PLAYLISTS = [
     bannerImage: 'images/meditate/loving-kindness-mother-and-child.jpg',
     bannerAspect: 1672 / 941,
     imageFit: 'contain',
-    description: '',
+    description:
+      'Teachings and guided meditations by Khenchen Rinpoche on loving-kindness, the wish that all beings may be happy. Drawing on Kyobpa Jikten Sumgön and Gampopa’s Jewel Ornament of Liberation, they show how to cultivate it in meditation and bring it into daily life.',
     items: ['loving-kindness-four-vital-points', 'loving-kindness-jewel-ornament', 'loving-kindness-bodhicitta-meditation'],
   },
   {
