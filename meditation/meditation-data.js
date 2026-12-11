@@ -26,7 +26,7 @@ const DHARMAKAYA_GURU_YOGA_MARKERS = [
     seconds: 4058,
     endLabel: '1:16:02',
     endSeconds: 4562,
-    video: 'dharmakaya-guru-yoga-practice',
+    video: 'dharmakaya-guru-yoga-commentary-2',
   },
 ];
 
@@ -367,22 +367,134 @@ export const MEDITATIONS = [
     practiceText: null,
   },
   {
-    id: 'dharmakaya-guru-yoga-practice',
-    youtubeId: 'Ef5CGTmwDHY',
-    title: 'A Guru Yoga that Brings the Dharmakaya onto the Path — The Practice',
-    subtitle: 'From Part 2 of the commentary, guided by Khenchen Rinpoche',
+    id: 'dharmakaya-guru-yoga-rigdzin-2024',
+    youtubeId: 'NGn2X4bSCo8',
+    title: 'A Guru Yoga that Brings the Dharmakaya onto the Path — Instruction and Practice (Tibetan & English)',
+    subtitle: 'From the teachings on refuge and the bodhisattva vow at RigDzin Dharma Foundation, December 2024',
+    category: 'Guru Yoga',
+    language: 'Tibetan & English',
+    duration: '2h 10m',
+    date: '8 December 2024',
+    summary:
+      'Khenchen Rinpoche teaches on A Guru Yoga that Brings the Dharmakaya onto the Path and guides the practice, singing each stanza in Tibetan and then reciting it in English. Recorded by RigDzin Dharma Foundation.',
+    description: [
+      'Khenchen Rinpoche teaches on A Guru Yoga that Brings the Dharmakaya onto the Path, and from 1:38:42 to 2:08:36 he guides the practice, singing each stanza in Tibetan, then reciting it in English. Use the buttons at the top of this panel to watch the teaching from the beginning, or to go directly to the practice.',
+      'The first stanza of the practice was not recorded. Please read it three times from the practice text before starting the practice.',
+      'Given as part of a series of teachings on refuge and the bodhisattva vow at RigDzin Dharma Foundation, on 8 December 2024.',
+    ],
+    markers: [
+      { label: 'Watch the teaching from the beginning', timeLabel: '0:00', seconds: 0 },
+      {
+        label: 'Go directly to the practice',
+        timeLabel: '1:38:42',
+        seconds: 5922,
+        endLabel: '2:08:36',
+        endSeconds: 7716,
+      },
+    ],
+    resources: [
+      {
+        label: 'Practice text (PDF) — RigDzin Dharma Foundation',
+        url: 'http://www.rigdzindharma.org/uploads/6/9/5/6/6956478/a_guru_yoga_that_brings_the_dharmakaya_onto_the_path.pdf',
+        note: 'Free digital edition',
+      },
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'dharmakaya-guru-yoga-tucson-2025',
+    youtubeId: 'v_EIMwZ_MWs',
+    title: 'A Guru Yoga that Brings the Dharmakaya onto the Path — Instruction and Practice (Tibetan & English)',
+    subtitle: 'Guru Yoga and Bodhichitta, Part 4 of 4 — from the teachings on The Sublime Speech of Drikung Kyobpa',
+    category: 'Guru Yoga',
+    language: 'Tibetan & English',
+    duration: '2h 28m',
+    date: '11 May 2025',
+    summary:
+      'Khenchen Rinpoche teaches on guru yoga and guides A Guru Yoga that Brings the Dharmakaya onto the Path, as part of his teachings on The Sublime Speech of Drikung Kyobpa.',
+    description: [
+      'This teaching was given as part of a series on texts translated from the collected teachings of Kyobpa Jikten Sumgön, published as The Sublime Speech of Drikung Kyobpa.',
+      'Khenchen Rinpoche guides A Guru Yoga that Brings the Dharmakaya onto the Path in Tibetan and English, from 1:24:19 to 2:01:35. Use the buttons at the top of this panel to watch the teaching from the beginning, or to go directly to the practice.',
+      'Recorded by Drikung Namgyal Ling Buddhist Center of Tucson, at Red Tree Meditation Center in Tucson, Arizona, on 11 May 2025.',
+    ],
+    markers: [
+      { label: 'Watch the teaching from the beginning', timeLabel: '0:00', seconds: 0 },
+      {
+        label: 'Go directly to the practice',
+        timeLabel: '1:24:19',
+        seconds: 5059,
+        endLabel: '2:01:35',
+        endSeconds: 7295,
+      },
+    ],
+    resources: [
+      {
+        label: 'Practice text (PDF) — Drikung Namgyal Ling, Tucson',
+        url: 'https://www.drikungtucson.org/wp-content/uploads/2025/05/Guru-Yoga.pdf',
+        note: 'Free digital edition',
+      },
+      {
+        label: 'The Sublime Speech of Drikung Kyobpa — Tibetan Spirit',
+        url: 'https://tibetanspirit.com/products/sublime-speech-of-drikung-kyobpa',
+        note: 'Book',
+      },
+      {
+        label: 'The whole series on YouTube — Drikung Namgyal Ling Buddhist Center of Tucson',
+        url: 'https://www.youtube.com/@drikungnamgyallingbuddhist509',
+        note: '',
+      },
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'milarepa-guru-yoga-teachings-1',
+    youtubeId: 'IxpA7o-hrZI',
+    title: 'Milarepa Guru Yoga, Innermost Devotion — Instructions, Part 1',
+    subtitle: 'From the teachings on the Guru Yoga of Milarepa and the Heart Sutra, Ratnashri Meditation Center, Sweden, June 2023',
     category: 'Guru Yoga',
     language: 'English',
-    duration: '8m',
-    date: '',
-    // Plays only the practice (1:07:38 to 1:16:02 in Part 2).
-    passageOnly: true,
-    summary: 'Khenchen Rinpoche guides the practice A Guru Yoga that Brings the Dharmakaya onto the Path.',
+    duration: '2h 1m',
+    date: 'June 2023',
+    summary: 'Part 1 of Khenchen Rinpoche’s instructions on the Milarepa Guru Yoga, Innermost Devotion.',
     description: [
-      'Khenchen Rinpoche guides the practice A Guru Yoga that Brings the Dharmakaya onto the Path, from 1:07:38 to 1:16:02 in Part 2 of his commentary.',
-      'Use the buttons at the top of this panel to listen to the instructions from the beginning of Part 1, or to go directly to the practice.',
+      'Part 1 of Khenchen Rinpoche’s instructions on the Milarepa Guru Yoga, Innermost Devotion, from The Treasury of All Blessings.',
+      'Given as part of a series of teachings on the Guru Yoga of Milarepa and the Heart Sutra at Ratnashri Meditation Center, Sweden, in June 2023.',
     ],
-    markers: DHARMAKAYA_GURU_YOGA_MARKERS,
+    markers: [],
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'milarepa-guru-yoga-teachings-2',
+    youtubeId: 'F-ZYH2THkgE',
+    title: 'Milarepa Guru Yoga, Innermost Devotion — Instructions, Part 2',
+    subtitle: 'From the teachings on the Guru Yoga of Milarepa and the Heart Sutra, Ratnashri Meditation Center, Sweden, June 2023',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '1h 15m',
+    date: 'June 2023',
+    summary: 'Part 2 of Khenchen Rinpoche’s instructions on the Milarepa Guru Yoga, Innermost Devotion.',
+    description: [
+      'Part 2 of Khenchen Rinpoche’s instructions on the Milarepa Guru Yoga, Innermost Devotion, from The Treasury of All Blessings.',
+      'Given as part of a series of teachings on the Guru Yoga of Milarepa and the Heart Sutra at Ratnashri Meditation Center, Sweden, in June 2023.',
+    ],
+    markers: [],
     resources: [
       {
         label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
@@ -395,15 +507,40 @@ export const MEDITATIONS = [
   {
     id: 'milarepa-guru-yoga',
     youtubeId: 'A9pwaPKrYSE',
-    title: 'Milarepa Guru Yoga, Innermost Devotion',
-    subtitle: 'Guru yoga practice with Khenchen Rinpoche',
+    title: 'Milarepa Guru Yoga, Innermost Devotion — The Practice',
+    subtitle: 'From the teachings on the Guru Yoga of Milarepa and the Heart Sutra, Ratnashri Meditation Center, Sweden, June 2023',
     category: 'Guru Yoga',
     language: 'English',
     duration: '29m',
-    date: '',
-    summary: 'The Milarepa Guru Yoga, Innermost Devotion.',
+    date: 'June 2023',
+    summary: 'Khenchen Rinpoche guides the practice of the Milarepa Guru Yoga, Innermost Devotion.',
     description: [
-      'The Milarepa Guru Yoga, Innermost Devotion, from The Treasury of All Blessings.',
+      'Khenchen Rinpoche guides the practice of the Milarepa Guru Yoga, Innermost Devotion, from The Treasury of All Blessings. This video is the practice only; the instructions are in the first two videos of this playlist.',
+      'Given as part of a series of teachings on the Guru Yoga of Milarepa and the Heart Sutra at Ratnashri Meditation Center, Sweden, in June 2023.',
+    ],
+    markers: [],
+    resources: [
+      {
+        label: 'Printed version of this practice: The Treasury of All Blessings — Vajra Publications',
+        url: 'https://www.vajrapub.com/product/treasury-all-blessings/',
+        note: 'Print edition',
+      },
+    ],
+    practiceText: null,
+  },
+  {
+    id: 'milarepa-guru-yoga-teachings-4',
+    youtubeId: 'pEn_K1FR5nY',
+    title: 'Milarepa Guru Yoga, Innermost Devotion — Further Teachings and Concluding Remarks',
+    subtitle: 'From the teachings on the Guru Yoga of Milarepa and the Heart Sutra, Ratnashri Meditation Center, Sweden, June 2023',
+    category: 'Guru Yoga',
+    language: 'English',
+    duration: '1h 25m',
+    date: 'June 2023',
+    summary: 'Further teachings by Khenchen Rinpoche and his concluding remarks on the Milarepa Guru Yoga, Innermost Devotion.',
+    description: [
+      'Further teachings by Khenchen Rinpoche, and his concluding remarks on this session of teachings on the Milarepa Guru Yoga, Innermost Devotion.',
+      'Given as part of a series of teachings on the Guru Yoga of Milarepa and the Heart Sutra at Ratnashri Meditation Center, Sweden, in June 2023.',
     ],
     markers: [],
     resources: [
@@ -547,7 +684,12 @@ export const PLAYLISTS = [
     imageFit: 'contain',
     bannerAspect: 16 / 9,
     description: 'Instructions & Practice',
-    items: ['dharmakaya-guru-yoga-commentary-1', 'dharmakaya-guru-yoga-commentary-2', 'dharmakaya-guru-yoga-practice'],
+    items: [
+      'dharmakaya-guru-yoga-commentary-1',
+      'dharmakaya-guru-yoga-commentary-2',
+      'dharmakaya-guru-yoga-rigdzin-2024',
+      'dharmakaya-guru-yoga-tucson-2025',
+    ],
   },
   {
     id: 'milarepa-guru-yoga',
@@ -559,7 +701,12 @@ export const PLAYLISTS = [
     imageFit: 'contain',
     bannerAspect: 16 / 9,
     description: 'Instructions & Practice',
-    items: ['milarepa-guru-yoga'],
+    items: [
+      'milarepa-guru-yoga-teachings-1',
+      'milarepa-guru-yoga-teachings-2',
+      'milarepa-guru-yoga',
+      'milarepa-guru-yoga-teachings-4',
+    ],
   },
 ];
 
