@@ -15,7 +15,7 @@ Requires Node.js (ESM `"type": "module"`).
 | `npm run dev` | Start Vite dev server at `http://localhost:3000` |
 | `npm run build` | Build production multi-page bundle into `dist/` (and copy course runtime assets) |
 | `npm run preview` | Preview the `dist/` build locally at `http://localhost:3000` |
-| `npm test` | Run all 4 zero-dependency Node test suites (216 checks) |
+| `npm test` | Run all 5 zero-dependency Node test suites |
 
 ### What `npm test` Verifies
 
@@ -23,6 +23,7 @@ Requires Node.js (ESM `"type": "module"`).
 2. [`jewel/tests/slide-utils.test.mjs`](jewel/tests/slide-utils.test.mjs) — Slide factory descriptor contracts (no rem font sizes, refuge/dedication gating, chant audio metadata).
 3. [`jewel/tests/assets.test.mjs`](jewel/tests/assets.test.mjs) — Every slide image, chant audio file, and PDF handout referenced by every registered lesson exists and is non-empty under `jewel/`.
 4. [`jewel/tests/shared-utils.test.mjs`](jewel/tests/shared-utils.test.mjs) — Shared timestamp parsing/formatting (`jewel/utils/time.js`) and relative URL resolution (`shared/site-config.js`).
+5. [`worker/tests/password-gate.test.mjs`](worker/tests/password-gate.test.mjs) — Shared-password gate: locked addresses, sign-in, cookie forgery and expiry.
 
 Always run `npm test && npm run build` after changes.
 
@@ -96,6 +97,9 @@ kkgr/
 │   ├── audio/                        # Chant recordings (refuge.mp3, dedication.mp3)
 │   ├── handouts/                     # Printable PDF handouts (jewel-ornament-01..07-points-to-remember.pdf)
 │   └── tests/                        # Zero-dependency Node test scripts
+│
+├── wrangler.jsonc                    # Cloudflare Workers settings for the live site
+├── worker/                           # Shared-password gate in front of the Cloudflare site (Section 9)
 │
 ├── course/                           # Forwarding pages only: old /course/ links → /jewel/
 │
@@ -243,3 +247,15 @@ Keep these in mind so future work builds smoothly on them:
 - **Planned pages not yet created:** `news.html` (linked from the Hero `See News` CTA and Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), `vajra-publications.html` (linked from `About Vajra Pub` on the Vajra Publication card), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Listen/Meditate pages (those pathway cards currently link to `jewel/index.html`).
 - **Footer links** (Institutional Links, Terms of Use, Privacy Policy) currently point back to `index.html` or `index.html#support` until final external/legal URLs are provided.
 - **Kept archival/alternate media** under `images/` (not deleted because they are unique source/alternate assets): `images/hero-slide-2-HQ.png` (high-res master of hero slide 2), `images/hero-portrait.jpg`, `images/hero-symbol.png`, `images/brush-mask.mp4`, `images/icons/training-wish.png`, light/dark alternate training icons, and `jewel/slides/slide-2.png`.
+
+---
+
+## 9. Site Password (Cloudflare, While in Development)
+
+[`worker/index.js`](worker/index.js) asks for one shared password before Cloudflare serves any page, image or PDF. It remembers a visitor for 30 days. [`wrangler.jsonc`](wrangler.jsonc) sends every request through it first, so each file counts toward the Workers free plan's daily request limit.
+
+The password only covers the Cloudflare site. GitHub Pages and the Vite dev server are not locked.
+
+- **Set or change the password:** Cloudflare dashboard → Workers & Pages → `kkgr-modern` → Settings → Variables and Secrets → Add → type **Secret**, name `SITE_PASSWORD`. Changing it signs everyone out. Never put it in this repository. While it is missing, the site stays locked.
+- **Try it locally:** put `SITE_PASSWORD=something` in `.dev.vars` (git-ignored), then run `npx wrangler dev`.
+- **Open the site to everyone (launch):** in `wrangler.jsonc`, delete `main`, `assets.binding` and `assets.run_worker_first`; then delete `worker/` and its entry in the `test` script in `package.json`.
