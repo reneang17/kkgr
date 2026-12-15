@@ -9,6 +9,8 @@
   "workers_dev": false,
   // Off so older, unlocked versions of the site are not reachable at their own addresses.
   "preview_urls": false,
+  // Publishing must never clear variables set in the Cloudflare dashboard (such as SITE_PASSWORD).
+  "keep_vars": true,
   "build": {
     "command": "npm run build",
     "watch_dir": "worker"

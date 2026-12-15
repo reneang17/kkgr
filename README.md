@@ -258,6 +258,6 @@ The live site is https://khenchenrinpoche.com (and `www`); the domain is connect
 
 The password only covers the Cloudflare site. GitHub Pages and the Vite dev server are not locked.
 
-- **Set or change the password:** Cloudflare dashboard → Workers & Pages → `kkgr-modern` → Settings → Variables and Secrets → Add → type **Secret**, name `SITE_PASSWORD`. Changing it signs everyone out. Never put it in this repository. While it is missing, the site stays locked.
+- **Set or change the password:** Cloudflare dashboard → Workers & Pages → `kkgr-modern` → Settings → Variables and Secrets → Add → type **Secret**, name `SITE_PASSWORD`. Changing it signs everyone out. Use type Secret, not Text, so nobody can read it back in the dashboard. Never put it in this repository. While it is missing, the site stays locked.
 - **Try it locally:** put `SITE_PASSWORD=something` in `.dev.vars` (git-ignored), then run `npx wrangler dev`.
 - **Open the site to everyone (launch):** in `wrangler.jsonc`, delete `main`, `assets.binding` and `assets.run_worker_first`; then delete `worker/` and its entry in the `test` script in `package.json`.
