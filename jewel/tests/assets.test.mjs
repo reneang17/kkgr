@@ -1,10 +1,10 @@
 /**
- * course/tests/assets.test.mjs
+ * jewel/tests/assets.test.mjs
  * Checks that every asset referenced by every registered lesson exists under
- * course/ (served directly by GitHub Pages repo-root deployments, by Vite dev,
- * and copied to dist/course/ by Vite build).
+ * jewel/ (served directly by GitHub Pages repo-root deployments, by Vite dev,
+ * and copied to dist/jewel/ by Vite build).
  *
- * No dependencies. Run with:  node course/tests/assets.test.mjs
+ * No dependencies. Run with:  node jewel/tests/assets.test.mjs
  */
 
 import { existsSync, statSync } from 'node:fs';
@@ -50,11 +50,11 @@ for (const [id, lesson] of Object.entries(LESSONS)) {
   for (const rel of paths) {
     const filePath = join(COURSE_DIR, rel);
     const exists = existsSync(filePath);
-    check(`course/${rel} exists`, exists);
+    check(`jewel/${rel} exists`, exists);
 
     if (exists) {
       const size = statSync(filePath).size;
-      check(`course/${rel} is non-empty`, size > 0, `${size} bytes`);
+      check(`jewel/${rel} is non-empty`, size > 0, `${size} bytes`);
     }
   }
 }

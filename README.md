@@ -19,10 +19,10 @@ Requires Node.js (ESM `"type": "module"`).
 
 ### What `npm test` Verifies
 
-1. [`course/tests/slide-layout.test.js`](course/tests/slide-layout.test.js) — Deterministic 16:9 canvas selection, typography bounds, monotonicity, title-safe inset clearance.
-2. [`course/tests/slide-utils.test.mjs`](course/tests/slide-utils.test.mjs) — Slide factory descriptor contracts (no rem font sizes, refuge/dedication gating, chant audio metadata).
-3. [`course/tests/assets.test.mjs`](course/tests/assets.test.mjs) — Every slide image, chant audio file, and PDF handout referenced by every registered lesson exists and is non-empty under `course/`.
-4. [`course/tests/shared-utils.test.mjs`](course/tests/shared-utils.test.mjs) — Shared timestamp parsing/formatting (`course/utils/time.js`) and relative URL resolution (`shared/site-config.js`).
+1. [`jewel/tests/slide-layout.test.js`](jewel/tests/slide-layout.test.js) — Deterministic 16:9 canvas selection, typography bounds, monotonicity, title-safe inset clearance.
+2. [`jewel/tests/slide-utils.test.mjs`](jewel/tests/slide-utils.test.mjs) — Slide factory descriptor contracts (no rem font sizes, refuge/dedication gating, chant audio metadata).
+3. [`jewel/tests/assets.test.mjs`](jewel/tests/assets.test.mjs) — Every slide image, chant audio file, and PDF handout referenced by every registered lesson exists and is non-empty under `jewel/`.
+4. [`jewel/tests/shared-utils.test.mjs`](jewel/tests/shared-utils.test.mjs) — Shared timestamp parsing/formatting (`jewel/utils/time.js`) and relative URL resolution (`shared/site-config.js`).
 
 Always run `npm test && npm run build` after changes.
 
@@ -37,10 +37,10 @@ This site is intentionally built with **vanilla HTML, CSS, and native ES modules
 3. **Static repo-root hosting** (e.g., GitHub Pages serving the repo root directly without a build step, including at a subpath like `/kkgr/`)
 
 **Rules that keep all three modes working:**
-- Use **relative URLs** (`./...`, `../...`), never root-absolute paths (`/images/...`, `/course/...`).
+- Use **relative URLs** (`./...`, `../...`), never root-absolute paths (`/images/...`, `/jewel/...`).
 - When referencing a static image from a **JavaScript module**, resolve it with `new URL('../images/logo.png', import.meta.url).href` so both native browsers and Vite's bundler resolve/hash it automatically.
 - Do **not** introduce TypeScript, JSX, Vite-only virtual modules, or compile-time HTML transforms that break direct repo-root serving.
-- Course runtime assets (`slides/`, `audio/`, `handouts/`) live under `course/` and are copied to `dist/course/` by `copyCourseAssets()` in [`vite.config.js`](vite.config.js).
+- Course runtime assets (`slides/`, `audio/`, `handouts/`) live under `jewel/` and are copied to `dist/jewel/` by `copyCourseAssets()` in [`vite.config.js`](vite.config.js).
 
 ---
 
@@ -51,7 +51,7 @@ kkgr/
 ├── index.html                        # Main landing page
 ├── daily-reflection.html             # Daily Reflection & thematic reflections treasury
 ├── package.json                      # ESM project ("type": "module"), scripts, Vite devDependency
-├── vite.config.js                    # Multi-page build (index, daily-reflection, course/index, course/watch) + asset copy
+├── vite.config.js                    # Multi-page build (index, daily-reflection, jewel/index, jewel/watch) + asset copy
 ├── README.md                         # This guide
 │
 ├── shared/                           # Site-wide foundation shared across ALL pages
@@ -69,7 +69,7 @@ kkgr/
 │   ├── reflection-page.css           # Scoped styles for the 1:1 square Plus Jakarta Sans justified page sheet
 │   └── reflections.js                # Boots site chrome, 1:1 quote canvas, multi-page menu, 1-min timer, theme filters, grid
 │
-├── course/                           # Interactive course: "The Jewel Ornament of Liberation"
+├── jewel/                            # Interactive course: "The Jewel Ornament of Liberation"
 │   ├── index.html                    # Course curriculum overview (forwards legacy ?lesson= links to watch.html)
 │   ├── watch.html                    # Interactive video player page (?lesson=<id>)
 │   ├── course-landing.js             # Renders lesson cards from lessons/index.js (does NOT import player.js)
@@ -97,6 +97,8 @@ kkgr/
 │   ├── handouts/                     # Printable PDF handouts (jewel-ornament-01..07-points-to-remember.pdf)
 │   └── tests/                        # Zero-dependency Node test scripts
 │
+├── course/                           # Forwarding pages only: old /course/ links → /jewel/
+│
 └── images/                           # Site-wide static images (hero, biography, study-practice, announcements, syllables, icons, logo)
 ```
 
@@ -116,7 +118,7 @@ Every HTML page includes:
    ...
    <footer id="site-footer" class="bg-surface-container-high border-t border-outline-variant mt-auto"></footer>
    ```
-4. A page entry module (`landing/landing.js`, `course/course-landing.js`, or `course/watch-chrome.js`) that imports `shared/tailwind-config.js` and calls `initSiteChrome()`.
+4. A page entry module (`landing/landing.js`, `jewel/course-landing.js`, or `jewel/watch-chrome.js`) that imports `shared/tailwind-config.js` and calls `initSiteChrome()`.
 
 `initSiteChrome()` reads `data-root`, `data-page`, `data-active`, and `data-active-practice` from `#site-header`, translates every repo-root path in `shared/site-config.js` via `resolveSiteHref()`, renders the desktop nav + Practice dropdown + mobile drawer + footer, and wires scroll-shadow and keyboard/click-outside menu controls.
 
@@ -133,16 +135,16 @@ Sections in DOM order:
 
 All three carousels share `initCrossfadeCarousel()` in `landing/landing.js`, which honors `prefers-reduced-motion`.
 
-### 4.3 Interactive Course System (`course/`)
+### 4.3 Interactive Course System (`jewel/`)
 
 The course is cleanly split into **4 decoupled layers**:
 
 | Layer | Files | Responsibility |
 | --- | --- | --- |
-| **1. Pure Content Data** | `course/lessons/*.js`, `course/lessons/credits.js`, `course/slide-utils/*.js` | Video IDs, timestamps, segments, slide descriptors, credits, handout paths. Zero DOM or CSS. |
-| **2. Slide Layout Model** | `course/slide-layout.js` | Deterministic 16:9 logical canvas (`1600×900` full, `1200×675` medium, `900×506.25` compact). Bisects a monotonic fit parameter `f ∈ [0.70, 1.00]` to fit content, then uniformly scales the canvas via CSS transform. |
-| **3. Player Engine** | `course/player.js`, `course/player.css` | YouTube IFrame API adapter, 100ms timeline sync loop, stopping-slide queue, lower-third announcements, timed side panels, segments list & chapters drawer, custom scroll indicator, chant `<audio>` playback, native + iOS pseudo-fullscreen. |
-| **4. Course Site Chrome** | `course/course-landing.js`, `course/watch-chrome.js` | Curriculum grid on `course/index.html`; breadcrumb, teaching counter, and prev/next navigation on `course/watch.html`. |
+| **1. Pure Content Data** | `jewel/lessons/*.js`, `jewel/lessons/credits.js`, `jewel/slide-utils/*.js` | Video IDs, timestamps, segments, slide descriptors, credits, handout paths. Zero DOM or CSS. |
+| **2. Slide Layout Model** | `jewel/slide-layout.js` | Deterministic 16:9 logical canvas (`1600×900` full, `1200×675` medium, `900×506.25` compact). Bisects a monotonic fit parameter `f ∈ [0.70, 1.00]` to fit content, then uniformly scales the canvas via CSS transform. |
+| **3. Player Engine** | `jewel/player.js`, `jewel/player.css` | YouTube IFrame API adapter, 100ms timeline sync loop, stopping-slide queue, lower-third announcements, timed side panels, segments list & chapters drawer, custom scroll indicator, chant `<audio>` playback, native + iOS pseudo-fullscreen. |
+| **4. Course Site Chrome** | `jewel/course-landing.js`, `jewel/watch-chrome.js` | Curriculum grid on `jewel/index.html`; breadcrumb, teaching counter, and prev/next navigation on `jewel/watch.html`. |
 
 **Slide priority when timestamps collide (`< 0.2s` apart):**
 `takeaways` (1) → `coming-up` (2) → `final` (3) → `image`/`refuge`/`dedication` (4) → other stopping slides (5) → `announcement` (6, deferred until video resumes) → timed side panels (7).
@@ -156,24 +158,24 @@ The course is cleanly split into **4 decoupled layers**:
 
 ## 5. Non-Negotiable Invariants (Read Before Editing)
 
-1. **Slide typography sizes live ONLY in `course/slide-layout.js`.** Never add fixed or `rem`/`cqw` font sizes to `.slide-heading`, `.slide-bullets`, or `.slide-label` in `course/player.css`, and never return default `rem` sizes from `course/slide-utils/*` factories (`slide-utils.test.mjs` enforces this).
-2. **Lesson files stay pure data.** Never access `document`, `window`, or player internals inside `course/lessons/*.js`.
+1. **Slide typography sizes live ONLY in `jewel/slide-layout.js`.** Never add fixed or `rem`/`cqw` font sizes to `.slide-heading`, `.slide-bullets`, or `.slide-label` in `jewel/player.css`, and never return default `rem` sizes from `jewel/slide-utils/*` factories (`slide-utils.test.mjs` enforces this).
+2. **Lesson files stay pure data.** Never access `document`, `window`, or player internals inside `jewel/lessons/*.js`.
 3. **Player CSS stays scoped under `.kkgr-player-scope`.** Tailwind Play CDN injects Preflight resets at runtime; the `.kkgr-player-scope` prefix guarantees player rules win specificity.
 4. **Never enable YouTube's native fullscreen (`fs: 0` in `player.js`).** YouTube's iframe fullscreen hides all DOM slide overlays and chapters menus; the player's own fullscreen controller (with iOS Safari pseudo-fullscreen fallback) must remain the only fullscreen path.
-5. **Never import `player.js` in `course/course-landing.js`.** The course overview page must stay lightweight and must not load the YouTube IFrame API.
+5. **Never import `player.js` in `jewel/course-landing.js`.** The course overview page must stay lightweight and must not load the YouTube IFrame API.
 6. **Image slides use `imageFit: 'contain'`** by default so text baked into Refuge/Dedication artwork is never cropped.
 7. **Asset resolution in `player.js`:** Slide background URLs are resolved against `document.baseURI` (`new URL(url, document.baseURI).href`) before writing `--slide-bg` so relative `slides/...` paths work even when `player.css` is extracted into `dist/assets/*.css`.
-8. **Legacy `?lesson=<id>` redirect:** Keep the inline redirect script at the top of `course/index.html` so older `/course/?lesson=...` bookmarks forward seamlessly to `watch.html`.
+8. **Legacy links:** Keep the inline redirect script at the top of `jewel/index.html`, which forwards `?lesson=<id>` links to `watch.html`. The pathway used to live at `/course/`; `course/index.html` and `course/watch.html` only forward old links and bookmarks to `/jewel/` (keeping `?lesson=`).
 
 ---
 
 ## 6. Recipes for Common Changes (AI Playbook)
 
 ### Update Top Navigation or Footer Links
-Edit [`shared/site-config.js`](shared/site-config.js). Author all internal paths relative to the repo root (e.g., `'index.html#about'`, `'course/index.html'`, `'news.html'`). Every page automatically gets the updated nav/footer.
+Edit [`shared/site-config.js`](shared/site-config.js). Author all internal paths relative to the repo root (e.g., `'index.html#about'`, `'jewel/index.html'`, `'news.html'`). Every page automatically gets the updated nav/footer.
 
 ### Change Colors, Fonts, or Spacing Tokens
-Edit [`shared/tailwind-config.js`](shared/tailwind-config.js) (for Tailwind utilities across all pages) and, if styling the course player chrome, the `--kp-*` custom properties at the top of [`course/player.css`](course/player.css).
+Edit [`shared/tailwind-config.js`](shared/tailwind-config.js) (for Tailwind utilities across all pages) and, if styling the course player chrome, the `--kp-*` custom properties at the top of [`jewel/player.css`](jewel/player.css).
 
 ### Add a New Standalone Page (e.g. `news.html` or `biography.html`)
 1. Create the HTML file (e.g., `news.html` at root, or `section/index.html` in a subdirectory).
@@ -184,14 +186,14 @@ Edit [`shared/tailwind-config.js`](shared/tailwind-config.js) (for Tailwind util
 6. Update [`shared/site-config.js`](shared/site-config.js) to link to the new page.
 
 ### Add a New Teaching to *The Jewel Ornament of Liberation*
-1. Create `course/lessons/jewel-ornament-08.js` following the exact structure of [`course/lessons/jewel-ornament-01.js`](course/lessons/jewel-ornament-01.js) (import factories from `../slide-utils/index.js` and shared credits from `./credits.js`).
-2. Add the printable PDF (if any) to `course/handouts/jewel-ornament-08-points-to-remember.pdf` and any new slide artwork/audio to `course/slides/` or `course/audio/`.
-3. Import and register the lesson in [`course/lessons/index.js`](course/lessons/index.js) inside `LESSONS` (insertion order controls display order and prev/next navigation).
+1. Create `jewel/lessons/jewel-ornament-08.js` following the exact structure of [`jewel/lessons/jewel-ornament-01.js`](jewel/lessons/jewel-ornament-01.js) (import factories from `../slide-utils/index.js` and shared credits from `./credits.js`).
+2. Add the printable PDF (if any) to `jewel/handouts/jewel-ornament-08-points-to-remember.pdf` and any new slide artwork/audio to `jewel/slides/` or `jewel/audio/`.
+3. Import and register the lesson in [`jewel/lessons/index.js`](jewel/lessons/index.js) inside `LESSONS` (insertion order controls display order and prev/next navigation).
 4. Run `npm test` — `assets.test.mjs` will verify every referenced file exists and is non-empty.
 5. **Nothing in `player.js`, `course-landing.js`, or `watch-chrome.js` needs to change.**
 
 ### Add a Second Course Series in the Future
-1. Either create a new directory (e.g., `courses/<slug>/`) with its own `index.html`, `watch.html`, and `lessons/` registry reusing `shared/` and the course player engine, **or** generalize `course/lessons/index.js` into a series registry keyed by `?course=<slug>&lesson=<id>`.
+1. Either create a new directory (e.g., `courses/<slug>/`) with its own `index.html`, `watch.html`, and `lessons/` registry reusing `shared/` and the course player engine, **or** generalize `jewel/lessons/index.js` into a series registry keyed by `?course=<slug>&lesson=<id>`.
 2. Add any new HTML entry points to `vite.config.js` and link the new series in `shared/site-config.js` (under `practiceItems`).
 
 ### Add or Update Announcements / Carousels on `index.html`
@@ -223,7 +225,7 @@ Originated from a Google Stitch design (**Project:** Khenchen Konchog Gyaltshen 
 - **EB Garamond** — Primary headings and editorial body copy across the site.
 - **Inter** — UI labels, buttons, badges, player controls (`font-label-md`).
 - **Bitter** (italic) — Contemplative quotes in the Study & Practice banner (`font-bitter`).
-- **Crimson Pro** — Slide headings and bullets inside the 16:9 course player stage (`course/watch.html`).
+- **Crimson Pro** — Slide headings and bullets inside the 16:9 course player stage (`jewel/watch.html`).
 - **Material Symbols Outlined** — Site-wide UI icons.
 
 ### External Runtime Dependencies
@@ -238,6 +240,6 @@ The site loads these external CDNs at runtime:
 ## 8. Known Placeholders & Archival Assets
 
 Keep these in mind so future work builds smoothly on them:
-- **Planned pages not yet created:** `news.html` (linked from the Hero `See News` CTA and Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), `vajra-publications.html` (linked from `About Vajra Pub` on the Vajra Publication card), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Listen/Meditate pages (those pathway cards currently link to `course/index.html`).
+- **Planned pages not yet created:** `news.html` (linked from the Hero `See News` CTA and Announcements section on `index.html`; the header `News` link currently scrolls to `#announcements`), `vajra-publications.html` (linked from `About Vajra Pub` on the Vajra Publication card), full Biography page (`Read Full Biography` button in `#about`), dedicated Support/Donations page (`Make an Offering` button in `#support`), and dedicated Listen/Meditate pages (those pathway cards currently link to `jewel/index.html`).
 - **Footer links** (Institutional Links, Terms of Use, Privacy Policy) currently point back to `index.html` or `index.html#support` until final external/legal URLs are provided.
-- **Kept archival/alternate media** under `images/` (not deleted because they are unique source/alternate assets): `images/hero-slide-2-HQ.png` (high-res master of hero slide 2), `images/hero-portrait.jpg`, `images/hero-symbol.png`, `images/brush-mask.mp4`, `images/icons/training-wish.png`, light/dark alternate training icons, and `course/slides/slide-2.png`.
+- **Kept archival/alternate media** under `images/` (not deleted because they are unique source/alternate assets): `images/hero-slide-2-HQ.png` (high-res master of hero slide 2), `images/hero-portrait.jpg`, `images/hero-symbol.png`, `images/brush-mask.mp4`, `images/icons/training-wish.png`, light/dark alternate training icons, and `jewel/slides/slide-2.png`.

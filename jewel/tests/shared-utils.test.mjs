@@ -1,10 +1,10 @@
 /**
- * course/tests/shared-utils.test.mjs
+ * jewel/tests/shared-utils.test.mjs
  * Zero-dependency checks for shared utilities:
- *   - course/utils/time.js (parseTimestamp, formatTime)
+ *   - jewel/utils/time.js (parseTimestamp, formatTime)
  *   - shared/site-config.js (resolveSiteHref, SITE_CONFIG structure)
  *
- * Run with: node course/tests/shared-utils.test.mjs
+ * Run with: node jewel/tests/shared-utils.test.mjs
  */
 
 import fs from 'node:fs';
@@ -78,20 +78,20 @@ check('landing same-page root link resolves to #',
   resolveSiteHref('index.html', { root: '.', currentPage: 'index.html' }) === '#');
 check('landing same-page anchor resolves to #about',
   resolveSiteHref('index.html#about', { root: '.', currentPage: 'index.html' }) === '#about');
-check('landing course link resolves to course/index.html',
-  resolveSiteHref('course/index.html', { root: '.', currentPage: 'index.html' }) === 'course/index.html');
+check('landing course link resolves to jewel/index.html',
+  resolveSiteHref('jewel/index.html', { root: '.', currentPage: 'index.html' }) === 'jewel/index.html');
 check('course page link to landing anchor resolves to ../index.html#about',
-  resolveSiteHref('index.html#about', { root: '..', currentPage: 'course/index.html' }) === '../index.html#about');
-check('course watch page link to sibling course/index.html resolves to index.html',
-  resolveSiteHref('course/index.html', { root: '..', currentPage: 'course/watch.html' }) === 'index.html');
+  resolveSiteHref('index.html#about', { root: '..', currentPage: 'jewel/index.html' }) === '../index.html#about');
+check('course watch page link to sibling jewel/index.html resolves to index.html',
+  resolveSiteHref('jewel/index.html', { root: '..', currentPage: 'jewel/watch.html' }) === 'index.html');
 check('external URLs pass through unchanged',
-  resolveSiteHref('https://vajrapub.com', { root: '..', currentPage: 'course/watch.html' }) === 'https://vajrapub.com');
+  resolveSiteHref('https://vajrapub.com', { root: '..', currentPage: 'jewel/watch.html' }) === 'https://vajrapub.com');
 
 /* ---- Site config integrity ---- */
 check('SITE_CONFIG defines brand name and 5 practice pathways',
   Boolean(SITE_CONFIG.brand.name) && SITE_CONFIG.practiceItems.length === 5);
 check('SITE_CONFIG includes Jewel Ornament course link',
-  SITE_CONFIG.practiceItems.some((item) => item.path === 'course/index.html'));
+  SITE_CONFIG.practiceItems.some((item) => item.path === 'jewel/index.html'));
 check('SITE_CONFIG includes Daily Reflection link',
   SITE_CONFIG.practiceItems.some((item) => item.path === 'daily-reflection.html'));
 check('SITE_CONFIG includes Meditate link',

@@ -1,6 +1,6 @@
 /**
- * course/watch-chrome.js
- * Site-level chrome for /course/watch.html:
+ * jewel/watch-chrome.js
+ * Site-level chrome for /jewel/watch.html:
  *   - Applies the shared Tailwind theme config & renders shared header/footer
  *   - Populates the breadcrumb, "Teaching N of M" badge, subtitle, and fallback H1
  *   - Renders Previous / Next Teaching navigation cards from lessons/index.js

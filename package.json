@@ -7,7 +7,7 @@
     "dev": "vite --port 3000",
     "build": "vite build",
     "preview": "vite preview --port 3000",
-    "test": "node course/tests/slide-layout.test.js && node course/tests/slide-utils.test.mjs && node course/tests/assets.test.mjs && node course/tests/shared-utils.test.mjs",
+    "test": "node jewel/tests/slide-layout.test.js && node jewel/tests/slide-utils.test.mjs && node jewel/tests/assets.test.mjs && node jewel/tests/shared-utils.test.mjs",
     "start": "vite --port 3000"
   },
   "private": true,

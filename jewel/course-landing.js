@@ -1,5 +1,5 @@
 /**
- * course/course-landing.js
+ * jewel/course-landing.js
  * Renders the Jewel Ornament of Liberation course overview from lessons/index.js.
  *
  * Reads only pure lesson metadata (id, name, subtitle, videoId, segments, slides,

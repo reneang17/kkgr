@@ -1,5 +1,5 @@
 /**
- * course/utils/time.js
+ * jewel/utils/time.js
  * Shared timestamp parsing and formatting utilities for the course overview
  * and interactive video player.
  */

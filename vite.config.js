@@ -6,9 +6,9 @@ import { defineConfig } from 'vite';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Copies course runtime assets (slides/, audio/, handouts/) from course/ into
- * dist/course/ on production builds. Keeping the single source of truth under
- * course/ ensures the site works identically across:
+ * Copies course runtime assets (slides/, audio/, handouts/) from jewel/ into
+ * dist/jewel/ on production builds. Keeping the single source of truth under
+ * jewel/ ensures the site works identically across:
  *   - Vite dev server (`npm run dev`)
  *   - Vite production builds (`npm run build` / `dist/`)
  *   - Static repo-root deployments (e.g. GitHub Pages serving `main`)
@@ -18,8 +18,8 @@ function copyCourseAssets() {
     name: 'copy-course-assets',
     closeBundle() {
       for (const dir of ['slides', 'audio', 'handouts']) {
-        const src = resolve(__dirname, 'course', dir);
-        const dest = resolve(__dirname, 'dist', 'course', dir);
+        const src = resolve(__dirname, 'jewel', dir);
+        const dest = resolve(__dirname, 'dist', 'jewel', dir);
         if (existsSync(src)) {
           cpSync(src, dest, { recursive: true });
         }
@@ -65,8 +65,11 @@ export default defineConfig({
         dailyReflection: resolve(__dirname, 'daily-reflection.html'),
         meditation: resolve(__dirname, 'meditation.html'),
         meditationPlaylist: resolve(__dirname, 'meditation-playlist.html'),
-        course: resolve(__dirname, 'course/index.html'),
-        watch: resolve(__dirname, 'course/watch.html'),
+        jewel: resolve(__dirname, 'jewel/index.html'),
+        watch: resolve(__dirname, 'jewel/watch.html'),
+        // Forwarding pages for old /course/ links
+        legacyCourse: resolve(__dirname, 'course/index.html'),
+        legacyCourseWatch: resolve(__dirname, 'course/watch.html'),
       },
     },
   },
