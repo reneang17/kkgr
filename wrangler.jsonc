@@ -1,10 +1,12 @@
 {
-  // Cloudflare Workers settings for the live site (https://kkgr-modern.reneang17.workers.dev).
+  // Cloudflare Workers settings for the live site (https://khenchenrinpoche.com).
+  // The domain itself is connected in the Cloudflare dashboard (kkgr-modern → Domains).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kkgr-modern",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  // The old kkgr-modern workers.dev address stays off.
+  "workers_dev": false,
   // Off so older, unlocked versions of the site are not reachable at their own addresses.
   "preview_urls": false,
   "build": {

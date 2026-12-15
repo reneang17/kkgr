@@ -53,6 +53,11 @@ Date.now = () => realNow() + 31 * 24 * 60 * 60 * 1000;
 check('cookie expires', (await get('/', cookie)).status === 401);
 Date.now = realNow;
 
+const insecure = await gate.fetch(new Request(`http://example.test${target}`), env);
+check('http:// is sent to the same https:// address', insecure.status === 308 && insecure.headers.get('Location') === SITE + target);
+const local = await gate.fetch(new Request('http://localhost:8787/'), env);
+check('http:// still works on localhost', local.status === 401);
+
 const unset = await get('/', cookie, { ASSETS });
 check('stays locked when no password is set', unset.status === 503 && !(await unset.text()).includes('asset:'));
 check('blank submission cannot unlock an unset password', (await post('/', '', { ASSETS })).status === 503);

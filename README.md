@@ -254,6 +254,8 @@ Keep these in mind so future work builds smoothly on them:
 
 [`worker/index.js`](worker/index.js) asks for one shared password before Cloudflare serves any page, image or PDF. It remembers a visitor for 30 days. [`wrangler.jsonc`](wrangler.jsonc) sends every request through it first, so each file counts toward the Workers free plan's daily request limit.
 
+The live site is https://khenchenrinpoche.com (and `www`); the domain is connected to the `kkgr-modern` Worker in the Cloudflare dashboard, and the old `workers.dev` address is off.
+
 The password only covers the Cloudflare site. GitHub Pages and the Vite dev server are not locked.
 
 - **Set or change the password:** Cloudflare dashboard → Workers & Pages → `kkgr-modern` → Settings → Variables and Secrets → Add → type **Secret**, name `SITE_PASSWORD`. Changing it signs everyone out. Never put it in this repository. While it is missing, the site stays locked.

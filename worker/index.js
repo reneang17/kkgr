@@ -12,6 +12,7 @@
 
 const COOKIE_NAME = 'kkgr_access';
 const SESSION_SECONDS = 60 * 60 * 24 * 30; // 30 days
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 const encoder = new TextEncoder();
 
@@ -111,6 +112,13 @@ function passwordPage({ status, message = '', showForm = true }) {
 
 export default {
   async fetch(request, env) {
+    // Never show the form, or take a password, over an unencrypted connection.
+    const url = new URL(request.url);
+    if (url.protocol === 'http:' && !LOCAL_HOSTS.has(url.hostname)) {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
+
     const password = (env.SITE_PASSWORD || '').trim();
 
     // Stay locked, rather than open, if the password has not been set.
@@ -129,7 +137,7 @@ export default {
         return passwordPage({ status: 401, message: 'That password is not right. Please try again.' });
       }
       const expires = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-      const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
+      const secure = url.protocol === 'https:' ? '; Secure' : '';
       return new Response(null, {
         status: 303,
         headers: {
